@@ -2910,12 +2910,12 @@ function calculatePoisson() {
 
 // =================== EVENT LISTENERS ===================
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Attach Sidebar Listeners
-    document.getElementById('nav-joint')?.addEventListener('click', () => switchApp('joint'));
-    document.getElementById('nav-bernoulli')?.addEventListener('click', () => switchApp('bernoulli'));
-    document.getElementById('nav-poisson')?.addEventListener('click', () => switchApp('poisson'));
-    document.getElementById('nav-binomial')?.addEventListener('click', () => switchApp('binomial'));
-    document.getElementById('nav-geometric')?.addEventListener('click', () => switchApp('geometric'));
+    // 1. Attach Sidebar Listeners (with preventDefault for anchor tags)
+    document.getElementById('nav-joint')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('joint'); });
+    document.getElementById('nav-bernoulli')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('bernoulli'); });
+    document.getElementById('nav-poisson')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('poisson'); });
+    document.getElementById('nav-binomial')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('binomial'); });
+    document.getElementById('nav-geometric')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('geometric'); });
 
     // 2. Attach Action Buttons
     document.getElementById('generate-btn')?.addEventListener('click', generateGrid);

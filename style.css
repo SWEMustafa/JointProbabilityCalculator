@@ -620,6 +620,8 @@ input:checked+.slider:before {
     text-align: left;
     background: white;
     color: #2c3e50;
+    text-decoration: none;
+    display: block;
 }
 
 .menu-btn:not(.active):hover {
