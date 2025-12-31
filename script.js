@@ -932,39 +932,51 @@ function switchApp(appName) {
     closeWorkModal();
     closeHistoryModal();
 
+    // 1. Hide all main sections
+    const apps = ['input-screen', 'results-screen', 'app-binomial', 'app-geometric', 'app-bernoulli', 'app-poisson'];
+    apps.forEach(id => hideElement(id));
+
+    // Hide all detail views and remove active classes
+    document.querySelectorAll('.detail-view').forEach(v => v.classList.add('hidden'));
+    document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+
+    // 2. Reset Scroll
+    const container = document.getElementById('screen-scroll-container');
+    if (container) container.scrollTop = 0;
+
+    // 3. Update Global State
     currentApp = appName;
 
-    // Hide all containers
-    hideElement('input-screen');
-    hideElement('results-screen');
-    hideElement('app-binomial');
-    hideElement('app-geometric');
-    hideElement('app-bernoulli');
-    hideElement('app-poisson');
-    document.querySelectorAll('.detail-view').forEach(view => {
-        hideElement(view);
-    });
+    // 4. Update the URL Hash (This makes the unique link!)
+    window.location.hash = appName;
 
-    // Remove active class from all sidebar buttons
-    document.querySelectorAll('.menu-btn').forEach(btn => {
-        btn.classList.remove('active');
-    });
-
+    // 5. Show the specific app & Update Page Title
     if (appName === 'joint') {
         showElement('input-screen');
-        document.getElementById('nav-joint').classList.add('active');
-    } else if (appName === 'binomial') {
-        showElement('app-binomial');
-        document.getElementById('nav-binomial').classList.add('active');
-    } else if (appName === 'geometric') {
-        showElement('app-geometric');
-        document.getElementById('nav-geometric').classList.add('active');
+        if (calcResults) showElement('results-screen'); // Show results if they exist
+        const btn = document.getElementById('nav-joint');
+        if (btn) btn.classList.add('active');
+        document.title = "Joint Probability Calculator - SolveStat";
     } else if (appName === 'bernoulli') {
         showElement('app-bernoulli');
-        document.getElementById('nav-bernoulli').classList.add('active');
+        const btn = document.getElementById('nav-bernoulli');
+        if (btn) btn.classList.add('active');
+        document.title = "Bernoulli Distribution Calculator - SolveStat";
     } else if (appName === 'poisson') {
         showElement('app-poisson');
-        document.getElementById('nav-poisson').classList.add('active');
+        const btn = document.getElementById('nav-poisson');
+        if (btn) btn.classList.add('active');
+        document.title = "Poisson Distribution Calculator - SolveStat";
+    } else if (appName === 'binomial') {
+        showElement('app-binomial');
+        const btn = document.getElementById('nav-binomial');
+        if (btn) btn.classList.add('active');
+        document.title = "Binomial Distribution Calculator - SolveStat";
+    } else if (appName === 'geometric') {
+        showElement('app-geometric');
+        const btn = document.getElementById('nav-geometric');
+        if (btn) btn.classList.add('active');
+        document.title = "Geometric Distribution Calculator - SolveStat";
     }
 }
 
@@ -2874,74 +2886,54 @@ function calculatePoisson() {
 
 // =================== EVENT LISTENERS ===================
 document.addEventListener('DOMContentLoaded', () => {
-    // Generate button
-    document.getElementById('generate-btn').addEventListener('click', generateGrid);
+    // 1. Attach Sidebar Listeners
+    document.getElementById('nav-joint')?.addEventListener('click', () => switchApp('joint'));
+    document.getElementById('nav-bernoulli')?.addEventListener('click', () => switchApp('bernoulli'));
+    document.getElementById('nav-poisson')?.addEventListener('click', () => switchApp('poisson'));
+    document.getElementById('nav-binomial')?.addEventListener('click', () => switchApp('binomial'));
+    document.getElementById('nav-geometric')?.addEventListener('click', () => switchApp('geometric'));
 
-    // ADD THIS NEW LISTENER:
+    // 2. Attach Action Buttons
+    document.getElementById('generate-btn')?.addEventListener('click', generateGrid);
     const randomBtn = document.getElementById('random-btn');
-    if (randomBtn) {
-        randomBtn.addEventListener('click', randomizeGrid);
-    }
+    if (randomBtn) randomBtn.addEventListener('click', randomizeGrid);
+    document.getElementById('history-btn')?.addEventListener('click', showHistoryModal);
 
-    const fileInput = document.getElementById('load-json-btn');
-
-    // History button
-    document.getElementById('history-btn').addEventListener('click', showHistoryModal);
-
-    // Calculate button - use try-catch for better error handling
-    document.getElementById('calculate-btn').addEventListener('click', () => {
-        try {
-            calculateResults();
-        } catch (error) {
-            showError(error.message);
-        }
+    // Calculate Buttons with Error Handling
+    document.getElementById('calculate-btn')?.addEventListener('click', () => {
+        try { calculateResults(); } catch (e) { showError(e.message); }
+    });
+    document.getElementById('btn-calc-bernoulli')?.addEventListener('click', () => {
+        try { calculateBernoulli(); } catch (e) { showError(e.message); }
+    });
+    document.getElementById('btn-calc-poisson')?.addEventListener('click', () => {
+        try { calculatePoisson(); } catch (e) { showError(e.message); }
+    });
+    document.getElementById('binomial-calculate-btn')?.addEventListener('click', () => {
+        try { calculateBinomial(); } catch (e) { showError(e.message); }
+    });
+    document.getElementById('btn-calc-geometric')?.addEventListener('click', () => {
+        try { calculateGeometric(); } catch (e) { showError(e.message); }
     });
 
-    // Binomial calculate button
-    document.getElementById('binomial-calculate-btn').addEventListener('click', () => {
-        try {
-            calculateBinomial();
-        } catch (error) {
-            showError(error.message);
-        }
-    });
-
-    // Geometric calculate button
-    document.getElementById('btn-calc-geometric').addEventListener('click', () => {
-        try {
-            calculateGeometric();
-        } catch (error) {
-            showError(error.message);
-        }
-    });
-
-    // Sidebar navigation
-    document.getElementById('nav-joint').addEventListener('click', () => switchApp('joint'));
-    document.getElementById('nav-binomial').addEventListener('click', () => switchApp('binomial'));
-    document.getElementById('nav-geometric').addEventListener('click', () => switchApp('geometric'));
-    document.getElementById('nav-bernoulli').addEventListener('click', () => switchApp('bernoulli'));
-    document.getElementById('nav-poisson').addEventListener('click', () => switchApp('poisson'));
-    document.getElementById('btn-calc-bernoulli').addEventListener('click', () => {
-        try {
-            calculateBernoulli();
-        } catch (error) {
-            showError(error.message);
-        }
-    });
-    document.getElementById('btn-calc-poisson').addEventListener('click', () => {
-        try {
-            calculatePoisson();
-        } catch (error) {
-            showError(error.message);
-        }
-    });
-
-    // Initialize with helper text
+    // 3. Initialize Grid Helpers
     document.getElementById('grid-container').innerHTML = `
         <div style="width: 100%; white-space: normal; text-align: center; padding: 2rem; color: #7f8c8d; background: #f8f9fa; border-radius: 8px; border: 2px dashed #bdc3c7;">
             Please define dimensions above and click <strong>Generate</strong> to start.
         </div>
     `;
+
+    // ===============================================
+    // 4. ROUTER: Check URL and Load Correct App
+    // ===============================================
+    const hash = window.location.hash.replace('#', '');
+    const validApps = ['joint', 'bernoulli', 'poisson', 'binomial', 'geometric'];
+
+    if (validApps.includes(hash)) {
+        switchApp(hash);
+    } else {
+        switchApp('joint');
+    }
 });
 
 // =================== DEVELOPER MODE ===================
