@@ -973,8 +973,11 @@ function switchApp(appName) {
 
     // 5. Show the specific app & Update Page Title
     if (appName === 'joint') {
-        showElement('input-screen');
-        if (calcResults) showElement('results-screen'); // Show results if they exist
+        if (calcResults) {
+            showElement('results-screen'); // Show results if they exist
+        } else {
+            showElement('input-screen');
+        }
         const btn = document.getElementById('nav-joint');
         if (btn) btn.classList.add('active');
         document.title = "Discrete Probability Calculator - StatSolver";
