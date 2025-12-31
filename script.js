@@ -966,10 +966,10 @@ function switchApp(appName) {
     // 3. Update Global State
     currentApp = appName;
 
-    // 4. Update URL Query/Hash (Safe for Static Hosting)
+    // --- KEY FIX: Use pushState, NOT location.hash ---
     const prettyPath = APP_ROUTES[appName] || 'discrete-probability-calculator';
-    // Use hash-bang style or just hash to prevent server 404s
-    window.location.hash = '/' + prettyPath;
+    window.history.pushState({ app: appName }, '', '/' + prettyPath);
+    // ------------------------------------------------
 
     // 5. Show the specific app & Update Page Title
     if (appName === 'joint') {
@@ -2948,17 +2948,28 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
 
     // ===============================================
-    // 4. ROUTER: Check URL and Load Correct App
+    // 2. ROUTER: HASH REMOVER & URL LOADER
     // ===============================================
 
-    // 1. Read the URL Hash (e.g., "#/binomial-distribution")
-    const currentHash = window.location.hash;
+    // Check if the URL has a nasty hash (e.g. /#/binomial)
+    if (window.location.hash) {
+        // Grab the part after the hash
+        let cleanPath = window.location.hash.replace('#', '');
+        if (cleanPath.startsWith('/')) cleanPath = cleanPath.substring(1); // Remove leading slash if any
 
-    // 2. Translate it to an App ID
-    const appToLoad = getAppFromPath(currentHash);
+        // Remove the hash from the browser URL bar immediately (without reloading)
+        window.history.replaceState(null, '', '/' + cleanPath);
 
-    // 3. Open that App
-    switchApp(appToLoad);
+        // Load the correct app
+        const appID = getAppFromPath(cleanPath);
+        switchApp(appID);
+    }
+    // Otherwise, check for a clean path (e.g. /binomial)
+    else {
+        const path = window.location.pathname.replace('/', '');
+        const appID = getAppFromPath(path);
+        switchApp(appID);
+    }
 });
 
 // =================== DEVELOPER MODE ===================
