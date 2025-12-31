@@ -19,8 +19,8 @@ const APP_ROUTES = {
 
 // Helper: Find App ID from URL (Reverse Lookup)
 function getAppFromPath(path) {
-    // Remove leading slash (e.g., "/binomial-distribution" -> "binomial-distribution")
-    const cleanPath = path.replace('/', '');
+    // Remove leading chars (e.g., "#/binomial-distribution" -> "binomial-distribution")
+    const cleanPath = path.replace(/^#\/?/, '').replace(/^\//, '');
 
     // Find which key matches this value
     return Object.keys(APP_ROUTES).find(key => APP_ROUTES[key] === cleanPath) || 'joint';
@@ -966,9 +966,10 @@ function switchApp(appName) {
     // 3. Update Global State
     currentApp = appName;
 
-    // 4. Update URL (No Page Reload) - Pretty URLs
+    // 4. Update URL Query/Hash (Safe for Static Hosting)
     const prettyPath = APP_ROUTES[appName] || 'discrete-probability-calculator';
-    window.history.pushState({ app: appName }, '', '/' + prettyPath);
+    // Use hash-bang style or just hash to prevent server 404s
+    window.location.hash = '/' + prettyPath;
 
     // 5. Show the specific app & Update Page Title
     if (appName === 'joint') {
@@ -2947,11 +2948,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. ROUTER: Check URL and Load Correct App
     // ===============================================
 
-    // 1. Read the URL path (e.g., "/binomial-distribution")
-    const currentPath = window.location.pathname;
+    // 1. Read the URL Hash (e.g., "#/binomial-distribution")
+    const currentHash = window.location.hash;
 
-    // 2. Translate it to an App ID (e.g., "binomial")
-    const appToLoad = getAppFromPath(currentPath);
+    // 2. Translate it to an App ID
+    const appToLoad = getAppFromPath(currentHash);
 
     // 3. Open that App
     switchApp(appToLoad);
