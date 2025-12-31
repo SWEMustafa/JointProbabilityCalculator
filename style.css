@@ -31,13 +31,13 @@ header {
     border-bottom: 1px solid #e9ecef;
 }
 
-.logo-wrapper {
+.brand {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.site-logo {
+.brand-icon {
     height: 45px;
     width: auto;
 }
