@@ -298,6 +298,55 @@
                                     <h4>Probability Distribution</h4>
                                     <div id="bernoulli-chart" class="histogram-container"></div>
                                 </div>
+
+                                <div class="calc-section">
+                                    <h4>Run Experiment (Law of Large Numbers)</h4>
+                                    <p class="subtext">Flip the coin repeatedly to see the experimental probability
+                                        approach the theoretical probability.</p>
+
+                                    <div class="input-row" style="justify-content: center; margin-bottom: 1.5rem;">
+                                        <button class="secondary-btn" onclick="runBernoulliExperiment(1)">Flip
+                                            1x</button>
+                                        <button class="secondary-btn" onclick="runBernoulliExperiment(100)">Flip
+                                            100x</button>
+                                        <button class="secondary-btn" onclick="resetBernoulliExperiment()"
+                                            style="background: #e74c3c; color: white;">Reset</button>
+                                    </div>
+
+                                    <div class="result-card" style="text-align: center;">
+                                        <div class="quick-stats">
+                                            <div class="quick-stat-item">
+                                                <span class="quick-stat-label">Total Flips:</span>
+                                                <span class="quick-stat-value" id="exp-total">0</span>
+                                            </div>
+                                            <div class="quick-stat-item">
+                                                <span class="quick-stat-label">Heads (1):</span>
+                                                <span class="quick-stat-value" id="exp-heads">0</span>
+                                            </div>
+                                            <div class="quick-stat-item">
+                                                <span class="quick-stat-label">Experimental P:</span>
+                                                <span class="quick-stat-value" id="exp-prob">0.0000</span>
+                                            </div>
+                                        </div>
+
+                                        <div style="margin-top: 1.5rem;">
+                                            <div
+                                                style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.85rem; font-weight: 600;">
+                                                <span>Experimental P</span>
+                                                <span>Theoretical P (<span id="theory-p-label">0.5</span>)</span>
+                                            </div>
+                                            <div
+                                                style="width: 100%; height: 24px; background: #ecf0f1; border-radius: 12px; position: relative; overflow: hidden;">
+                                                <div id="exp-bar"
+                                                    style="width: 0%; height: 100%; background: #3498db; transition: width 0.3s;">
+                                                </div>
+                                                <div id="theory-marker"
+                                                    style="position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #e74c3c; transform: translateX(-50%); z-index: 2;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -457,8 +506,6 @@
 
         <aside class="menu-sidebar">
             <button class="menu-btn active" id="nav-joint">Discrete Joint Probability Calculator</button>
-            <button class="menu-btn btn-lvl-1">Conditional Probability Calculator</button>
-            <button class="menu-btn btn-lvl-2">Covariance & Correlation Calculator</button>
             <button class="menu-btn btn-lvl-3" id="nav-bernoulli">Bernoulli Distribution</button>
             <button class="menu-btn btn-lvl-4" id="nav-binomial">Binomial Distribution</button>
             <button class="menu-btn btn-lvl-5" id="nav-geometric">Geometric Distribution</button>

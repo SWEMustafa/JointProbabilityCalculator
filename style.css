@@ -191,6 +191,7 @@ header {
 #app-binomial,
 #app-geometric,
 #app-poisson,
+#app-bernoulli,
 .detail-view {
     width: 95%;
     max-width: 850px;
@@ -603,7 +604,8 @@ input:checked+.slider:before {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding-top: 4rem;
+    justify-content: center;
+    /* Centered Vertically */
     flex-shrink: 0;
 }
 

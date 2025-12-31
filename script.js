@@ -458,6 +458,12 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
         jointDist[r] = [];
         for (let c = 0; c < numCols; c++) {
             const input = document.querySelector(`input.prob-input[data-row="${r}"][data-col="${c}"]`);
+
+            if (!input) {
+                showError('You cannot input an empty matrix. Please generate the grid first.');
+                return;
+            }
+
             const val = input.value.trim();
 
             // Check if empty
@@ -1005,7 +1011,7 @@ function toggleCollapsible(button) {
 function explain(metric) {
     const modal = document.getElementById('work-modal-overlay');
     const content = document.getElementById('work-content');
-    const ex = calcResults.explanations;
+    const ex = calcResults ? calcResults.explanations : null;
     let html = '';
     let showHintButton = false;
 
@@ -1445,6 +1451,38 @@ function explain(metric) {
                     <div class="math-row">$$ P(X = ${k}) = ${formatNum(prob)} $$</div>
                 </div>
     `;
+        }
+    }
+    // Handle Bernoulli 0/1
+    else if (metric === 'bernoulli-0' || metric === 'bernoulli-1') {
+        if (!bernoulliResults) {
+            html = '<p>Please calculate Bernoulli distribution first.</p>';
+        } else {
+            const isOne = metric === 'bernoulli-1';
+            const k = isOne ? 1 : 0;
+            const p = bernoulliResults.p;
+            const prob = isOne ? p : (1 - p);
+
+            html = `
+                <div class="step-box">
+                    <div class="step-title">Formula</div>
+                    <div class="math-row">$$ P(X = k) = \\begin{cases} p & \\text{if } k=1 \\\\ 1-p & \\text{if } k=0 \\end{cases} $$</div>
+                </div>
+                <div class="step-box">
+                    <div class="step-title">Explanation</div>
+                    <div class="math-row">
+                        We want to find the probability of <strong>${k === 1 ? 'Success (1)' : 'Failure (0)'}</strong>.
+                        <br>
+                        Given probability of success <strong>p = ${p}</strong>.
+                    </div>
+                </div>
+                <div class="step-box">
+                    <div class="step-title">Calculation</div>
+                    <div class="math-row">
+                        ${isOne ? `$$ P(X=1) = p = ${formatNum(prob)} $$` : `$$ P(X=0) = 1 - p = 1 - ${p} = ${formatNum(prob)} $$`}
+                    </div>
+                </div>
+            `;
         }
     }
     // Handle Bernoulli Statistics
@@ -2664,7 +2702,7 @@ function calculateBernoulli() {
     // Bar for 0
     histHtml += `
             <div class="hist-bar-group" style="width: 50px;">
-                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob0 / maxProb) * 100 : 0}%;"></div>
+                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob0 / maxProb) * 100 : 0}%; cursor: pointer;" onclick="explain('bernoulli-0')" data-prob="${formatNum(prob0)}"></div>
                 <div class="hist-label">0</div>
                 <div class="hist-val">${formatNum(prob0)}</div>
             </div>
@@ -2672,12 +2710,65 @@ function calculateBernoulli() {
     // Bar for 1
     histHtml += `
             <div class="hist-bar-group" style="width: 50px;">
-                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob1 / maxProb) * 100 : 0}%;"></div>
+                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob1 / maxProb) * 100 : 0}%; cursor: pointer;" onclick="explain('bernoulli-1')" data-prob="${formatNum(prob1)}"></div>
                 <div class="hist-label">1</div>
                 <div class="hist-val">${formatNum(prob1)}</div>
             </div>
         `;
     document.getElementById('bernoulli-chart').innerHTML = histHtml;
+
+    // Initialize Experiment UI
+    updateExperimentUI();
+}
+
+// =================== BERNOULLI EXPERIMENT ===================
+let experimentState = {
+    total: 0,
+    successes: 0
+};
+
+function runBernoulliExperiment(flips) {
+    if (!bernoulliResults) {
+        showError("Please calculate a distribution first.");
+        return;
+    }
+
+    const p = bernoulliResults.p;
+
+    for (let i = 0; i < flips; i++) {
+        experimentState.total++;
+        if (Math.random() < p) {
+            experimentState.successes++;
+        }
+    }
+
+    updateExperimentUI();
+}
+
+function resetBernoulliExperiment() {
+    experimentState = { total: 0, successes: 0 };
+    updateExperimentUI();
+}
+
+function updateExperimentUI() {
+    // 1. Update text stats
+    document.getElementById('exp-total').innerText = experimentState.total;
+    document.getElementById('exp-heads').innerText = experimentState.successes;
+
+    const expProb = experimentState.total > 0 ? experimentState.successes / experimentState.total : 0;
+    document.getElementById('exp-prob').innerText = formatNum(expProb);
+
+    // 2. Update visual bar
+    const theoryP = bernoulliResults ? bernoulliResults.p : 0.5;
+    document.getElementById('theory-p-label').innerText = theoryP;
+
+    // Bar width represents Exp P (0 to 100%)
+    const barWidth = expProb * 100;
+    document.getElementById('exp-bar').style.width = `${barWidth}%`;
+
+    // Marker position represents Theory P (0 to 100%)
+    const markerPos = theoryP * 100;
+    document.getElementById('theory-marker').style.left = `${markerPos}%`;
 }
 
 // =================== POISSON CALCULATOR ===================
