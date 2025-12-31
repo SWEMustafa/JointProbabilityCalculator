@@ -977,27 +977,27 @@ function switchApp(appName) {
         if (calcResults) showElement('results-screen'); // Show results if they exist
         const btn = document.getElementById('nav-joint');
         if (btn) btn.classList.add('active');
-        document.title = "Discrete Probability Calculator - SolveStat";
+        document.title = "Discrete Probability Calculator - StatSolver";
     } else if (appName === 'bernoulli') {
         showElement('app-bernoulli');
         const btn = document.getElementById('nav-bernoulli');
         if (btn) btn.classList.add('active');
-        document.title = "Bernoulli Distribution Calculator - SolveStat";
+        document.title = "Bernoulli Distribution Calculator - StatSolver";
     } else if (appName === 'poisson') {
         showElement('app-poisson');
         const btn = document.getElementById('nav-poisson');
         if (btn) btn.classList.add('active');
-        document.title = "Poisson Distribution Calculator - SolveStat";
+        document.title = "Poisson Distribution Calculator - StatSolver";
     } else if (appName === 'binomial') {
         showElement('app-binomial');
         const btn = document.getElementById('nav-binomial');
         if (btn) btn.classList.add('active');
-        document.title = "Binomial Distribution Calculator - SolveStat";
+        document.title = "Binomial Distribution Calculator - StatSolver";
     } else if (appName === 'geometric') {
         showElement('app-geometric');
         const btn = document.getElementById('nav-geometric');
         if (btn) btn.classList.add('active');
-        document.title = "Geometric Distribution Calculator - SolveStat";
+        document.title = "Geometric Distribution Calculator - StatSolver";
     }
 }
 
