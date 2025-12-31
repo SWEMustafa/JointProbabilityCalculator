@@ -7,6 +7,25 @@ let geometricResults = null;
 let bernoulliResults = null;
 let poissonResults = null;
 
+// =================== ROUTING CONFIGURATION ===================
+// Map "Internal App ID" -> "Public URL Path"
+const APP_ROUTES = {
+    'joint': 'discrete-probability-calculator',      // Default App
+    'binomial': 'binomial-distribution',
+    'geometric': 'geometric-distribution',
+    'bernoulli': 'bernoulli-distribution',
+    'poisson': 'poisson-distribution'
+};
+
+// Helper: Find App ID from URL (Reverse Lookup)
+function getAppFromPath(path) {
+    // Remove leading slash (e.g., "/binomial-distribution" -> "binomial-distribution")
+    const cleanPath = path.replace('/', '');
+
+    // Find which key matches this value
+    return Object.keys(APP_ROUTES).find(key => APP_ROUTES[key] === cleanPath) || 'joint';
+}
+
 // =================== UTILITY FUNCTIONS ===================
 function formatNum(number, digits = 4) {
     if (highPrecision) {
@@ -947,8 +966,9 @@ function switchApp(appName) {
     // 3. Update Global State
     currentApp = appName;
 
-    // 4. Update the URL Hash (This makes the unique link!)
-    window.location.hash = appName;
+    // 4. Update URL (No Page Reload) - Pretty URLs
+    const prettyPath = APP_ROUTES[appName] || 'discrete-probability-calculator';
+    window.history.pushState({ app: appName }, '', '/' + prettyPath);
 
     // 5. Show the specific app & Update Page Title
     if (appName === 'joint') {
@@ -956,7 +976,7 @@ function switchApp(appName) {
         if (calcResults) showElement('results-screen'); // Show results if they exist
         const btn = document.getElementById('nav-joint');
         if (btn) btn.classList.add('active');
-        document.title = "Joint Probability Calculator - SolveStat";
+        document.title = "Discrete Probability Calculator - SolveStat";
     } else if (appName === 'bernoulli') {
         showElement('app-bernoulli');
         const btn = document.getElementById('nav-bernoulli');
@@ -2926,14 +2946,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===============================================
     // 4. ROUTER: Check URL and Load Correct App
     // ===============================================
-    const hash = window.location.hash.replace('#', '');
-    const validApps = ['joint', 'bernoulli', 'poisson', 'binomial', 'geometric'];
 
-    if (validApps.includes(hash)) {
-        switchApp(hash);
-    } else {
-        switchApp('joint');
-    }
+    // 1. Read the URL path (e.g., "/binomial-distribution")
+    const currentPath = window.location.pathname;
+
+    // 2. Translate it to an App ID (e.g., "binomial")
+    const appToLoad = getAppFromPath(currentPath);
+
+    // 3. Open that App
+    switchApp(appToLoad);
 });
 
 // =================== DEVELOPER MODE ===================
