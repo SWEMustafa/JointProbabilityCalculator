@@ -737,7 +737,6 @@ input:checked+.slider:before {
 /* Fix for 10x10 Matrix Overflow & Global Table Scroll */
 /* Fix for 10x10 Matrix Overflow & Global Table Scroll */
 #joint-table,
-.results-table,
 .grid-wrapper {
     display: block;
     width: 100%;
@@ -838,7 +837,7 @@ input:checked+.slider:before {
 .marginal-section {
     flex: 1;
     min-width: 250px;
-    max-width: 350px;
+    /* max-width: 350px; REMOVED to allow full expansion */
 }
 
 .quick-stats {
