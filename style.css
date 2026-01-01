@@ -1349,18 +1349,39 @@ mjx-container[jax="CHTML"] {
         /* Grow with content */
         width: 100%;
         border-radius: 12px;
-        overflow: hidden;
-        /* Ensure screen contains scroll wrapper */
+        overflow-y: hidden;
+        /* Vertical handled by parent now */
+        overflow-x: auto;
+        /* ENABLE HORIZONTAL SCROLL if content is too wide */
     }
 
     /* 5. Restore Internal Scroll Wrapper */
     #screen-scroll-container {
         overflow-y: visible;
-        /* NO internal scrollbar */
+        overflow-x: visible;
+        /* Let parent handle or let it overflow naturally? */
+        /* Actually, putting overflow-x on tablet-screen is safer */
         height: auto;
-        /* Full height of content */
         padding-right: 0;
-        /* No scrollbar buffer needed */
+        width: 100%;
+        min-width: 0;
+        /* Allow flex item to shrink so scroll works */
+    }
+
+    /* FIX for Results Menu Grid Overflow */
+    .app-grid {
+        display: flex;
+        /* Switch to Flex for horizontal scroll ability? */
+        flex-wrap: wrap;
+        /* Or wrap? */
+        /* User wants horizontal scroll only if cut off */
+        /* Let's double down on grid but safe overflow */
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        /* Adaptive grid */
+        overflow-x: auto;
+        padding-bottom: 10px;
+        /* Space for scrollbar */
     }
 
     /* 6. Adjust Menu Buttons */
