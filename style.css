@@ -13,10 +13,10 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: #f8f9fa;
     color: #2c3e50;
-    height: auto;
+    height: 100vh;
     width: 100vw;
-    overflow-y: auto;
-    /* Allow page scrolling */
+    overflow: hidden;
+    /* Desktop: Hidden body scroll */
     display: flex;
     flex-direction: column;
 }
@@ -142,12 +142,11 @@ header {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     width: 92%;
     max-width: 850px;
-    height: auto;
-    /* Universal Scroll: Grow with content */
+    height: 75vh;
     min-height: 600px;
-    /* max-height removed to allow growth */
-    overflow: visible !important;
-    /* Allow content to dictate height */
+    max-height: 800px !important;
+    overflow: hidden !important;
+    /* Desktop: Internal Scroll */
     display: flex;
     flex-direction: column;
 }
@@ -157,11 +156,8 @@ header {
 .tablet-screen {
     flex: 1;
     /* Take up available space but don't exceed parent */
-    height: auto;
-    /* Universal Scroll: Grow with content */
-    overflow-y: hidden;
-    overflow-x: auto;
-    /* Horizontal Scroll Fallback */
+    height: 100%;
+    overflow: hidden;
     /* Internal scroll only */
     position: relative;
     background-color: #f8f9fa;
@@ -177,10 +173,9 @@ header {
 #screen-scroll-container {
     flex: 1;
     padding: 0 !important;
-    height: auto;
-    /* Grow with content */
-    overflow-y: visible;
-    /* No internal scroll */
+    width: 100%;
+    overflow-y: auto;
+    /* Desktop: Internal Scroll */
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
@@ -1334,7 +1329,7 @@ mjx-container[jax="CHTML"] {
     /* 4. Restore Internal Tablet Scroll & Bezel Limit */
     .tablet-bezel {
         height: auto;
-        /* Universal Scroll Everywhere */
+        /* Universal Scroll on Mobile */
         min-height: 600px;
         max-height: none !important;
         width: 85%;
@@ -1357,7 +1352,7 @@ mjx-container[jax="CHTML"] {
     /* 5. Restore Internal Scroll Wrapper */
     #screen-scroll-container {
         overflow-y: visible;
-        /* No internal scroll */
+        /* No internal scroll on mobile */
         overflow-x: hidden;
         height: auto;
         padding-right: 0;
