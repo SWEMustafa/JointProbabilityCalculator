@@ -1403,4 +1403,77 @@ mjx-container[jax="CHTML"] {
         min-height: 80vh;
         /* Taller proportional height on phones */
     }
+
+    /* --- SCALING CONTENT FOR MOBILE --- */
+
+    /* 1. Reduce padding inside cards */
+    .calc-section,
+    .result-card,
+    .educational-content,
+    .work-modal {
+        padding: 1rem;
+        /* Reduced from 1.5rem */
+    }
+
+    /* 2. Scale Typography */
+    .calculator-body h3,
+    .detail-header h3 {
+        font-size: 1.25rem;
+    }
+
+    .calc-section h4 {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    /* 3. Denser Inputs */
+    .input-row {
+        gap: 0.75rem;
+        /* Reduced from 1.5rem */
+    }
+
+    .input-group {
+        min-width: 0;
+        /* Allow shrinking */
+    }
+
+    .input-group input {
+        padding: 0.5rem;
+        /* Smaller touch targets */
+        font-size: 0.9rem;
+    }
+
+    /* 4. Matrix & Grid Scaling (Critical for overflow) */
+    .grid-cell,
+    .grid-input {
+        width: 50px;
+        /* Reduced from 80px */
+        height: 40px;
+        /* Reduced from 50px */
+        font-size: 0.85rem;
+    }
+
+    .grid-wrapper {
+        padding: 0.5rem;
+    }
+
+    .grid-row {
+        gap: 4px;
+        /* Reduced gap */
+        margin-bottom: 4px;
+    }
+
+    /* 5. Histogram Adjustment */
+    .histogram-container {
+        height: 300px;
+        /* Shorter graph on phone */
+        min-height: 300px;
+        padding-top: 40px;
+        /* Ensure labels fit */
+    }
+
+    #sum-histogram {
+        height: 350px;
+        min-height: 350px;
+    }
 }
