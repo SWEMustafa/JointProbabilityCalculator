@@ -13,9 +13,10 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: #f8f9fa;
     color: #2c3e50;
-    height: 100vh;
+    height: auto;
     width: 100vw;
-    overflow: hidden;
+    overflow-y: auto;
+    /* Allow page scrolling */
     display: flex;
     flex-direction: column;
 }
@@ -141,22 +142,26 @@ header {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     width: 92%;
     max-width: 850px;
-    height: 75vh;
+    height: auto;
+    /* Universal Scroll: Grow with content */
     min-height: 600px;
-    max-height: 800px !important;
-    /* Force a hard limit */
-    overflow: hidden !important;
-    /* Cut off anything that tries to push out */
+    /* max-height removed to allow growth */
+    overflow: visible !important;
+    /* Allow content to dictate height */
     display: flex;
     flex-direction: column;
 }
 
 /* THE SCREEN */
+/* THE SCREEN */
 .tablet-screen {
     flex: 1;
     /* Take up available space but don't exceed parent */
-    height: 100%;
-    overflow: hidden;
+    height: auto;
+    /* Universal Scroll: Grow with content */
+    overflow-y: hidden;
+    overflow-x: auto;
+    /* Horizontal Scroll Fallback */
     /* Internal scroll only */
     position: relative;
     background-color: #f8f9fa;
@@ -172,8 +177,10 @@ header {
 #screen-scroll-container {
     flex: 1;
     padding: 0 !important;
-    width: 100%;
-    overflow-y: auto;
+    height: auto;
+    /* Grow with content */
+    overflow-y: visible;
+    /* No internal scroll */
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
@@ -1326,38 +1333,34 @@ mjx-container[jax="CHTML"] {
 
     /* 4. Restore Internal Tablet Scroll & Bezel Limit */
     .tablet-bezel {
-        height: 80vh;
-        /* FIXED HEIGHT for "App Mode" */
+        height: auto;
+        /* Universal Scroll Everywhere */
         min-height: 600px;
-        max-height: 900px !important;
+        max-height: none !important;
         width: 85%;
         max-width: 850px !important;
         padding: 10px;
         border-radius: 20px;
         margin: 0 auto;
-        overflow: hidden !important;
-        /* Contain the scroll inside */
+        overflow: visible !important;
+        /* Allow growth */
     }
 
     .tablet-screen {
-        height: 100%;
-        /* Fill the fixed bezel */
+        height: auto;
         width: 100%;
         border-radius: 12px;
         overflow-y: hidden;
         overflow-x: auto;
-        /* Keep horizontal scroll for wide tables */
     }
 
     /* 5. Restore Internal Scroll Wrapper */
     #screen-scroll-container {
-        overflow-y: auto;
-        /* RESTORE INTERNAL SCROLL */
+        overflow-y: visible;
+        /* No internal scroll */
         overflow-x: hidden;
-        /* Parent (.tablet-screen) handles x-scroll for whole screen if needed */
-        height: 100%;
-        /* Full height of bezel */
-        padding-right: 2px;
+        height: auto;
+        padding-right: 0;
         width: 100%;
     }
 
