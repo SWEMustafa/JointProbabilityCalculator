@@ -1320,13 +1320,8 @@ mjx-container[jax="CHTML"] {
     }
 
     .ad-sidebar-left {
-        order: 3;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        margin-top: 1rem;
-        display: flex;
-        justify-content: center;
+        display: none !important;
+        /* Hide sidebar ad on mobile to prevent AdSense violations (Content Visuals) */
     }
 
     /* 4. Restore Internal Tablet Scroll & Bezel Limit */
