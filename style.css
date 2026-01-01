@@ -198,9 +198,10 @@ header {
 }
 
 /* ================= THE SPACER (Headroom Fix) ================= */
-/* ================= THE SPACER (Headroom Fix) ================= */
-/* SCOPED SPACER: Only for Calculators, NOT matching Detail Apps */
-.calculator-body::before {
+/* SCOPED SPACER: For Calculators, Menu, AND Detail Apps */
+.calculator-body::before,
+.results-menu::before,
+.detail-view::before {
     content: "";
     display: block;
     width: 100%;
