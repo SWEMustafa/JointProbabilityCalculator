@@ -60,7 +60,7 @@ header {
     width: 100%;
     max-width: 970px;
     height: 90px;
-    background: #f1f3f5;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -72,7 +72,7 @@ header {
     width: 250px;
     height: 100%;
     max-height: 600px;
-    background: #f1f3f5;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -101,7 +101,7 @@ header {
     justify-content: center;
     margin: 0;
     /* Remove auto margin to allow side-by-side */
-    background: #f1f3f5;
+    background: transparent;
     /* Make it visible */
     flex-grow: 1;
     /* Allow it to take available space */
