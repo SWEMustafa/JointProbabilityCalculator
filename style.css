@@ -1428,9 +1428,23 @@ mjx-container[jax="CHTML"] {
     .calc-section,
     .result-card,
     .educational-content,
-    .work-modal {
+    .work-modal,
+    .detail-view {
+        /* Added detail-view to scaling padding */
         padding: 1rem;
-        /* Reduced from 1.5rem */
+    }
+
+    /* FIX: Force horizontal scroll for wide tables/details */
+    .detail-view,
+    #joint-table,
+    .results-table,
+    .grid-wrapper {
+        display: block;
+        width: 100%;
+        overflow-x: auto !important;
+        /* Force scrollbar if content is wide */
+        -webkit-overflow-scrolling: touch;
+        /* Smooth scroll on iOS */
     }
 
     /* 2. Scale Typography */
