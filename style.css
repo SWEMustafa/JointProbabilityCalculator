@@ -1277,7 +1277,117 @@ mjx-container[jax="CHTML"] {
     line-height: 1.6;
 }
 
-.cond-content h4 {
-    margin-top: 1rem;
-    color: #7f8c8d;
+
+/* ================= MEDIA QUERIES (RESPONSIVE) ================= */
+@media screen and (max-width: 1100px) {
+
+    /* 1. Unlock the body scroll */
+    body {
+        height: auto;
+        overflow-y: auto;
+        display: block;
+        /* Remove flex column restriction */
+        padding-bottom: 2rem;
+    }
+
+    /* 2. Stack the Main Grid */
+    .main-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    /* 3. Reorder: Main Content First, Then Menu, Then Ads */
+    .tablet-container {
+        order: 1;
+        width: 100%;
+        max-width: 850px;
+        /* Keep consistency with app size */
+        height: auto;
+        /* Let it grow naturally */
+    }
+
+    .menu-sidebar {
+        order: 2;
+        width: 100%;
+        max-width: 600px;
+        flex-direction: row;
+        /* Show buttons side-by-side if they fit, or wrap */
+        flex-wrap: wrap;
+        margin-top: 1rem;
+    }
+
+    .ad-sidebar-left {
+        order: 3;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* 4. Adjust the Tablet Bezel/Screen for natural height */
+    .tablet-bezel {
+        height: auto;
+        min-height: 600px;
+        /* Keep a minimum */
+        max-height: none !important;
+        /* Remove the hard limit */
+        padding: 10px;
+        /* Slightly thinner bezel on mobile */
+        border-radius: 20px;
+        width: 96%;
+    }
+
+    .tablet-screen {
+        height: auto;
+        /* Let content dictate height up to a point, or fixed height? */
+        /* Actually, for the "app feel" inside the bezel, let's keep a fixed visible height 
+           OR let it expand. If we let it expand, the internal scroll bar becomes useless.
+           Result: Best UX for mobile is usually to let the page scroll naturally. 
+        */
+        min-height: 600px;
+        border-radius: 12px;
+    }
+
+    /* Remove internal scroll if we want the WHOLE page to scroll */
+    #screen-scroll-container {
+        overflow-y: visible;
+        /* Let the content flow out */
+        height: auto;
+    }
+
+    /* 5. Adjust Menu Buttons for Grid Layout */
+    .menu-btn {
+        width: calc(50% - 0.5rem);
+        /* 2 per row */
+        text-align: center;
+    }
+
+    /* 6. Hide Bottom Banner if it's redundant/messy or stack it cleanly */
+    .bottom-banner-container {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 1rem;
+    }
+
+    .ad-banner-bottom {
+        margin-right: 0 !important;
+    }
+
+    footer {
+        text-align: center !important;
+        margin-top: 10px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .menu-btn {
+        width: 100%;
+        /* 1 per row on very small screens */
+    }
 }
