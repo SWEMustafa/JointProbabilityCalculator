@@ -1326,11 +1326,12 @@ mjx-container[jax="CHTML"] {
 
     /* 4. Restore Internal Tablet Scroll & Bezel Limit */
     .tablet-bezel {
-        height: 75vh;
-        /* Restore fixed height for "app feel" */
+        height: auto;
+        /* Restore auto height for "Universal Scroll" */
         min-height: 600px;
         /* Minimum legible size */
-        max-height: 900px !important;
+        max-height: none !important;
+        /* Allow infinite growth */
         width: 85%;
         /* CHANGED: 95% -> 85% to keep more whitespace on sides */
         max-width: 850px !important;
@@ -1339,12 +1340,13 @@ mjx-container[jax="CHTML"] {
         border-radius: 20px;
         margin: 0 auto;
         /* Center strictly */
-        overflow: hidden !important;
-        /* contain the scroll inside */
+        overflow: visible !important;
+        /* Let content flow out */
     }
 
     .tablet-screen {
-        height: 100%;
+        height: auto;
+        /* Grow with content */
         width: 100%;
         border-radius: 12px;
         overflow: hidden;
@@ -1353,12 +1355,12 @@ mjx-container[jax="CHTML"] {
 
     /* 5. Restore Internal Scroll Wrapper */
     #screen-scroll-container {
-        overflow-y: auto;
-        /* Restore internal scrollbar */
-        height: 100%;
-        /* Full height of screen */
-        padding-right: 2px;
-        /* Tiny buffer for scrollbar */
+        overflow-y: visible;
+        /* NO internal scrollbar */
+        height: auto;
+        /* Full height of content */
+        padding-right: 0;
+        /* No scrollbar buffer needed */
     }
 
     /* 6. Adjust Menu Buttons */
