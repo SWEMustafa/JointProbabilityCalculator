@@ -1425,6 +1425,23 @@ mjx-container[jax="CHTML"] {
         text-align: center !important;
         margin-top: 10px;
     }
+
+    /* 8. Fix White Space in Marginal Tables on Mobile */
+    .marginal-section {
+        flex: 0 1 auto !important;
+        /* Grow based on content, not space */
+        width: fit-content !important;
+        /* Wrap tightly */
+        min-width: 0 !important;
+        /* Allow shrinking */
+        max-width: 100%;
+        /* Don't overflow */
+    }
+
+    /* Ensure container centers them */
+    .marginal-container {
+        justify-content: center;
+    }
 }
 
 @media screen and (max-width: 600px) {
