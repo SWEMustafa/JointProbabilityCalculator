@@ -734,7 +734,7 @@ input:checked+.slider:before {
 }
 
 /* Fix for 10x10 Matrix Overflow & Global Table Scroll */
-.detail-view,
+/* Fix for 10x10 Matrix Overflow & Global Table Scroll */
 #joint-table,
 .results-table,
 .grid-wrapper {
