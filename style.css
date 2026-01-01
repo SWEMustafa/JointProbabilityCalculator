@@ -737,6 +737,14 @@ input:checked+.slider:before {
 /* Fix for 10x10 Matrix Overflow & Global Table Scroll */
 /* Fix for 10x10 Matrix Overflow & Global Table Scroll */
 #joint-table,
+#cond-table-given-x,
+#cond-table-given-y,
+#marginal-x-table,
+#marginal-y-table,
+#sum-table,
+#poisson-table,
+#binomial-table,
+#geo-table,
 .grid-wrapper {
     display: block;
     width: 100%;
