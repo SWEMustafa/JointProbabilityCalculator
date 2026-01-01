@@ -1326,46 +1326,39 @@ mjx-container[jax="CHTML"] {
 
     /* 4. Restore Internal Tablet Scroll & Bezel Limit */
     .tablet-bezel {
-        height: auto;
-        /* Restore auto height for "Universal Scroll" */
+        height: 80vh;
+        /* FIXED HEIGHT for "App Mode" */
         min-height: 600px;
-        /* Minimum legible size */
-        max-height: none !important;
-        /* Allow infinite growth */
+        max-height: 900px !important;
         width: 85%;
-        /* CHANGED: 95% -> 85% to keep more whitespace on sides */
         max-width: 850px !important;
-        /* Ensure fit */
         padding: 10px;
         border-radius: 20px;
         margin: 0 auto;
-        /* Center strictly */
-        overflow: visible !important;
-        /* Let content flow out */
+        overflow: hidden !important;
+        /* Contain the scroll inside */
     }
 
     .tablet-screen {
-        height: auto;
-        /* Grow with content */
+        height: 100%;
+        /* Fill the fixed bezel */
         width: 100%;
         border-radius: 12px;
         overflow-y: hidden;
-        /* Vertical handled by parent now */
         overflow-x: auto;
-        /* ENABLE HORIZONTAL SCROLL if content is too wide */
+        /* Keep horizontal scroll for wide tables */
     }
 
     /* 5. Restore Internal Scroll Wrapper */
     #screen-scroll-container {
-        overflow-y: visible;
-        overflow-x: visible;
-        /* Let parent handle or let it overflow naturally? */
-        /* Actually, putting overflow-x on tablet-screen is safer */
-        height: auto;
-        padding-right: 0;
+        overflow-y: auto;
+        /* RESTORE INTERNAL SCROLL */
+        overflow-x: hidden;
+        /* Parent (.tablet-screen) handles x-scroll for whole screen if needed */
+        height: 100%;
+        /* Full height of bezel */
+        padding-right: 2px;
         width: 100%;
-        min-width: 0;
-        /* Allow flex item to shrink so scroll works */
     }
 
     /* FIX for Results Menu Grid Overflow */
