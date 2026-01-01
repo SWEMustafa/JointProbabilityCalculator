@@ -1423,21 +1423,36 @@ mjx-container[jax="CHTML"] {
         margin-bottom: 0.75rem;
     }
 
-    /* 3. Denser Inputs */
+    /* 3. Denser Inputs & Wrapping */
     .input-row {
         gap: 0.75rem;
-        /* Reduced from 1.5rem */
+        flex-wrap: wrap;
+        /* Allow items to wrap */
+        justify-content: center;
+        /* Center them */
+        margin-bottom: 0.5rem;
     }
 
     .input-group {
-        min-width: 0;
-        /* Allow shrinking */
+        min-width: 45%;
+        /* Inputs take half width roughly */
+        flex: 1 1 auto;
     }
 
     .input-group input {
         padding: 0.5rem;
-        /* Smaller touch targets */
         font-size: 0.9rem;
+    }
+
+    /* Make buttons take appropriate space on mobile */
+    .input-row button,
+    .secondary-btn {
+        flex: 1 1 30%;
+        /* Grow to fill space, at least 30% wide */
+        font-size: 0.85rem;
+        padding: 0.5rem;
+        white-space: nowrap;
+        min-width: 80px;
     }
 
     /* 4. Matrix & Grid Scaling (Critical for overflow) */
