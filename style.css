@@ -1336,8 +1336,8 @@ mjx-container[jax="CHTML"] {
         min-height: 600px;
         /* Minimum legible size */
         max-height: 900px !important;
-        width: 95%;
-        /* Don't touch edges */
+        width: 85%;
+        /* CHANGED: 95% -> 85% to keep more whitespace on sides */
         max-width: 850px !important;
         /* Ensure fit */
         padding: 10px;
@@ -1396,8 +1396,8 @@ mjx-container[jax="CHTML"] {
     }
 
     .tablet-bezel {
-        width: 100%;
-        /* Use full width on very small screens */
+        width: 88%;
+        /* Slightly wider on phone but still leaving margins (12% space) */
         border-radius: 15px;
         /* Smaller radius */
         min-height: 80vh;
