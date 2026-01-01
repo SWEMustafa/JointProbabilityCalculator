@@ -140,7 +140,7 @@ header {
     padding: 15px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     width: 92%;
-    max-width: 1100px;
+    max-width: 850px;
     height: 75vh;
     min-height: 600px;
     max-height: 800px !important;
@@ -1338,7 +1338,7 @@ mjx-container[jax="CHTML"] {
         max-height: 900px !important;
         width: 95%;
         /* Don't touch edges */
-        max-width: 100%;
+        max-width: 850px !important;
         /* Ensure fit */
         padding: 10px;
         border-radius: 20px;
