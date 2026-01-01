@@ -218,27 +218,11 @@ header {
 #app-binomial,
 #app-geometric,
 #app-poisson,
-#app-bernoulli {
+#app-bernoulli,
+.detail-view {
     width: 95%;
     max-width: 850px;
     margin: 0 auto;
-    padding-bottom: 50px;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    display: block;
-    box-sizing: border-box;
-}
-
-/* Detail Views: Shrink to fit content */
-.detail-view {
-    width: fit-content;
-    /* Shrink to content width */
-    max-width: 95%;
-    /* But don't exceed 95% of screen */
-    min-width: 50%;
-    /* Optional: prevent looking too thin */
-    margin: 0 auto;
-    /* Center it */
     padding-bottom: 50px;
     margin-top: 0 !important;
     padding-top: 0 !important;
