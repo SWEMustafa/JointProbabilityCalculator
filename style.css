@@ -198,9 +198,14 @@ header {
 }
 
 /* ================= THE SPACER (Headroom Fix) ================= */
-.scroll-spacer {
+/* ================= THE SPACER (Headroom Fix) ================= */
+/* SCOPED SPACER: Only for Calculators, NOT matching Detail Apps */
+.calculator-body::before {
+    content: "";
+    display: block;
     width: 100%;
     min-height: 85px;
+    /* Headroom */
     flex-shrink: 0;
 }
 
