@@ -727,17 +727,25 @@ input:checked+.slider:before {
     font-size: 1rem;
 }
 
-/* Fix for 10x10 Matrix Overflow */
+/* Fix for 10x10 Matrix Overflow & Global Table Scroll */
+.detail-view,
+#joint-table,
+.results-table,
 .grid-wrapper {
     display: block;
-    /* Was inline-block, block allows width control */
     width: 100%;
     /* Take full width of the parent card */
-    overflow-x: auto;
-    /* ENABLE HORIZONTAL SCROLL */
+    overflow-x: auto !important;
+    /* ENABLE HORIZONTAL SCROLL EVERYWHERE */
+    -webkit-overflow-scrolling: touch;
+}
+
+.grid-wrapper {
     background: white;
     padding: 1rem;
     border-radius: 8px;
+
+
     border: 1px solid #e9ecef;
     white-space: nowrap;
     /* Prevents rows from wrapping weirdly */
