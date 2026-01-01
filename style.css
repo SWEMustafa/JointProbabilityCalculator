@@ -90,11 +90,13 @@ header {
 }
 
 .ad-banner-bottom {
-    width: 728px;
+    width: 100%;
+    max-width: 970px;
     height: 90px;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0 auto;
 }
 
 /* ================= MAIN GRID ================= */
