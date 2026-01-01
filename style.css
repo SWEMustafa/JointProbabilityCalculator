@@ -83,10 +83,13 @@ header {
 .bottom-banner-container {
     flex: 0 0 90px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    /* Push items to edges */
     align-items: center;
     background: white;
     border-top: 1px solid #e9ecef;
+    padding: 0 40px;
+    /* Add side padding */
 }
 
 .ad-banner-bottom {
@@ -96,7 +99,12 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
+    margin: 0;
+    /* Remove auto margin to allow side-by-side */
+    background: #f1f3f5;
+    /* Make it visible */
+    flex-grow: 1;
+    /* Allow it to take available space */
 }
 
 /* ================= MAIN GRID ================= */
