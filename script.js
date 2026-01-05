@@ -10,7 +10,7 @@ let poissonResults = null;
 // =================== ROUTING CONFIGURATION ===================
 // Map "Internal App ID" -> "Public URL Path"
 const APP_ROUTES = {
-    'joint': 'discrete-probability-calculator',      // Default App
+    'joint': '',      // Default App (Root)
     'binomial': 'binomial-distribution',
     'geometric': 'geometric-distribution',
     'bernoulli': 'bernoulli-distribution',
