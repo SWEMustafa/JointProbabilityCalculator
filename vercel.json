@@ -1,3 +1,10 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/discrete-probability-calculator",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
