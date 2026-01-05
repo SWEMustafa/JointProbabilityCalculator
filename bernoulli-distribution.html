@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="qIx_tmJz-EOw77YfDhMgByBmowtSZNBBIxK8u6AQjw4" />
+    <title>StatSolver - Free Discrete Probability Calculators</title>
+    <meta name="description"
+        content="Calculate Bernoulli distribution statistics instantly. Find the mean, variance, and standard deviation for single-trial probability problems.">
+    <link rel="canonical" href="https://statsolver.it.com/bernoulli-distribution">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="/favicon.svg" alt="StatSolver Logo" class="brand-icon">
+            <span class="brand-name">StatSolver</span>
+        </div>
+        <div class="ad-banner-top">
+            <script async
+                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3219678174256241"
+                crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
+                data-ad-slot="3930429077" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </header>
+
+    <main class="main-grid">
+        <aside class="ad-sidebar-left">
+            <script async
+                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3219678174256241"
+                crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
+                data-ad-slot="1823140481" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </aside>
+
+        <section class="tablet-container">
+            <div class="tablet-bezel">
+                <div class="tablet-screen">
+
+                    <div id="screen-scroll-container">
+
+
+
+                        <div class="calculator-body" id="input-screen">
+                            <h3>Discrete Probability Calculator</h3>
+                            <div class="calc-section">
+                                <h4>1. Define Dimensions</h4>
+
+                                <div class="precision-toggle-wrapper">
+                                    <label class="switch-label precision-toggle"
+                                        data-title="Show up to 10 decimal places (e.g. 0.3333333333)">
+                                        <span class="switch-text">High Precision</span>
+                                        <label class="switch">
+                                            <input type="checkbox" id="precision-checkbox"
+                                                onchange="togglePrecision(this)">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>Rows (X)</label>
+                                        <input type="number" id="rows-input" min="2" max="10" value="2">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Cols (Y)</label>
+                                        <input type="number" id="cols-input" min="2" max="10" value="2">
+                                    </div>
+                                    <button class="secondary-btn" id="generate-btn">Generate</button>
+                                    <button class="secondary-btn" id="random-btn">Random</button>
+                                    <button class="secondary-btn history-btn" id="history-btn">History</button>
+                                </div>
+                            </div>
+
+                            <div class="calc-section table-section">
+                                <h4>2. Input Probabilities</h4>
+                                <p class="subtext">Enter values for P(X,Y).</p>
+                                <div class="grid-wrapper" id="grid-container"></div>
+                                <div id="prob-sum-indicator" class="prob-sum-indicator">
+                                    <span id="prob-sum-text">Total Probability: <strong>0.00</strong></span>
+                                </div>
+                            </div>
+
+                            <div id="error-container" class="error-container hidden">
+                                <span id="error-message"></span>
+                            </div>
+
+                            <div class="calc-section no-bg">
+                                <h4>3. Calculate</h4>
+                                <button class="primary-action-btn" id="calculate-btn">CALCULATE RESULTS</button>
+                            </div>
+
+                            <div class="educational-content"
+                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #2c3e50; text-align: left;">
+                                <h3>Quick Summary</h3>
+                                <p><strong>A Joint Probability Distribution shows the likelihood of two different events
+                                        (X and Y) happening at the same time.</strong></p>
+                                <h4 style="margin-top:15px;">How it Works</h4>
+                                <p>This calculator helps you analyze the relationship between two variables. You create
+                                    a table (matrix) where the rows represent outcomes for Event X and columns represent
+                                    outcomes for Event Y.</p>
+                                <h4 style="margin-top:15px;">What it Calculates</h4>
+                                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                                    <li><strong>Marginal Probabilities:</strong> The probability of just X or just Y
+                                        happening (ignoring the other).</li>
+                                    <li><strong>Covariance & Correlation:</strong> A measure of how strongly X and Y are
+                                        related. Are they independent, or do they move together?</li>
+                                    <li><strong>Conditional Probability:</strong> If we know Y happened, what is the new
+                                        probability of X?</li>
+                                </ul>
+                                <h4>Real-World Example</h4>
+                                <p>
+                                    <strong>Weather vs. Traffic:</strong> Let <strong>X</strong> be the weather (Sunny,
+                                    Rainy) and <strong>Y</strong> be the traffic (Light, Heavy). A Joint Probability
+                                    table would show you the specific chance of it being <em>Rainy AND Heavy
+                                        Traffic</em> at the same time.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="results-menu hidden" id="results-screen">
+                            <button class="nav-back-btn" onclick="showInputs()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                                </svg>
+                                Back
+                            </button>
+                            <div class="app-grid">
+                                <div class="app-card" onclick="showDetailView('detail-joint')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                                            <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+                                        </svg></div>
+                                    <span>Joint<br>Distribution</span>
+                                </div>
+                                <div class="app-card" onclick="showDetailView('detail-marginal')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <path d="M18 20V10" stroke-linecap="round" />
+                                            <path d="M12 20V4" stroke-linecap="round" />
+                                            <path d="M6 20v-6" stroke-linecap="round" />
+                                        </svg></div>
+                                    <span>Marginal<br>Distribution</span>
+                                </div>
+                                <div class="app-card" onclick="showDetailView('detail-sum')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <path d="M3 20h18" stroke-linecap="round" />
+                                            <path d="M6 16l4-4 4 4 4-4" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                            <circle cx="17" cy="7" r="4" stroke-width="1.5" />
+                                            <path d="M17 5v2l1.5 1.5" stroke-linecap="round" />
+                                        </svg></div>
+                                    <span>Distribution<br>of Sum</span>
+                                </div>
+                                <div class="app-card" onclick="showDetailView('detail-dependency')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <circle cx="18" cy="5" r="3" />
+                                            <circle cx="6" cy="12" r="3" />
+                                            <circle cx="18" cy="19" r="3" />
+                                            <path d="M8.5 13.5l7 4M8.5 10.5l7-4" stroke-width="1.5" />
+                                        </svg></div>
+                                    <span>Dependency<br>Check</span>
+                                </div>
+                                <div class="app-card" onclick="showDetailView('detail-expectation')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <rect x="4" y="12" width="4" height="8" rx="1" />
+                                            <rect x="10" y="8" width="4" height="12" rx="1" />
+                                            <rect x="16" y="4" width="4" height="16" rx="1" />
+                                        </svg></div>
+                                    <span>Expectation &<br>Variance</span>
+                                </div>
+                                <div class="app-card" onclick="showDetailView('detail-covariance')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <path d="M3 20h18" stroke-linecap="round" />
+                                            <path d="M3 14l6-6 4 4 8-10" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                        </svg></div>
+                                    <span>Covariance &<br>Correlation</span>
+                                </div>
+                                <div class="app-card" onclick="showDetailView('detail-conditional')">
+                                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="#3498db"
+                                            stroke-width="2">
+                                            <path
+                                                d="M9 3H5a2 2 0 0 0-2 2v4m0 10h4a2 2 0 0 0 2-2v-4m10 0h-4a2 2 0 0 0-2 2v4m0-10h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></div>
+                                    <span>Conditional<br>Probability</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calculator-body hidden" id="app-binomial">
+                            <h3>Binomial Distribution Calculator</h3>
+                            <div class="calc-section">
+                                <h4>Parameters</h4>
+
+                                <div class="precision-toggle-wrapper">
+                                    <label class="switch-label"
+                                        data-title="Show up to 10 decimal places (e.g. 0.3333333333)">
+                                        <span class="switch-text">High Precision</span>
+                                        <label class="switch">
+                                            <input type="checkbox" onchange="togglePrecision(this)">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>n (Trials)</label>
+                                        <input type="number" id="binomial-n" min="1" max="50" value="10">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>p (Success Prob)</label>
+                                        <input type="text" id="binomial-p" placeholder="0.5" value="0.5">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calc-section no-bg">
+                                <button class="primary-action-btn" id="binomial-calculate-btn">CALCULATE
+                                    DISTRIBUTION</button>
+                            </div>
+                            <div id="binomial-results" class="hidden">
+                                <div class="calc-section">
+                                    <h4>Statistics</h4>
+                                    <div id="binomial-stats" class="quick-stats"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Distribution</h4>
+                                    <div id="binomial-histogram" class="histogram-container"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Table</h4>
+                                    <div id="binomial-table"></div>
+                                </div>
+                            </div>
+
+                            <div class="educational-content"
+                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #3498db;">
+                                <h3>Quick Summary</h3>
+                                <p><strong>The Binomial Distribution calculates the probability of getting a specific
+                                        number of "wins" (successes) out of a fixed number of tries.</strong></p>
+
+                                <h4 style="margin-top:15px;">How it Works</h4>
+                                <p>The Binomial Distribution is one of the most useful tools in statistics. It looks at
+                                    a set number of independent trials where the chance of success is always the same.
+                                    It helps you predict outcomes when there are only two possibilities, like Pass or
+                                    Fail.</p>
+
+                                <h4 style="margin-top:15px;">Key Characteristics</h4>
+                                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                                    <li><strong>Fixed Trials (n):</strong> You repeat the process a specific number of
+                                        times.</li>
+                                    <li><strong>Binary Outcome:</strong> Each time, the result is either a Success or a
+                                        Failure.</li>
+                                    <li><strong>Independence:</strong> The result of one try does not change the result
+                                        of the next one.</li>
+                                    <li><strong>Constant Probability (p):</strong> The chance of winning stays the same
+                                        every time.</li>
+                                </ul>
+
+                                <h4>Real-World Examples</h4>
+                                <p>
+                                    <strong>Quality Control:</strong> If a factory knows that 1% of their lightbulbs are
+                                    usually broken, they can calculate the odds that exactly 3 out of 100 bulbs in a box
+                                    will be defective.<br><br>
+                                    <strong>Medical Testing:</strong> If a medicine cures 80% of people, doctors can
+                                    predict how likely it is that 8 out of 10 patients will recover.
+                                </p>
+
+                                <h4 style="margin-top:15px;">The Formula</h4>
+                                <p>To find the probability of exactly <em>k</em> successes in <em>n</em> trials:</p>
+                                <p
+                                    style="background: white; padding: 10px; border-radius: 4px; font-family: sans-serif;">
+                                    P(X = k) = (n choose k) * p^k * (1-p)^(n-k)</p>
+                            </div>
+                        </div>
+
+                        <div class="calculator-body hidden" id="app-geometric">
+                            <h3>Geometric Distribution Calculator</h3>
+                            <div class="calc-section">
+                                <h4>Parameters</h4>
+
+                                <div class="precision-toggle-wrapper">
+                                    <label class="switch-label"
+                                        data-title="Show up to 10 decimal places (e.g. 0.3333333333)">
+                                        <span class="switch-text">High Precision</span>
+                                        <label class="switch">
+                                            <input type="checkbox" onchange="togglePrecision(this)">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </label>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>Probability of Success (p)</label>
+                                        <input type="text" id="geo-p" placeholder="0.5" value="0.5">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calc-section no-bg">
+                                <button class="primary-action-btn" id="btn-calc-geometric">CALCULATE</button>
+                            </div>
+                            <div id="geo-results" class="hidden">
+                                <div class="calc-section">
+                                    <h4>Statistics</h4>
+                                    <div id="geo-stats" class="quick-stats"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Distribution</h4>
+                                    <div id="geo-chart" class="histogram-container"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Table</h4>
+                                    <div id="geo-table"></div>
+                                </div>
+                            </div>
+
+                            <div class="educational-content"
+                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #9b59b6;">
+                                <h3>Quick Summary</h3>
+                                <p><strong>The Geometric Distribution calculates how many times you need to try
+                                        something before you get your first success.</strong></p>
+
+                                <h4 style="margin-top:15px;">How it Works</h4>
+                                <p>This model answers the question: "How long do I have to wait?" It looks at a sequence
+                                    of independent trials and tells you the probability that your first win will happen
+                                    on a specific attempt.</p>
+
+                                <h4 style="margin-top:15px;">When to use it</h4>
+                                <p>Use this when you are repeating a process over and over until a specific event
+                                    happens. The attempts must be independent, and your chance of success must stay the
+                                    same every time.</p>
+
+                                <h4>Real-World Scenarios</h4>
+                                <p>
+                                    <strong>Sales:</strong> How many cold calls does a salesperson need to make before
+                                    making their first sale?<br><br>
+                                    <strong>Drilling:</strong> How many wells does a company need to drill before
+                                    hitting oil?<br><br>
+                                    <strong>Logins:</strong> How many times does a user guess a password before getting
+                                    it right?
+                                </p>
+
+                                <h4 style="margin-top:15px;">The Formula</h4>
+                                <p>The probability that your first success happens on trial number <em>k</em>:</p>
+                                <p
+                                    style="background: white; padding: 10px; border-radius: 4px; font-family: sans-serif;">
+                                    P(X = k) = (1-p)^(k-1) * p</p>
+                            </div>
+                        </div>
+
+                        <div class="calculator-body hidden" id="app-bernoulli">
+                            <h1>Bernoulli Distribution Calculator</h1>
+
+                            <div class="calc-section">
+                                <div class="calc-header-row">
+                                    <h4>Parameters</h4>
+                                    <div class="precision-toggle-wrapper">
+                                        <label class="switch-label"
+                                            data-title="Show up to 10 decimal places (e.g. 0.3333333333)">
+                                            <span class="switch-text">High Precision</span>
+                                            <label class="switch">
+                                                <input type="checkbox" onchange="togglePrecision(this)">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>p (Probability of Success)</label>
+                                        <input type="text" id="bernoulli-p" placeholder="0.5" value="0.5">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="calc-section no-bg">
+                                <button class="primary-action-btn" id="btn-calc-bernoulli">CALCULATE</button>
+                            </div>
+
+                            <div id="bernoulli-results" class="hidden">
+                                <div class="calc-section">
+                                    <h4>Statistics</h4>
+                                    <div id="bernoulli-stats" class="quick-stats"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Distribution</h4>
+                                    <div id="bernoulli-chart" class="histogram-container"></div>
+                                </div>
+
+                                <div class="calc-section">
+                                    <h4>Run Experiment (Law of Large Numbers)</h4>
+                                    <p class="subtext">Flip the coin repeatedly to see the experimental probability
+                                        approach the theoretical probability.</p>
+
+                                    <div class="input-row" style="justify-content: center; margin-bottom: 1.5rem;">
+                                        <button class="secondary-btn" onclick="runBernoulliExperiment(1)">Flip
+                                            1x</button>
+                                        <button class="secondary-btn" onclick="runBernoulliExperiment(100)">Flip
+                                            100x</button>
+                                        <button class="secondary-btn" onclick="resetBernoulliExperiment()"
+                                            style="background: #e74c3c; color: white;">Reset</button>
+                                    </div>
+
+                                    <div class="result-card" style="text-align: center;">
+                                        <div class="quick-stats">
+                                            <div class="quick-stat-item">
+                                                <span class="quick-stat-label">Total Flips:</span>
+                                                <span class="quick-stat-value" id="exp-total">0</span>
+                                            </div>
+                                            <div class="quick-stat-item">
+                                                <span class="quick-stat-label">Heads (1):</span>
+                                                <span class="quick-stat-value" id="exp-heads">0</span>
+                                            </div>
+                                            <div class="quick-stat-item">
+                                                <span class="quick-stat-label">Experimental P:</span>
+                                                <span class="quick-stat-value" id="exp-prob">0.0000</span>
+                                            </div>
+                                        </div>
+
+                                        <div style="margin-top: 1.5rem;">
+                                            <div
+                                                style="display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.85rem; font-weight: 600;">
+                                                <span>Experimental P</span>
+                                                <span>Theoretical P (<span id="theory-p-label">0.5</span>)</span>
+                                            </div>
+                                            <div
+                                                style="width: 100%; height: 24px; background: #ecf0f1; border-radius: 12px; position: relative; overflow: hidden;">
+                                                <div id="exp-bar"
+                                                    style="width: 0%; height: 100%; background: #3498db; transition: width 0.3s;">
+                                                </div>
+                                                <div id="theory-marker"
+                                                    style="position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #e74c3c; transform: translateX(-50%); z-index: 2;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="educational-content"
+                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #e67e22;">
+                                <h3>Quick Summary</h3>
+                                <p><strong>The Bernoulli Distribution describes a single event that has a Yes or No
+                                        outcome, like one coin flip or one pass/fail test.</strong></p>
+
+                                <h4 style="margin-top:15px;">How it Works</h4>
+                                <p>This is the simplest building block of probability. It models a single experiment
+                                    with exactly two possible results: "Success" (1) and "Failure" (0).</p>
+
+                                <h4 style="margin-top:15px;">Relationships</h4>
+                                <p>Think of Bernoulli as the starting point. If you repeat a Bernoulli trial many times,
+                                    you create a <strong>Binomial Distribution</strong>. If you keep repeating it until
+                                    you finally win, that creates a <strong>Geometric Distribution</strong>.</p>
+
+                                <h4>Real-World Examples</h4>
+                                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                                    <li><strong>Coin Flip:</strong> A single toss landing on Heads.</li>
+                                    <li><strong>Email Marketing:</strong> Whether one specific customer opens your email
+                                        or ignores it.</li>
+                                    <li><strong>Exams:</strong> Whether a student passes or fails a test.</li>
+                                </ul>
+
+                                <h4>Key Stats</h4>
+                                <ul style="margin-left: 20px;">
+                                    <li><strong>Mean (Average):</strong> Equal to the probability p.</li>
+                                    <li><strong>Variance:</strong> Equal to p times (1 minus p).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="calculator-body hidden" id="app-poisson">
+                            <h3>Poisson Distribution Calculator</h3>
+
+                            <div class="calc-section">
+                                <div class="calc-header-row">
+                                    <h4>Parameters</h4>
+                                    <div class="precision-toggle-wrapper">
+                                        <label class="switch-label"
+                                            data-title="Show up to 10 decimal places (e.g. 0.3333333333)">
+                                            <span class="switch-text">High Precision</span>
+                                            <label class="switch">
+                                                <input type="checkbox" onchange="togglePrecision(this)">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>λ (Average Rate)</label>
+                                        <input type="number" id="poisson-lambda" min="0" step="0.1" value="5">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="calc-section no-bg">
+                                <button class="primary-action-btn" id="btn-calc-poisson">CALCULATE</button>
+                            </div>
+
+                            <div id="poisson-results" class="hidden">
+                                <div class="calc-section">
+                                    <h4>Statistics</h4>
+                                    <div id="poisson-stats" class="quick-stats"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Distribution</h4>
+                                    <div id="poisson-chart" class="histogram-container"></div>
+                                </div>
+                                <div class="calc-section">
+                                    <h4>Probability Table</h4>
+                                    <div id="poisson-table"></div>
+                                </div>
+                            </div>
+
+                            <div class="educational-content"
+                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #2ecc71;">
+                                <h3>Quick Summary</h3>
+                                <p><strong>The Poisson Distribution predicts how many times an event is likely to happen
+                                        within a specific period of time or space.</strong></p>
+
+                                <h4 style="margin-top:15px;">How it Works</h4>
+                                <p>Unlike the other calculators here, the Poisson distribution does not have a fixed
+                                    number of trials. Instead, events simply happen at a certain average rate. It helps
+                                    you model independent events occurring in a fixed interval.</p>
+
+                                <h4 style="margin-top:15px;">Key Assumptions</h4>
+                                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                                    <li>Events happen independently of each other.</li>
+                                    <li>The average rate (lambda) stays constant over time.</li>
+                                    <li>Two events cannot happen at the exact same instant.</li>
+                                </ul>
+
+                                <h4>Classic Examples</h4>
+                                <p>
+                                    <strong>Call Centers:</strong> Estimating the number of support calls an agent will
+                                    receive in the next hour.<br><br>
+                                    <strong>Traffic:</strong> Counting the number of cars passing through a toll booth
+                                    every minute.<br><br>
+                                    <strong>Web Servers:</strong> Predicting the number of visitors hitting a website
+                                    every second.
+                                </p>
+
+                                <h4 style="margin-top:15px;">The Parameter (Lambda)</h4>
+                                <p>The symbol <strong>Lambda</strong> represents the average number of events expected
+                                    in the time frame. A unique feature of Poisson is that the Mean and the Variance are
+                                    both exactly equal to Lambda.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-joint">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Joint Distribution P(X, Y)</h3>
+                            </div>
+                            <div id="joint-table"></div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-marginal">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Marginal Distributions</h3>
+                            </div>
+                            <div class="marginal-container">
+                                <div class="marginal-section">
+                                    <h4>P(X)</h4>
+                                    <div id="marginal-x-table"></div>
+                                </div>
+                                <div class="marginal-section">
+                                    <h4>P(Y)</h4>
+                                    <div id="marginal-y-table"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-sum">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Distribution of Sum (Z = X + Y)</h3>
+                            </div>
+                            <div class="result-card">
+                                <div id="sum-stats"></div>
+                                <div id="sum-histogram" class="histogram-container" style="height: 450px;"></div>
+                            </div>
+                            <div class="result-card">
+                                <div id="sum-table"></div>
+                            </div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-dependency">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Independence Test</h3>
+                            </div>
+                            <div class="formula-header">$$ P(X, Y) = P(X) \cdot P(Y) $$</div>
+                            <div id="dependency-status"></div>
+                            <div id="dependency-reasons"></div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-expectation">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Expectation & Variance</h3>
+                            </div>
+                            <div class="stats-container" id="expectation-stats"></div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-covariance">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Covariance & Correlation</h3>
+                            </div>
+                            <canvas id="covarianceChart" class="chart-canvas" width="600" height="300"></canvas>
+                            <div class="stats-container" id="covariance-stats"></div>
+                            <div class="interpretation-box" id="correlation-interpretation"></div>
+                            <div id="covariance-details"></div>
+                        </div>
+
+                        <div class="detail-view hidden" id="detail-conditional">
+                            <button class="nav-back-btn" onclick="backToResults()">Back to Results</button>
+                            <div class="detail-header">
+                                <h3>Conditional Probability</h3>
+                            </div>
+                            <div class="tab-container">
+                                <button class="tab-btn active" onclick="switchTab('given-x')">Given X</button>
+                                <button class="tab-btn" onclick="switchTab('given-y')">Given Y</button>
+                            </div>
+                            <div id="cond-content-given-x" class="cond-content">
+                                <h4>P(Y | X)</h4>
+                                <div id="cond-table-given-x"></div>
+                            </div>
+                            <div id="cond-content-given-y" class="cond-content hidden">
+                                <h4>P(X | Y)</h4>
+                                <div id="cond-table-given-y"></div>
+                            </div>
+                        </div>
+
+
+                        <div class="modal-overlay hidden" id="work-modal-overlay">
+                            <div class="work-modal">
+                                <button class="close-modal-btn" onclick="closeWorkModal()">×</button>
+                                <div id="work-content"></div>
+                            </div>
+                        </div>
+                        <div class="modal-overlay hidden" id="history-modal-overlay">
+                            <div class="work-modal">
+                                <button class="close-modal-btn" onclick="closeHistoryModal()">×</button>
+                                <h3 style="margin-bottom: 1.5rem; color: #2c3e50;">Calculation History</h3>
+                                <div id="history-content"></div>
+                                <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="menu-sidebar">
+            <a href="/" class="menu-btn active" id="nav-joint">Discrete Joint Probability
+                Calculator</a>
+            <a href="/bernoulli-distribution" class="menu-btn btn-lvl-3" id="nav-bernoulli">Bernoulli Distribution</a>
+            <a href="/binomial-distribution" class="menu-btn btn-lvl-4" id="nav-binomial">Binomial Distribution</a>
+            <a href="/geometric-distribution" class="menu-btn btn-lvl-5" id="nav-geometric">Geometric Distribution</a>
+            <a href="/poisson-distribution" class="menu-btn btn-lvl-6" id="nav-poisson">Poisson Distribution</a>
+        </aside>
+    </main>
+
+    <div class="bottom-banner-container">
+        <div class="ad-banner-bottom" style="margin-right: 20px;">
+            <script async
+                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3219678174256241"
+                crossorigin="anonymous"></script>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
+                data-ad-slot="8663881007" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        <footer style='text-align: right; white-space: nowrap;'>
+            <a href='/privacy.html'
+                style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-right: 10px;'>Privacy
+                Policy</a>
+            <span style='color: #ccc;'>|</span>
+            <a href='/about.html'
+                style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-left: 10px; margin-right: 10px;'>About</a>
+            <span style='color: #ccc;'>|</span>
+            <a href='/terms.html'
+                style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-left: 10px; margin-right: 10px;'>Terms
+                of Service</a>
+            <span style='color: #ccc;'>|</span>
+            <span style='color: #95a5a6; font-size: 0.85rem; margin-left: 10px;'>© 2025 SolveStat</span>
+        </footer>
+    </div>
+
+
+    <script src="/script.js"></script>
+</body>
+
+</html>
