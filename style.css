@@ -1826,3 +1826,88 @@ mjx-container[jax="CHTML"] {
         min-height: 350px;
     }
 }
+
+/* AUDIENCE SECTION (Trust Signals) */
+.audience-section {
+    padding: 5rem 5%;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.audience-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    text-align: center;
+    border: 1px solid #e9ecef;
+    transition: transform 0.2s;
+}
+
+.audience-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+}
+
+.icon-circle {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: #ebf5fb;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.audience-card h3 {
+    font-size: 1.25rem;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.audience-card p {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* SEO SECTION (Understanding Probability) */
+.seo-section {
+    padding: 5rem 5%;
+    background: white;
+    border-top: 1px solid #e9ecef;
+}
+
+.seo-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.seo-section p {
+    color: #34495e;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+
+/* RESPONSIVE AUDIENCE GRID */
+@media (max-width: 768px) {
+    .audience-grid {
+        grid-template-columns: 1fr;
+    }
+}
