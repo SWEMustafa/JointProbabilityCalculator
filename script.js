@@ -10,7 +10,7 @@ let poissonResults = null;
 // =================== ROUTING CONFIGURATION ===================
 // Map "Internal App ID" -> "Public URL Path"
 const APP_ROUTES = {
-    'joint': '',      // Default App (Root)
+    'joint': 'joint-distribution',      // Updated Root
     'binomial': 'binomial-distribution',
     'geometric': 'geometric-distribution',
     'bernoulli': 'bernoulli-distribution',
@@ -2941,11 +2941,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. Initialize Grid Helpers
-    document.getElementById('grid-container').innerHTML = `
+    const gridContainer = document.getElementById('grid-container');
+    if (gridContainer) {
+        gridContainer.innerHTML = `
         <div style="width: 100%; white-space: normal; text-align: center; padding: 2rem; color: #7f8c8d; background: #f8f9fa; border-radius: 8px; border: 2px dashed #bdc3c7;">
             Please define dimensions above and click <strong>Generate</strong> to start.
         </div>
     `;
+    }
 
     // ===============================================
     // 2. ROUTER: HASH REMOVER & URL LOADER

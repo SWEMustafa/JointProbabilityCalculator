@@ -3,8 +3,8 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/index.html"
+      "source": "/joint-distribution",
+      "destination": "/joint-distribution.html"
     }
   ],
   "headers": [
