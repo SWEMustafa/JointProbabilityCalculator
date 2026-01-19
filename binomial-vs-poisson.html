@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binomial vs. Poisson - StatSolver</title>
+    <title>How I Used Probability Distributions to Solve Real Problems - StatSolver</title>
+    <meta name="description"
+        content="A walkthrough of how I applied Joint, Binomial, Geometric, and Poisson distributions to solve real-world probability problems in my coursework.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         body {
             font-family: sans-serif;
-            line-height: 1.6;
+            line-height: 1.8;
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
@@ -18,16 +20,37 @@
 
         h1 {
             color: #2c3e50;
+            line-height: 1.3;
         }
 
         h2 {
             color: #3498db;
-            margin-top: 30px;
+            margin-top: 40px;
         }
 
         h3 {
             color: #2c3e50;
             margin-top: 25px;
+        }
+
+        .intro {
+            font-size: 1.1rem;
+            color: #555;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        .highlight-box {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .highlight-box strong {
+            color: #2c3e50;
         }
     </style>
 </head>
@@ -41,68 +64,103 @@
         </a>
     </header>
 
-    <h1>Binomial vs. Poisson: A Guide to Distinguishing Distributions</h1>
+    <h1>How I Used Probability Distributions to Solve Real Problems</h1>
 
-    <section>
-        <p>
-            My goal for this guide was to brainstorm and implement a clear logic for distinguishing between two of the
-            most commonly confused concepts in statistics: the Binomial and Poisson distributions. I aimed to execute
-            specific probability queries with the knowledge acquired throughout my probability coursework. I approached
-            this task by beginning with the initial brainstorming of what data constraints I actually had. As these
-            distributions both deal with discrete counts, I realized I would need to look for specific keywords, such as
-            whether I had a fixed number of trials or a fixed timeframe. One example of this is distinguishing between
-            flipping a coin 10 times versus counting emails received in an hour. This distinction benefits me by
-            allowing me to select the correct model before I even begin the calculation.
-        </p>
-    </section>
+    <p class="intro">
+        In my recent probability course, I was tasked with an assignment that required me to move beyond simple formulas
+        and really understand the logic behind data. My goal was to analyze different scenarios ranging from software
+        error rates to movie viewership and determine which statistical distribution fits best.
+    </p>
 
-    <section>
-        <h2>Understanding the Binomial Constraints</h2>
-        <p>
-            In my work with the Binomial distribution, I began discussing and practicing with the idea of fixed trials.
-            Keywords I learned during my study, such as "out of 10 attempts" or "in a sample of 50," proved extremely
-            crucial in creating my models. For all Binomial queries, I began with the assumption that every trial is
-            independent and has a constant probability of success (p).
-        </p>
-        <p>
-            In the formula, I had to choose n (trials) and k (successes), while p remains constant. Later, I learned
-            that if I lack a fixed n, the Binomial model fails. Arguably, the biggest addition to my understanding here
-            was the "binary" nature of the trials. Each individual event must resolve to either Success or Failure. If
-            there were three possible outcomes, I realized I could not use the standard Binomial formula.
-        </p>
-    </section>
+    <p>Here is a breakdown of how I approached these problems and the key takeaways that helped me build the calculators
+        on this site.</p>
 
-    <section>
-        <h2>The Poisson Shift</h2>
-        <p>
-            Based on what I learned about limitations, I gained a deeper understanding of when to switch to the Poisson
-            distribution. Specifically, I determined that Poisson is best for this query when the "trials" are
-            theoretically infinite, but the probability of success is extremely low. I have a deeper understanding that
-            Poisson is about rates, not ratios.
-        </p>
-        <p>
-            For example, I realized that if I am counting the number of cars passing a toll booth, I do not have a fixed
-            "number of cars." I only have an average rate ($\lambda$). Writing the equation for this problem using a
-            Binomial model would cause errors because I lack a definitive n. Instead, I use the Poisson formula, which
-            aggregates the probability based solely on the average rate of occurrence over a time interval.
-        </p>
-    </section>
+    <h2>1. Joint Distributions: The "Error Module" Problem</h2>
 
-    <section>
-        <h2>Summary of Differences</h2>
-        <p>After comparing the two, my understanding of the schema for these problems was strengthened. For example, I
-            realized:</p>
-        <ul>
-            <li><strong>Binomial:</strong> Uses parameters n and p. Best when I have a "ceiling" on the number of
-                attempts.</li>
-            <li><strong>Poisson:</strong> Uses parameter $\lambda$ (Lambda). Best when I have no ceiling on attempts,
-                but I know the average rate.</li>
-        </ul>
-        <p>
-            This has given me some ideas on how to approach future data sets: if the problem provides a sample size, I
-            start with Binomial. If the problem provides a time or space interval, I default to Poisson.
-        </p>
-    </section>
+    <p>One of the most complex parts of the assignment involved <strong>Joint Probability Distributions</strong>. This
+        is where we look at two variables at once to see how they interact.</p>
+
+    <p>I was given a scenario where a program consists of two modules. Let X be the number of errors in the first
+        module, and Y be the number of errors in the second. The assignment provided a joint distribution table
+        representing the likelihood of specific pairs of errors occurring, such as P(0, 0) = 0.2.</p>
+
+    <h3>My Approach</h3>
+    <p>To make sense of this, I had to investigate if the errors in Module 1 were related to Module 2 (Independence).
+    </p>
+
+    <p>First, I calculated the <strong>Marginal Distributions</strong>. I found that the probability of having exactly 1
+        error in Module 1 was 0.3, and the probability of having 1 error in Module 2 was 0.5.</p>
+
+    <p>If they were independent, the probability of both happening at once should be 0.3 × 0.5 = 0.15.</p>
+
+    <div class="highlight-box">
+        <strong>Result:</strong> However, my data showed the actual joint probability was 0.1. Since 0.15 does not equal
+        0.1, I proved that the errors were <strong>Dependent</strong> meaning a bug in one module likely influences the
+        other.
+    </div>
+
+    <h2>2. The Binomial Distribution: The "Star Wars" Problem</h2>
+
+    <p>Next, I tackled a problem that required the <strong>Binomial Distribution</strong>. This model is ideal when you
+        have a fixed number of trials and a binary outcome (Success/Failure).</p>
+
+    <h3>The Scenario</h3>
+    <p>The problem stated that 70% of Star Wars fans watched "The Mandalorian," and of those, 45% plan to watch the
+        upcoming movie "The Mandalorian & Grogu." I needed to calculate the expected viewership from a random sample of
+        10 fans.</p>
+
+    <h3>My Calculation</h3>
+    <p>First, I had to find the true probability (p) of a fan watching the movie. Since this condition depended on them
+        watching the show first, I multiplied the probabilities:</p>
+
+    <div class="highlight-box">
+        <strong>0.70 × 0.45 = 0.315 (or 31.5%)</strong>
+    </div>
+
+    <p>With my probability (p = 0.315) and my sample size (n = 10), I used the Binomial Expected Value formula to
+        determine that we could expect roughly <strong>3.15 fans</strong> to watch the movie. I then used the summation
+        formula to find the probability of at least 5 fans watching, which required adding up the probabilities for 5,
+        6, 7, 8, 9, and 10.</p>
+
+    <h2>3. The Geometric Distribution: The "Hiring Manager" Problem</h2>
+
+    <p>For the <strong>Geometric Distribution</strong>, which models the "waiting time" for the first success, I worked
+        on a hiring scenario.</p>
+
+    <h3>The Scenario</h3>
+    <p>A hiring manager interviews candidates one by one. The probability of any given candidate being qualified is 0.2
+        (or 20%). I needed to find the probability that the 3rd candidate would be the first one hired.</p>
+
+    <h3>My Calculation</h3>
+    <p>The Geometric formula relies on failures preceding a success.</p>
+
+    <p><strong>Logic:</strong> The first two people must fail (0.8 × 0.8), and the third must succeed (0.2).</p>
+
+    <div class="highlight-box">
+        <strong>0.64 × 0.2 = 0.128</strong>
+    </div>
+
+    <p>This result told me there was exactly a <strong>12.8% chance</strong> that the search would end on the third
+        interview. This "waiting game" logic is exactly what the <a href="/geometric-distribution">Geometric
+            calculator</a> on this site is built for.</p>
+
+    <h2>4. The Poisson Distribution: The "Birthday Problem"</h2>
+
+    <p>Finally, I explored the famous <strong>Birthday Problem</strong>: In a group of 31 students, what is the
+        probability that at least two share a birthday?</p>
+
+    <h3>The "Fast" Way (Poisson Approximation)</h3>
+    <p>While I could solve this by multiplying 31 different fractions (the standard combinatorial method), I learned a
+        much faster method using the <strong>Poisson Approximation</strong>.</p>
+
+    <p>By treating a "shared birthday" as a rare event "collision," I used the exponential formula. Calculating the
+        exponent component based on the 31 students, I found the probability of a match was approximately
+        <strong>72%</strong>.</p>
+
+    <div class="highlight-box">
+        <strong>Key Insight:</strong> Using the Poisson approximation allowed me to solve a complex combinatorial
+        problem in just a few lines of math, proving how powerful these distributions can be when applied correctly.
+    </div>
 
     <footer
         style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #eee; color: #95a5a6; font-size: 0.9rem;">
