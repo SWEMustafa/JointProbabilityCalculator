@@ -477,34 +477,25 @@
                                 </div>
                             </div>
 
-                            <div class="educational-content"
-                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #e67e22;">
-                                <h3>Quick Summary</h3>
-                                <p><strong>The Bernoulli Distribution describes a single event that has a Yes or No
-                                        outcome, like one coin flip or one pass/fail test.</strong></p>
-
-                                <h4 style="margin-top:15px;">How it Works</h4>
-                                <p>This is the simplest building block of probability. It models a single experiment
-                                    with exactly two possible results: "Success" (1) and "Failure" (0).</p>
-
-                                <h4 style="margin-top:15px;">Relationships</h4>
-                                <p>Think of Bernoulli as the starting point. If you repeat a Bernoulli trial many times,
-                                    you create a <strong>Binomial Distribution</strong>. If you keep repeating it until
-                                    you finally win, that creates a <strong>Geometric Distribution</strong>.</p>
-
-                                <h4>Real-World Examples</h4>
-                                <ul style="margin-left: 20px; margin-bottom: 15px;">
-                                    <li><strong>Coin Flip:</strong> A single toss landing on Heads.</li>
-                                    <li><strong>Email Marketing:</strong> Whether one specific customer opens your email
-                                        or ignores it.</li>
-                                    <li><strong>Exams:</strong> Whether a student passes or fails a test.</li>
-                                </ul>
-
-                                <h4>Key Stats</h4>
-                                <ul style="margin-left: 20px;">
-                                    <li><strong>Mean (Average):</strong> Equal to the probability p.</li>
-                                    <li><strong>Variance:</strong> Equal to p times (1 minus p).</li>
-                                </ul>
+                            <div class="smart-guide guide-bernoulli" id="bernoulli-guide">
+                                <div class="smart-guide-header" onclick="toggleSmartGuide('bernoulli')">
+                                    <h4><span class="logo-icon">Σ</span> The Fundamental Building Block</h4>
+                                    <button class="smart-guide-toggle" id="bernoulli-guide-toggle">Hide Guide</button>
+                                </div>
+                                <div class="smart-guide-body" id="bernoulli-guide-body">
+                                    <p class="smart-guide-intro">
+                                        In my probability coursework I learned that the Bernoulli distribution is the
+                                        "atom" of statistics. It represents a single trial with a binary outcome like a
+                                        coin flip or a Pass/Fail test. Before I could solve my "Star Wars" assignment
+                                        with 10 fans I first had to determine the probability for just one single fan.
+                                        That single event is a Bernoulli trial. If you repeat this trial n times it
+                                        becomes a Binomial distribution. I built this tool to analyze those single
+                                        moments where an event either happens (1) or it doesn't (0).
+                                    </p>
+                                    <div class="smart-guide-dynamic" id="bernoulli-dynamic-content">
+                                        <!-- Dynamic content injected by JS -->
+                                    </div>
+                                </div>
                             </div>
                         </div>
 

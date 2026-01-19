@@ -442,23 +442,23 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="bernoulli-guide">
+                            <div class="smart-guide guide-bernoulli" id="bernoulli-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('bernoulli')">
-                                    <h4>📘 The Fundamental Building Block</h4>
+                                    <h4><span class="logo-icon">Σ</span> The Fundamental Building Block</h4>
                                     <button class="smart-guide-toggle" id="bernoulli-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="bernoulli-guide-body">
                                     <p class="smart-guide-intro">
-                                        This is the simplest model—a single trial with a binary outcome (Success or
-                                        Failure). I treat this as the "atom" of statistics. If you repeat a Bernoulli
-                                        trial <em>n</em> times, it becomes a Binomial distribution.
+                                        In my probability coursework I learned that the Bernoulli distribution is the
+                                        "atom" of statistics. It represents a single trial with a binary outcome like a
+                                        coin flip or a Pass/Fail test. Before I could solve my "Star Wars" assignment
+                                        with 10 fans I first had to determine the probability for just one single fan.
+                                        That single event is a Bernoulli trial. If you repeat this trial n times it
+                                        becomes a Binomial distribution. I built this tool to analyze those single
+                                        moments where an event either happens (1) or it doesn't (0).
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>You represent a single event with a probability of <span
-                                                class="dynamic-value" id="bernoulli-dynamic-p">0.5</span>.</p>
-                                        <p>This means the Variance is calculated as <em>p(1-p)</em>, which for your
-                                            input would be <span class="dynamic-value"
-                                                id="bernoulli-dynamic-var">0.2500</span>.</p>
+                                    <div class="smart-guide-dynamic" id="bernoulli-dynamic-content">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>
