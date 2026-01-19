@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binomial vs. Poisson - StatSolver</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <header style="margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
+        <a href="/"
+            style="text-decoration: none; color: #333; font-weight: bold; display: flex; align-items: center; gap: 10px;">
+            <img src="/favicon.svg" alt="StatSolver Logo" style="height: 30px;">
+            <span>StatSolver</span>
+        </a>
+    </header>
+
+    <h1>Binomial vs. Poisson: A Guide to Distinguishing Distributions</h1>
+
+    <section>
+        <p>
+            My goal for this guide was to brainstorm and implement a clear logic for distinguishing between two of the
+            most commonly confused concepts in statistics: the Binomial and Poisson distributions. I aimed to execute
+            specific probability queries with the knowledge acquired throughout my probability coursework. I approached
+            this task by beginning with the initial brainstorming of what data constraints I actually had. As these
+            distributions both deal with discrete counts, I realized I would need to look for specific keywords, such as
+            whether I had a fixed number of trials or a fixed timeframe. One example of this is distinguishing between
+            flipping a coin 10 times versus counting emails received in an hour. This distinction benefits me by
+            allowing me to select the correct model before I even begin the calculation.
+        </p>
+    </section>
+
+    <section>
+        <h2>Understanding the Binomial Constraints</h2>
+        <p>
+            In my work with the Binomial distribution, I began discussing and practicing with the idea of fixed trials.
+            Keywords I learned during my study, such as "out of 10 attempts" or "in a sample of 50," proved extremely
+            crucial in creating my models. For all Binomial queries, I began with the assumption that every trial is
+            independent and has a constant probability of success (p).
+        </p>
+        <p>
+            In the formula, I had to choose n (trials) and k (successes), while p remains constant. Later, I learned
+            that if I lack a fixed n, the Binomial model fails. Arguably, the biggest addition to my understanding here
+            was the "binary" nature of the trials. Each individual event must resolve to either Success or Failure. If
+            there were three possible outcomes, I realized I could not use the standard Binomial formula.
+        </p>
+    </section>
+
+    <section>
+        <h2>The Poisson Shift</h2>
+        <p>
+            Based on what I learned about limitations, I gained a deeper understanding of when to switch to the Poisson
+            distribution. Specifically, I determined that Poisson is best for this query when the "trials" are
+            theoretically infinite, but the probability of success is extremely low. I have a deeper understanding that
+            Poisson is about rates, not ratios.
+        </p>
+        <p>
+            For example, I realized that if I am counting the number of cars passing a toll booth, I do not have a fixed
+            "number of cars." I only have an average rate ($\lambda$). Writing the equation for this problem using a
+            Binomial model would cause errors because I lack a definitive n. Instead, I use the Poisson formula, which
+            aggregates the probability based solely on the average rate of occurrence over a time interval.
+        </p>
+    </section>
+
+    <section>
+        <h2>Summary of Differences</h2>
+        <p>After comparing the two, my understanding of the schema for these problems was strengthened. For example, I
+            realized:</p>
+        <ul>
+            <li><strong>Binomial:</strong> Uses parameters n and p. Best when I have a "ceiling" on the number of
+                attempts.</li>
+            <li><strong>Poisson:</strong> Uses parameter $\lambda$ (Lambda). Best when I have no ceiling on attempts,
+                but I know the average rate.</li>
+        </ul>
+        <p>
+            This has given me some ideas on how to approach future data sets: if the problem provides a sample size, I
+            start with Binomial. If the problem provides a time or space interval, I default to Poisson.
+        </p>
+    </section>
+
+    <footer
+        style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #eee; color: #95a5a6; font-size: 0.9rem;">
+        <a href="/privacy.html" style="color: inherit; text-decoration: none;">Privacy & Cookie Policy</a> |
+        <a href="/about.html" style="color: inherit; text-decoration: none;">About</a> |
+        <a href="/terms.html" style="color: inherit; text-decoration: none;">Terms of Service</a>
+        <br>
+        © 2025 SolveStat
+    </footer>
+</body>
+
+</html>
