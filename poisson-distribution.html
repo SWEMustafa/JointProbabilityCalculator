@@ -258,31 +258,24 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="binomial-guide">
+                            <div class="smart-guide guide-binomial" id="binomial-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('binomial')">
-                                    <h4>📘 How I Approach the Binomial Model</h4>
+                                    <h4><span class="smart-guide-icon">Σ</span> How I Approach the Binomial Model</h4>
                                     <button class="smart-guide-toggle" id="binomial-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="binomial-guide-body">
                                     <p class="smart-guide-intro">
-                                        To use this tool, simply enter the number of trials (<em>n</em>) and the
-                                        probability of success (<em>p</em>). I built this to solve problems where you
-                                        have a fixed "ceiling" of attempts—like my coursework assignment where I had to
-                                        model 10 randomly selected Star Wars fans.
+                                        In my probability course I encountered a problem where I had to predict user
+                                        behavior from a small group. I was analyzing a survey of Star Wars fans to see
+                                        how many would watch the new movie. I knew the specific probability of a fan
+                                        watching was 31.5% and I had a fixed sample size of 10 people. This is the
+                                        classic Binomial setup: fixed trials and a binary "Yes/No" outcome. I built this
+                                        calculator to solve that specific type of problem where you need to know the
+                                        odds of getting exactly X successes out of N tries. It is different from other
+                                        models because there is a hard "ceiling" on the number of attempts.
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>Based on your inputs, you are modeling a scenario with <span
-                                                class="dynamic-value" id="binomial-dynamic-n">10</span> distinct trials.
-                                        </p>
-                                        <p>With a probability of <span class="dynamic-value"
-                                                id="binomial-dynamic-p">0.5</span>, you are assuming that each
-                                            individual trial has a <span class="dynamic-value"
-                                                id="binomial-dynamic-percent">50</span>% chance of success.</p>
-                                        <p>This calculator will generate the probability for exactly <em>x</em>
-                                            successes, which is useful if you need to know the odds of getting exactly
-                                            <span class="dynamic-value" id="binomial-dynamic-half">5</span> heads in
-                                            <span class="dynamic-value" id="binomial-dynamic-n2">10</span> coin flips.
-                                        </p>
+                                    <div class="smart-guide-dynamic" id="binomial-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>
@@ -329,28 +322,23 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="geo-guide">
+                            <div class="smart-guide guide-geometric" id="geo-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('geo')">
-                                    <h4>📘 Calculating the 'Waiting Time'</h4>
+                                    <h4><span class="smart-guide-icon">Σ</span> Calculating the "Waiting Time"</h4>
                                     <button class="smart-guide-toggle" id="geo-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="geo-guide-body">
                                     <p class="smart-guide-intro">
-                                        Enter the probability of success (<em>p</em>) to see how long you'll have to
-                                        wait. I built this after solving a "Hiring Manager" problem where I had to
-                                        calculate the odds that the 3rd candidate would be the first one qualified. This
-                                        model is unique because it technically has no maximum limit—you could
-                                        theoretically wait forever for a success.
+                                        I built this tool after solving a specific problem in my probability course
+                                        involving a hiring manager. The manager had to interview candidates one by one
+                                        until finding the first qualified person. Unlike the Binomial distribution where
+                                        you have a fixed number of trials this model is unique because it theoretically
+                                        has no maximum limit. You could technically interview candidates forever until
+                                        you find a success. I use this Geometric model specifically to answer the
+                                        question: "How many failures should I expect before I finally get a win?"
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>With a success probability of <span class="dynamic-value"
-                                                id="geo-dynamic-p">0.5</span>, this tool calculates the odds that your
-                                            first success happens on a specific trial.</p>
-                                        <p>For example, if you want to know the chance of succeeding on the 1st try, the
-                                            calculation is simply <span class="dynamic-value"
-                                                id="geo-dynamic-p2">0.5</span>.</p>
-                                        <p>If you enter a target trial of <em>k=5</em>, it calculates the probability of
-                                            failing 4 times in a row before finally succeeding.</p>
+                                    <div class="smart-guide-dynamic" id="geo-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>

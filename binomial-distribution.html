@@ -325,28 +325,23 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="geo-guide">
+                            <div class="smart-guide guide-geometric" id="geo-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('geo')">
-                                    <h4>📘 Calculating the 'Waiting Time'</h4>
+                                    <h4><span class="smart-guide-icon">Σ</span> Calculating the "Waiting Time"</h4>
                                     <button class="smart-guide-toggle" id="geo-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="geo-guide-body">
                                     <p class="smart-guide-intro">
-                                        Enter the probability of success (<em>p</em>) to see how long you'll have to
-                                        wait. I built this after solving a "Hiring Manager" problem where I had to
-                                        calculate the odds that the 3rd candidate would be the first one qualified. This
-                                        model is unique because it technically has no maximum limit—you could
-                                        theoretically wait forever for a success.
+                                        I built this tool after solving a specific problem in my probability course
+                                        involving a hiring manager. The manager had to interview candidates one by one
+                                        until finding the first qualified person. Unlike the Binomial distribution where
+                                        you have a fixed number of trials this model is unique because it theoretically
+                                        has no maximum limit. You could technically interview candidates forever until
+                                        you find a success. I use this Geometric model specifically to answer the
+                                        question: "How many failures should I expect before I finally get a win?"
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>With a success probability of <span class="dynamic-value"
-                                                id="geo-dynamic-p">0.5</span>, this tool calculates the odds that your
-                                            first success happens on a specific trial.</p>
-                                        <p>For example, if you want to know the chance of succeeding on the 1st try, the
-                                            calculation is simply <span class="dynamic-value"
-                                                id="geo-dynamic-p2">0.5</span>.</p>
-                                        <p>If you enter a target trial of <em>k=5</em>, it calculates the probability of
-                                            failing 4 times in a row before finally succeeding.</p>
+                                    <div class="smart-guide-dynamic" id="geo-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>
@@ -509,30 +504,24 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="poisson-guide">
+                            <div class="smart-guide guide-poisson" id="poisson-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('poisson')">
-                                    <h4>📘 Why I Use Poisson for 'Rare Events'</h4>
+                                    <h4><span class="smart-guide-icon">Σ</span> Why I Use Poisson for "Rare Events"</h4>
                                     <button class="smart-guide-toggle" id="poisson-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="poisson-guide-body">
                                     <p class="smart-guide-intro">
-                                        This calculator requires your average rate (λ). I learned to use this
-                                        distribution when the number of trials isn't fixed, but the timeframe is. In my
-                                        "Birthday Problem" assignment, I used this to approximate the likelihood of a
-                                        "collision" (shared birthday) because calculating the raw factorials was too
-                                        slow.
+                                        I learned to use this distribution when the number of trials isn't fixed but the
+                                        timeframe is. In my "Birthday Problem" assignment I used this to approximate the
+                                        likelihood of a shared birthday because calculating the raw factorials was too
+                                        slow. By treating a "shared birthday" as a rare collision event I could use the
+                                        Poisson model to get an answer much faster. This distribution is unique because
+                                        it assumes events happen independently and at a constant average rate. It is the
+                                        perfect tool for modeling things like server traffic or radioactive decay where
+                                        you know the average rate but not the exact timing.
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>You have entered a rate (λ) of <span class="dynamic-value"
-                                                id="poisson-dynamic-lambda">5</span>. This means that on average, you
-                                            expect <span class="dynamic-value" id="poisson-dynamic-lambda2">5</span>
-                                            events to happen in your specific time interval.</p>
-                                        <p>The calculator will show you the probability of seeing exactly <em>k</em>
-                                            events. For example, even though the average is <span class="dynamic-value"
-                                                id="poisson-dynamic-lambda3">5</span>, there is still a distinct
-                                            probability that 0 events occur, which this tool calculates as
-                                            e<sup>-λ</sup> ≈ <span class="dynamic-value"
-                                                id="poisson-dynamic-exp">0.0067</span>.</p>
+                                    <div class="smart-guide-dynamic" id="poisson-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>

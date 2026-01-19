@@ -258,31 +258,24 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="binomial-guide">
+                            <div class="smart-guide guide-binomial" id="binomial-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('binomial')">
-                                    <h4>📘 How I Approach the Binomial Model</h4>
+                                    <h4><span class="smart-guide-icon">Σ</span> How I Approach the Binomial Model</h4>
                                     <button class="smart-guide-toggle" id="binomial-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="binomial-guide-body">
                                     <p class="smart-guide-intro">
-                                        To use this tool, simply enter the number of trials (<em>n</em>) and the
-                                        probability of success (<em>p</em>). I built this to solve problems where you
-                                        have a fixed "ceiling" of attempts—like my coursework assignment where I had to
-                                        model 10 randomly selected Star Wars fans.
+                                        In my probability course I encountered a problem where I had to predict user
+                                        behavior from a small group. I was analyzing a survey of Star Wars fans to see
+                                        how many would watch the new movie. I knew the specific probability of a fan
+                                        watching was 31.5% and I had a fixed sample size of 10 people. This is the
+                                        classic Binomial setup: fixed trials and a binary "Yes/No" outcome. I built this
+                                        calculator to solve that specific type of problem where you need to know the
+                                        odds of getting exactly X successes out of N tries. It is different from other
+                                        models because there is a hard "ceiling" on the number of attempts.
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>Based on your inputs, you are modeling a scenario with <span
-                                                class="dynamic-value" id="binomial-dynamic-n">10</span> distinct trials.
-                                        </p>
-                                        <p>With a probability of <span class="dynamic-value"
-                                                id="binomial-dynamic-p">0.5</span>, you are assuming that each
-                                            individual trial has a <span class="dynamic-value"
-                                                id="binomial-dynamic-percent">50</span>% chance of success.</p>
-                                        <p>This calculator will generate the probability for exactly <em>x</em>
-                                            successes, which is useful if you need to know the odds of getting exactly
-                                            <span class="dynamic-value" id="binomial-dynamic-half">5</span> heads in
-                                            <span class="dynamic-value" id="binomial-dynamic-n2">10</span> coin flips.
-                                        </p>
+                                    <div class="smart-guide-dynamic" id="binomial-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>
@@ -511,30 +504,24 @@
                                 </div>
                             </div>
 
-                            <div class="smart-guide" id="poisson-guide">
+                            <div class="smart-guide guide-poisson" id="poisson-guide">
                                 <div class="smart-guide-header" onclick="toggleSmartGuide('poisson')">
-                                    <h4>📘 Why I Use Poisson for 'Rare Events'</h4>
+                                    <h4><span class="smart-guide-icon">Σ</span> Why I Use Poisson for "Rare Events"</h4>
                                     <button class="smart-guide-toggle" id="poisson-guide-toggle">Hide Guide</button>
                                 </div>
                                 <div class="smart-guide-body" id="poisson-guide-body">
                                     <p class="smart-guide-intro">
-                                        This calculator requires your average rate (λ). I learned to use this
-                                        distribution when the number of trials isn't fixed, but the timeframe is. In my
-                                        "Birthday Problem" assignment, I used this to approximate the likelihood of a
-                                        "collision" (shared birthday) because calculating the raw factorials was too
-                                        slow.
+                                        I learned to use this distribution when the number of trials isn't fixed but the
+                                        timeframe is. In my "Birthday Problem" assignment I used this to approximate the
+                                        likelihood of a shared birthday because calculating the raw factorials was too
+                                        slow. By treating a "shared birthday" as a rare collision event I could use the
+                                        Poisson model to get an answer much faster. This distribution is unique because
+                                        it assumes events happen independently and at a constant average rate. It is the
+                                        perfect tool for modeling things like server traffic or radioactive decay where
+                                        you know the average rate but not the exact timing.
                                     </p>
-                                    <div class="smart-guide-dynamic">
-                                        <p>You have entered a rate (λ) of <span class="dynamic-value"
-                                                id="poisson-dynamic-lambda">5</span>. This means that on average, you
-                                            expect <span class="dynamic-value" id="poisson-dynamic-lambda2">5</span>
-                                            events to happen in your specific time interval.</p>
-                                        <p>The calculator will show you the probability of seeing exactly <em>k</em>
-                                            events. For example, even though the average is <span class="dynamic-value"
-                                                id="poisson-dynamic-lambda3">5</span>, there is still a distinct
-                                            probability that 0 events occur, which this tool calculates as
-                                            e<sup>-λ</sup> ≈ <span class="dynamic-value"
-                                                id="poisson-dynamic-exp">0.0067</span>.</p>
+                                    <div class="smart-guide-dynamic" id="poisson-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
                                     </div>
                                 </div>
                             </div>
