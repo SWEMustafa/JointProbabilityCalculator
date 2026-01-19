@@ -355,6 +355,11 @@ function generateGrid() {
 
     // Initialize sum indicator
     updateProbabilitySum();
+
+    // Reset Joint Guide to State 1->2 transition
+    if (typeof resetJointGuideState === 'function') {
+        resetJointGuideState();
+    }
 }
 
 // =================== VALIDATION ===================
@@ -801,6 +806,11 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
 
     // Store results globally
     calcResults = results;
+
+    // Update Joint Guide to State 3
+    if (typeof updateJointGuideAfterCalc === 'function') {
+        updateJointGuideAfterCalc();
+    }
 
     // Save to history (only if not loading from history)
     if (saveToHistoryFlag) {
@@ -2973,6 +2983,223 @@ document.addEventListener('DOMContentLoaded', () => {
         const appID = getAppFromPath(path);
         switchApp(appID);
     }
+    // ===============================================
+    // SMART EDUCATIONAL GUIDES
+    // ===============================================
+
+    // Toggle function for show/hide
+    window.toggleSmartGuide = function (guideType) {
+        const body = document.getElementById(`${guideType}-guide-body`);
+        const toggle = document.getElementById(`${guideType}-guide-toggle`);
+        if (body && toggle) {
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                toggle.textContent = 'Hide Guide';
+            } else {
+                body.classList.add('hidden');
+                toggle.textContent = 'Show Guide';
+            }
+        }
+    };
+
+    // Binomial Guide - Dynamic Updates
+    const binomialNInput = document.getElementById('binomial-n');
+    const binomialPInput = document.getElementById('binomial-p');
+
+    function updateBinomialGuide() {
+        const dynamicContainer = document.getElementById('binomial-dynamic-text');
+        if (!dynamicContainer) return;
+
+        const nVal = parseFloat(binomialNInput?.value);
+        const pVal = parseInput(binomialPInput?.value);
+
+        // State 1: Inputs are empty or invalid
+        if (isNaN(nVal) || isNaN(pVal) || binomialNInput.value === '' || binomialPInput.value === '') {
+            dynamicContainer.innerHTML = '<p>To use this tool simply enter the number of trials (n) and the probability of success (p). For example if you were flipping a coin 10 times you would enter n=10 and p=0.5. The calculator will then map out the probability for getting exactly 1 head, 2 heads, all the way up to 10 heads.</p>';
+            return;
+        }
+
+        // State 2: Inputs present
+        const expectedValue = (nVal * pVal).toFixed(2);
+        const percentage = (pVal * 100).toFixed(1);
+
+        // Remove trailing zeros for cleaner display
+        const cleanEV = parseFloat(expectedValue);
+        const cleanPercent = parseFloat(percentage);
+
+        dynamicContainer.innerHTML = `
+            <p>Based on your inputs you are modeling a scenario with <span class="dynamic-value">${nVal}</span> distinct trials. With a probability of <span class="dynamic-value">${pVal}</span>, you are assuming that each individual trial has a <span class="dynamic-value">${cleanPercent}%</span> chance of success.</p>
+            <p>Mathematically this means the "Expected Value" (or average outcome) for your scenario is roughly <span class="dynamic-value">${cleanEV}</span> successes. This tool helps you see the spread around that average. For example getting exactly <span class="dynamic-value">${nVal}</span> successes is usually very rare unless your probability is near 100%.</p>
+        `;
+    }
+
+    binomialNInput?.addEventListener('input', updateBinomialGuide);
+    binomialPInput?.addEventListener('input', updateBinomialGuide);
+
+    // Poisson Guide - Dynamic Updates
+    const poissonLambdaInput = document.getElementById('poisson-lambda');
+
+    function updatePoissonGuide() {
+        const dynamicContainer = document.getElementById('poisson-dynamic-text');
+        if (!dynamicContainer) return;
+
+        const lambda = parseFloat(poissonLambdaInput?.value);
+
+        // State 1: Lambda is empty or invalid
+        if (isNaN(lambda) || poissonLambdaInput.value === '' || lambda < 0) {
+            dynamicContainer.innerHTML = '<p>To start simply enter your expected rate (λ). This represents the average number of events you expect to see in your specific time interval. The calculator will then generate the full probability curve showing you how likely it is to see more or fewer events than your average.</p>';
+            return;
+        }
+
+        // State 2: Lambda entered
+        const eNegLambda = Math.exp(-lambda).toFixed(4);
+
+        dynamicContainer.innerHTML = `
+            <p>You entered a rate (λ) of <span class="dynamic-value">${lambda}</span>. This is your "center of gravity." The probability curve will peak around <span class="dynamic-value">${lambda}</span>. A unique property of the Poisson distribution is that the Mean and the Variance are both equal to this number.</p>
+            <p>Even with an average of <span class="dynamic-value">${lambda}</span>, there is still a distinct probability of <span class="dynamic-value">${eNegLambda}</span> that zero events occur at all. This baseline often helps me check if my data makes sense.</p>
+        `;
+    }
+
+    poissonLambdaInput?.addEventListener('input', updatePoissonGuide);
+
+    // Geometric Guide - Dynamic Updates
+    const geoPInput = document.getElementById('geo-p');
+    // Note: 'geo-k' input does not exist in current UI, so State 3 will not be reachable yet
+    const geoKInput = document.getElementById('geo-k');
+
+    function updateGeometricGuide() {
+        const dynamicContainer = document.getElementById('geo-dynamic-text');
+        if (!dynamicContainer) return;
+
+        const pVal = parseInput(geoPInput?.value);
+
+        // State 1: p is empty or invalid
+        if (isNaN(pVal) || geoPInput.value === '' || pVal <= 0 || pVal > 1) {
+            dynamicContainer.innerHTML = '<p>Enter the probability of success (p) to see how long you will have to wait. For example if you have a 20% chance of success (0.2) you would expect to fail quite a few times before succeeding. This calculator will determine the exact odds of that first success happening on the 1st, 2nd, or 10th try.</p>';
+            return;
+        }
+
+        // Check for State 3 (Target trial 'k')
+        const kVal = geoKInput ? parseInt(geoKInput.value) : null;
+        if (kVal && kVal > 0) {
+            // State 3: k is entered
+            dynamicContainer.innerHTML = `<p>You are calculating the probability that the success happens exactly on trial <span class="dynamic-value">${kVal}</span>. Mathematically this means you are calculating the odds of failing exactly <span class="dynamic-value">${kVal - 1}</span> times in a row and then immediately succeeding on the very next attempt.</p>`;
+            return;
+        }
+
+        // State 2: p is entered (Default)
+        const expectedWait = Math.round(1 / pVal);
+        dynamicContainer.innerHTML = `<p>With a success probability of <span class="dynamic-value">${pVal}</span>, you should statistically expect to wait about <span class="dynamic-value">${expectedWait}</span> trials to see your first success. This is often called the "Mean Recurrence Time." If you are analyzing a real-world process and it takes longer than <span class="dynamic-value">${expectedWait}</span> trials, your probability estimate might be too high.</p>`;
+    }
+
+    geoPInput?.addEventListener('input', updateGeometricGuide);
+
+    // Bernoulli Guide - Dynamic Updates
+    const bernoulliPInput = document.getElementById('bernoulli-p');
+
+    function updateBernoulliGuide() {
+        const pValRaw = bernoulliPInput?.value;
+        const pVal = parseInput(pValRaw);
+        const dynamicContainer = document.getElementById('bernoulli-dynamic-content');
+
+        if (!dynamicContainer) return;
+
+        // State 1: Input is empty or invalid
+        if (!pValRaw || pValRaw.trim() === '' || isNaN(pVal)) {
+            dynamicContainer.innerHTML = `
+                <p>Simply enter the probability of success (p) for your single event. For example if a single fan has a 31.5% chance of watching a movie you would enter 0.315. The calculator will break down the Mean and Variance for this single trial.</p>
+            `;
+            return;
+        }
+
+        // State 2: Valid p entered
+        // Calculate variance: p * (1-p)
+        const variance = (pVal * (1 - pVal)).toFixed(4);
+        
+        dynamicContainer.innerHTML = `
+            <p>You have defined a single event with a <span class="dynamic-value">${pVal}</span> chance of success. This means the Expected Value is simply <span class="dynamic-value">${pVal}</span>. However the Variance is often the trickier part to calculate by hand. Based on your input the Variance for this single trial is <span class="dynamic-value">${variance}</span>. If you were to repeat this exact trial 10 times you would simply multiply this Variance by 10 to get the Binomial Variance.</p>
+        `;
+    }
+
+    bernoulliPInput?.addEventListener('input', updateBernoulliGuide);
+
+    // Joint Guide - Dynamic Updates (3 States)
+    let jointCalculationDone = false;
+
+    function updateJointGuide(afterCalculation = false) {
+        const jointDynamicText = document.getElementById('joint-dynamic-text');
+        if (!jointDynamicText) return;
+
+        // If called after calculation, set flag
+        if (afterCalculation) {
+            jointCalculationDone = true;
+        }
+
+        // STATE 3: After calculation is done
+        if (jointCalculationDone && calcResults) {
+            jointDynamicText.textContent = 'The results below break down the data into three critical parts. First I calculate the Marginal Distributions which show the probability of X occurring regardless of Y. Second and most importantly I calculate the Covariance. In my software error assignment calculating the covariance was the only way to prove that the errors in the two modules were dependent on each other. If your covariance result is not zero it implies that a linear relationship exists between your two variables.';
+            return;
+        }
+
+        // Check if grid has been generated
+        const gridContainer = document.getElementById('grid-container');
+        const probInputs = gridContainer?.querySelectorAll('.prob-input');
+        const rowsInput = document.getElementById('rows-input');
+        const colsInput = document.getElementById('cols-input');
+
+        // STATE 1: No grid yet
+        if (!probInputs || probInputs.length === 0) {
+            jointDynamicText.textContent = 'Start by defining your matrix size above. For example in my assignment I had to build a specific grid to map out every combination of errors. If your variables can range from 0 to 2 you would create a 3x3 grid here. Remember that a Joint Probability Mass Function requires you to map every possible pair of outcomes.';
+            return;
+        }
+
+        // STATE 2: Grid exists, user is entering data
+        const rows = parseInt(rowsInput?.value) || 0;
+        const cols = parseInt(colsInput?.value) || 0;
+
+        let totalProb = 0;
+        probInputs.forEach(input => {
+            const val = parseInput(input.value) || 0;
+            totalProb += val;
+        });
+
+        let sumStatus = '';
+        if (totalProb === 0) {
+            sumStatus = 'Start filling in your probability values.';
+        } else if (Math.abs(totalProb - 1.0) < 0.0001) {
+            sumStatus = `Your current sum is <span class="dynamic-value">1.0000</span> which is perfect.`;
+        } else if (totalProb < 1.0) {
+            sumStatus = `Your current sum is <span class="dynamic-value">${totalProb.toFixed(4)}</span>. If the sum is less than 1.0 it means you are missing a potential outcome.`;
+        } else {
+            sumStatus = `Your current sum is <span class="dynamic-value">${totalProb.toFixed(4)}</span>. If it is greater than 1.0 your probabilities are impossible.`;
+        }
+
+        jointDynamicText.innerHTML = `You are currently building a <span class="dynamic-value">${rows}</span> x <span class="dynamic-value">${cols}</span> Joint Probability table. As you fill in these cells you must ensure that the sum of all probabilities equals exactly 1.0. ${sumStatus}`;
+    }
+
+    // Reset jointCalculationDone when grid is regenerated
+    window.resetJointGuideState = function () {
+        jointCalculationDone = false;
+        updateJointGuide();
+    };
+
+    // Make updateJointGuide accessible for post-calculation update
+    window.updateJointGuideAfterCalc = function () {
+        updateJointGuide(true);
+    };
+
+    // Attach event listener for Joint Guide updates
+    const jointGridContainer = document.getElementById('grid-container');
+    if (jointGridContainer) {
+        jointGridContainer.addEventListener('input', updateJointGuide);
+    }
+
+    // Initialize all guides on load
+    updateBinomialGuide();
+    updatePoissonGuide();
+    updateGeometricGuide();
+    updateBernoulliGuide();
+    updateJointGuide();
 });
 
 // =================== DEVELOPER MODE ===================
