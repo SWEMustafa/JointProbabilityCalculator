@@ -107,31 +107,41 @@
                                 <button class="primary-action-btn" id="calculate-btn">CALCULATE RESULTS</button>
                             </div>
 
-                            <div class="educational-content"
-                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #2c3e50; text-align: left;">
-                                <h3>Quick Summary</h3>
-                                <p><strong>A Joint Probability Distribution shows the likelihood of two different events
-                                        (X and Y) happening at the same time.</strong></p>
-                                <h4 style="margin-top:15px;">How it Works</h4>
-                                <p>This calculator helps you analyze the relationship between two variables. You create
-                                    a table (matrix) where the rows represent outcomes for Event X and columns represent
-                                    outcomes for Event Y.</p>
-                                <h4 style="margin-top:15px;">What it Calculates</h4>
-                                <ul style="margin-left: 20px; margin-bottom: 15px;">
-                                    <li><strong>Marginal Probabilities:</strong> The probability of just X or just Y
-                                        happening (ignoring the other).</li>
-                                    <li><strong>Covariance & Correlation:</strong> A measure of how strongly X and Y are
-                                        related. Are they independent, or do they move together?</li>
-                                    <li><strong>Conditional Probability:</strong> If we know Y happened, what is the new
-                                        probability of X?</li>
-                                </ul>
-                                <h4>Real-World Example</h4>
-                                <p>
-                                    <strong>Weather vs. Traffic:</strong> Let <strong>X</strong> be the weather (Sunny,
-                                    Rainy) and <strong>Y</strong> be the traffic (Light, Heavy). A Joint Probability
-                                    table would show you the specific chance of it being <em>Rainy AND Heavy
-                                        Traffic</em> at the same time.
-                                </p>
+                            <div class="smart-guide guide-joint" id="joint-guide">
+                                <div class="smart-guide-header" onclick="toggleSmartGuide('joint')">
+                                    <h4><span class="smart-guide-icon">Σ</span> How I Analyze Joint Probability</h4>
+                                    <button class="smart-guide-toggle" id="joint-guide-toggle">Hide Guide</button>
+                                </div>
+                                <div class="smart-guide-body" id="joint-guide-body">
+                                    <p class="smart-guide-intro">
+                                        In my probability course I encountered a difficult problem that required looking
+                                        at two variables at the same time. I was analyzing a software program that had
+                                        two different modules. I needed to track the number of errors in Module 1
+                                        (variable X) versus the number of errors in Module 2 (variable Y). That
+                                        assignment taught me that looking at one variable in isolation often hides the
+                                        real story. I built this calculator to handle those complex "X and Y" scenarios
+                                        where you need to check if two events are truly independent or if they influence
+                                        each other. For example I had to calculate if a bug in the first module made it
+                                        more likely to find a bug in the second module.
+                                    </p>
+                                    <div class="smart-guide-dynamic">
+                                        <h4 style="margin-top: 0; color: #2c3e50; font-size: 1rem;">Step-by-Step
+                                            Instructions:</h4>
+                                        <ol
+                                            style="margin: 0.5rem 0 0 1.25rem; padding: 0; line-height: 1.8; color: #34495e;">
+                                            <li><strong>Set your grid size</strong> - Enter the number of rows (X
+                                                values) and columns (Y values), then click "Generate"</li>
+                                            <li><strong>Define your variables</strong> - Fill in the X and Y value
+                                                headers in the grid</li>
+                                            <li><strong>Enter probabilities</strong> - Fill in each cell with P(X,Y).
+                                                Use decimals (0.25) or fractions (1/4)</li>
+                                            <li><strong>Verify your sum</strong> - Make sure all probabilities add up to
+                                                exactly 1.0</li>
+                                            <li><strong>Calculate</strong> - Click "CALCULATE RESULTS" to see marginal
+                                                distributions, covariance, and correlation</li>
+                                        </ol>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
