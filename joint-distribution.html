@@ -271,44 +271,26 @@
                                 </div>
                             </div>
 
-                            <div class="educational-content"
-                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #3498db;">
-                                <h3>Quick Summary</h3>
-                                <p><strong>The Binomial Distribution calculates the probability of getting a specific
-                                        number of "wins" (successes) out of a fixed number of tries.</strong></p>
-
-                                <h4 style="margin-top:15px;">How it Works</h4>
-                                <p>The Binomial Distribution is one of the most useful tools in statistics. It looks at
-                                    a set number of independent trials where the chance of success is always the same.
-                                    It helps you predict outcomes when there are only two possibilities, like Pass or
-                                    Fail.</p>
-
-                                <h4 style="margin-top:15px;">Key Characteristics</h4>
-                                <ul style="margin-left: 20px; margin-bottom: 15px;">
-                                    <li><strong>Fixed Trials (n):</strong> You repeat the process a specific number of
-                                        times.</li>
-                                    <li><strong>Binary Outcome:</strong> Each time, the result is either a Success or a
-                                        Failure.</li>
-                                    <li><strong>Independence:</strong> The result of one try does not change the result
-                                        of the next one.</li>
-                                    <li><strong>Constant Probability (p):</strong> The chance of winning stays the same
-                                        every time.</li>
-                                </ul>
-
-                                <h4>Real-World Examples</h4>
-                                <p>
-                                    <strong>Quality Control:</strong> If a factory knows that 1% of their lightbulbs are
-                                    usually broken, they can calculate the odds that exactly 3 out of 100 bulbs in a box
-                                    will be defective.<br><br>
-                                    <strong>Medical Testing:</strong> If a medicine cures 80% of people, doctors can
-                                    predict how likely it is that 8 out of 10 patients will recover.
-                                </p>
-
-                                <h4 style="margin-top:15px;">The Formula</h4>
-                                <p>To find the probability of exactly <em>k</em> successes in <em>n</em> trials:</p>
-                                <p
-                                    style="background: white; padding: 10px; border-radius: 4px; font-family: sans-serif;">
-                                    P(X = k) = (n choose k) * p^k * (1-p)^(n-k)</p>
+                            <div class="smart-guide guide-binomial" id="binomial-guide">
+                                <div class="smart-guide-header" onclick="toggleSmartGuide('binomial')">
+                                    <h4><span class="smart-guide-icon">Σ</span> How I Approach the Binomial Model</h4>
+                                    <button class="smart-guide-toggle" id="binomial-guide-toggle">Hide Guide</button>
+                                </div>
+                                <div class="smart-guide-body" id="binomial-guide-body">
+                                    <p class="smart-guide-intro">
+                                        In my probability course I encountered a problem where I had to predict user
+                                        behavior from a small group. I was analyzing a survey of Star Wars fans to see
+                                        how many would watch the new movie. I knew the specific probability of a fan
+                                        watching was 31.5% and I had a fixed sample size of 10 people. This is the
+                                        classic Binomial setup: fixed trials and a binary "Yes/No" outcome. I built this
+                                        calculator to solve that specific type of problem where you need to know the
+                                        odds of getting exactly X successes out of N tries. It is different from other
+                                        models because there is a hard "ceiling" on the number of attempts.
+                                    </p>
+                                    <div class="smart-guide-dynamic" id="binomial-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -353,37 +335,25 @@
                                 </div>
                             </div>
 
-                            <div class="educational-content"
-                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #9b59b6;">
-                                <h3>Quick Summary</h3>
-                                <p><strong>The Geometric Distribution calculates how many times you need to try
-                                        something before you get your first success.</strong></p>
-
-                                <h4 style="margin-top:15px;">How it Works</h4>
-                                <p>This model answers the question: "How long do I have to wait?" It looks at a sequence
-                                    of independent trials and tells you the probability that your first win will happen
-                                    on a specific attempt.</p>
-
-                                <h4 style="margin-top:15px;">When to use it</h4>
-                                <p>Use this when you are repeating a process over and over until a specific event
-                                    happens. The attempts must be independent, and your chance of success must stay the
-                                    same every time.</p>
-
-                                <h4>Real-World Scenarios</h4>
-                                <p>
-                                    <strong>Sales:</strong> How many cold calls does a salesperson need to make before
-                                    making their first sale?<br><br>
-                                    <strong>Drilling:</strong> How many wells does a company need to drill before
-                                    hitting oil?<br><br>
-                                    <strong>Logins:</strong> How many times does a user guess a password before getting
-                                    it right?
-                                </p>
-
-                                <h4 style="margin-top:15px;">The Formula</h4>
-                                <p>The probability that your first success happens on trial number <em>k</em>:</p>
-                                <p
-                                    style="background: white; padding: 10px; border-radius: 4px; font-family: sans-serif;">
-                                    P(X = k) = (1-p)^(k-1) * p</p>
+                            <div class="smart-guide guide-geometric" id="geo-guide">
+                                <div class="smart-guide-header" onclick="toggleSmartGuide('geo')">
+                                    <h4><span class="smart-guide-icon">Σ</span> Calculating the "Waiting Time"</h4>
+                                    <button class="smart-guide-toggle" id="geo-guide-toggle">Hide Guide</button>
+                                </div>
+                                <div class="smart-guide-body" id="geo-guide-body">
+                                    <p class="smart-guide-intro">
+                                        I built this tool after solving a specific problem in my probability course
+                                        involving a hiring manager. The manager had to interview candidates one by one
+                                        until finding the first qualified person. Unlike the Binomial distribution where
+                                        you have a fixed number of trials this model is unique because it theoretically
+                                        has no maximum limit. You could technically interview candidates forever until
+                                        you find a success. I use this Geometric model specifically to answer the
+                                        question: "How many failures should I expect before I finally get a win?"
+                                    </p>
+                                    <div class="smart-guide-dynamic" id="geo-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -544,38 +514,26 @@
                                 </div>
                             </div>
 
-                            <div class="educational-content"
-                                style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 8px; border-left: 5px solid #2ecc71;">
-                                <h3>Quick Summary</h3>
-                                <p><strong>The Poisson Distribution predicts how many times an event is likely to happen
-                                        within a specific period of time or space.</strong></p>
-
-                                <h4 style="margin-top:15px;">How it Works</h4>
-                                <p>Unlike the other calculators here, the Poisson distribution does not have a fixed
-                                    number of trials. Instead, events simply happen at a certain average rate. It helps
-                                    you model independent events occurring in a fixed interval.</p>
-
-                                <h4 style="margin-top:15px;">Key Assumptions</h4>
-                                <ul style="margin-left: 20px; margin-bottom: 15px;">
-                                    <li>Events happen independently of each other.</li>
-                                    <li>The average rate (lambda) stays constant over time.</li>
-                                    <li>Two events cannot happen at the exact same instant.</li>
-                                </ul>
-
-                                <h4>Classic Examples</h4>
-                                <p>
-                                    <strong>Call Centers:</strong> Estimating the number of support calls an agent will
-                                    receive in the next hour.<br><br>
-                                    <strong>Traffic:</strong> Counting the number of cars passing through a toll booth
-                                    every minute.<br><br>
-                                    <strong>Web Servers:</strong> Predicting the number of visitors hitting a website
-                                    every second.
-                                </p>
-
-                                <h4 style="margin-top:15px;">The Parameter (Lambda)</h4>
-                                <p>The symbol <strong>Lambda</strong> represents the average number of events expected
-                                    in the time frame. A unique feature of Poisson is that the Mean and the Variance are
-                                    both exactly equal to Lambda.</p>
+                            <div class="smart-guide guide-poisson" id="poisson-guide">
+                                <div class="smart-guide-header" onclick="toggleSmartGuide('poisson')">
+                                    <h4><span class="smart-guide-icon">Σ</span> Why I Use Poisson for "Rare Events"</h4>
+                                    <button class="smart-guide-toggle" id="poisson-guide-toggle">Hide Guide</button>
+                                </div>
+                                <div class="smart-guide-body" id="poisson-guide-body">
+                                    <p class="smart-guide-intro">
+                                        I learned to use this distribution when the number of trials isn't fixed but the
+                                        timeframe is. In my "Birthday Problem" assignment I used this to approximate the
+                                        likelihood of a shared birthday because calculating the raw factorials was too
+                                        slow. By treating a "shared birthday" as a rare collision event I could use the
+                                        Poisson model to get an answer much faster. This distribution is unique because
+                                        it assumes events happen independently and at a constant average rate. It is the
+                                        perfect tool for modeling things like server traffic or radioactive decay where
+                                        you know the average rate but not the exact timing.
+                                    </p>
+                                    <div class="smart-guide-dynamic" id="poisson-dynamic-text">
+                                        <!-- Dynamic content injected by JS -->
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
