@@ -177,7 +177,7 @@ function showHistoryModal() {
     const history = loadHistory();
 
     if (history.length === 0) {
-        content.innerHTML = '<p style="color: #7f8c8d;">No calculations saved yet.</p>';
+        content.textContent = 'No calculations saved yet.';
     } else {
         let html = '<ul class="history-list">';
         history.forEach((entry, index) => {
@@ -206,7 +206,7 @@ function closeHistoryModal() {
 function clearHistory() {
     localStorage.removeItem('calcHistory');
     const content = document.getElementById('history-content');
-    content.innerHTML = '<p style="color: #7f8c8d;">History cleared.</p>';
+    content.textContent = 'History cleared.';
     console.log('History cleared');
 }
 
@@ -3115,7 +3115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // State 2: Valid p entered
         // Calculate variance: p * (1-p)
         const variance = (pVal * (1 - pVal)).toFixed(4);
-        
+
         dynamicContainer.innerHTML = `
             <p>You have defined a single event with a <span class="dynamic-value">${pVal}</span> chance of success. This means the Expected Value is simply <span class="dynamic-value">${pVal}</span>. However the Variance is often the trickier part to calculate by hand. Based on your input the Variance for this single trial is <span class="dynamic-value">${variance}</span>. If you were to repeat this exact trial 10 times you would simply multiply this Variance by 10 to get the Binomial Variance.</p>
         `;
