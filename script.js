@@ -105,11 +105,30 @@ function parseInput(value) {
 
 // =================== ERROR HANDLING ===================
 function showError(message, highlightInputs = []) {
-    const errorContainer = document.getElementById('error-container');
-    const errorMessage = document.getElementById('error-message');
+    // Find all error containers and show the one in a visible parent
+    const errorContainers = document.querySelectorAll('#error-container, .error-container');
+    let visibleContainer = null;
+    let visibleMessage = null;
 
-    errorMessage.textContent = message;
-    showElement(errorContainer);
+    errorContainers.forEach(container => {
+        // Check if this container is in a visible (not hidden) section
+        const parent = container.closest('.calculator-body, #input-screen, [id^="app-"]');
+        if (parent && !parent.classList.contains('hidden')) {
+            visibleContainer = container;
+            visibleMessage = container.querySelector('#error-message, .error-message, span');
+        }
+    });
+
+    // Fallback to first container if no visible one found
+    if (!visibleContainer) {
+        visibleContainer = document.getElementById('error-container');
+        visibleMessage = document.getElementById('error-message');
+    }
+
+    if (visibleContainer && visibleMessage) {
+        visibleMessage.textContent = message;
+        showElement(visibleContainer);
+    }
 
     // Highlight problematic inputs
     highlightInputs.forEach(input => {
@@ -123,8 +142,11 @@ function showError(message, highlightInputs = []) {
 }
 
 function hideError() {
-    const errorContainer = document.getElementById('error-container');
-    hideElement(errorContainer);
+    // Hide all error containers
+    const errorContainers = document.querySelectorAll('#error-container, .error-container');
+    errorContainers.forEach(container => {
+        hideElement(container);
+    });
 
     // Remove all error highlights
     document.querySelectorAll('.input-error').forEach(input => {
