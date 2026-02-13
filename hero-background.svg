@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+  <style>
+    text {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-weight: 800;
+    }
+  </style>
+
+  <!-- Row 1: y=30-60 range -->
+  <!-- Large Lambda -->
+  <text x="30" y="55" font-size="55" fill="#3498db" opacity="0.8">&#955;</text>
+
+  <!-- Binomial: P(k) = C(n,k) p^k (1-p)^n-k -->
+  <text x="130" y="45" font-size="28" fill="#60a5fa" opacity="0.65">P(k) = C(n,k) &#183; p<tspan baseline-shift="super" font-size="16">k</tspan> &#183; (1-p)<tspan baseline-shift="super" font-size="16">n-k</tspan></text>
+
+  <!-- Large Sigma (summation) -->
+  <text x="580" y="55" font-size="60" fill="#3b82f6" opacity="0.9">&#931;</text>
+
+  <!-- Small decorative pi -->
+  <text x="700" y="40" font-size="18" fill="#5bb5f5" opacity="0.5">&#960;</text>
+
+  <!-- Small n! -->
+  <text x="780" y="50" font-size="16" fill="#60a5fa" opacity="0.55">n!</text>
+
+  <!-- Row 2: y=100-150 range -->
+  <!-- Large Pi -->
+  <text x="50" y="140" font-size="50" fill="#5bb5f5" opacity="0.85">&#960;</text>
+
+  <!-- Poisson Vertical Fraction: centered numerator over shorter line -->
+  <text x="257" y="110" font-size="24" fill="#3498db" text-anchor="middle" opacity="0.7">e<tspan baseline-shift="super" font-size="15">-&#955;</tspan> &#183; &#955;<tspan baseline-shift="super" font-size="15">k</tspan></text>
+  <line x1="195" y1="118" x2="320" y2="118" stroke="#3498db" stroke-width="2.5" opacity="0.7"/>
+  <text x="245" y="142" font-size="24" fill="#3498db" opacity="0.7">k!</text>
+
+  <!-- Large Mu -->
+  <text x="430" y="150" font-size="50" fill="#3b82f6" opacity="1">&#956;</text>
+
+  <!-- Geometric: P(k) = (1-p)^k-1 p -->
+  <text x="550" y="140" font-size="26" fill="#60a5fa" opacity="0.75">P(k) = (1-p)<tspan baseline-shift="super" font-size="15">k-1</tspan> &#183; p</text>
+
+  <!-- Small sigma -->
+  <text x="830" y="125" font-size="18" fill="#3498db" opacity="0.5">&#963;</text>
+
+  <!-- Row 3: y=200-260 range -->
+  <!-- Small lambda -->
+  <text x="30" y="240" font-size="18" fill="#3b82f6" opacity="0.55">&#955;</text>
+
+  <!-- E[X] = Sigma formula -->
+  <text x="90" y="250" font-size="30" fill="#60a5fa" opacity="0.85">E[X] = &#931; x &#183; P(x)</text>
+
+  <!-- Large Sigma (standard deviation) -->
+  <text x="470" y="260" font-size="55" fill="#5bb5f5" opacity="0.9">&#963;</text>
+
+  <!-- Small P(k) -->
+  <text x="580" y="235" font-size="16" fill="#3498db" opacity="0.5">P(k)</text>
+
+  <!-- Binomial coefficient vertical - FIXED alignment -->
+  <text x="660" y="250" font-size="50" fill="#3b82f6" opacity="0.8">(</text>
+  <text x="685" y="228" font-size="22" fill="#3b82f6" opacity="0.8">n</text>
+  <text x="685" y="258" font-size="22" fill="#3b82f6" opacity="0.8">k</text>
+  <text x="705" y="250" font-size="50" fill="#3b82f6" opacity="0.8">)</text>
+
+  <!-- Small mu -->
+  <text x="780" y="250" font-size="18" fill="#60a5fa" opacity="0.6">&#956;</text>
+
+  <!-- Row 4: y=290-340 range -->
+  <!-- Large Lambda -->
+  <text x="60" y="340" font-size="48" fill="#3b82f6" opacity="0.85">&#955;</text>
+
+  <!-- Variance formula -->
+  <text x="170" y="330" font-size="26" fill="#3498db" opacity="0.7">Var(X) = &#963;<tspan baseline-shift="super" font-size="15">2</tspan></text>
+
+  <!-- Small summation -->
+  <text x="430" y="350" font-size="18" fill="#5bb5f5" opacity="0.5">&#931;</text>
+
+  <!-- Poisson short -->
+  <text x="500" y="340" font-size="24" fill="#60a5fa" opacity="0.75">&#955;<tspan baseline-shift="super" font-size="15">k</tspan>e<tspan baseline-shift="super" font-size="15">-&#955;</tspan></text>
+
+  <!-- Large Pi -->
+  <text x="700" y="355" font-size="45" fill="#3498db" opacity="0.95">&#960;</text>
+
+  <!-- Small E[X] -->
+  <text x="810" y="330" font-size="16" fill="#3b82f6" opacity="0.55">E[X]</text>
+
+  <!-- Row 5: y=370-410 range (shifted up from 475-480) -->
+  <text x="140" y="400" font-size="16" fill="#5bb5f5" opacity="0.5">p<tspan baseline-shift="super" font-size="10">k</tspan></text>
+  <text x="350" y="400" font-size="45" fill="#60a5fa" opacity="0.9">&#956;</text>
+  <text x="600" y="395" font-size="16" fill="#3498db" opacity="0.6">(1-p)<tspan baseline-shift="super" font-size="10">n-k</tspan></text>
+  <text x="830" y="400" font-size="18" fill="#3b82f6" opacity="0.5">k!</text>
+</svg>
