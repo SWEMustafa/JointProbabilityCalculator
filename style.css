@@ -232,6 +232,7 @@ header {
 
 /* ================= CALCULATOR UI ================= */
 .calculator-body h1,
+.calculator-body h2,
 .calculator-body h3 {
     font-weight: 700;
     color: #34495e;
