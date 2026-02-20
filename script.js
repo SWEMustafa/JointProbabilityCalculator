@@ -77,6 +77,26 @@ function nCr(n, r) {
     return result;
 }
 
+// Log-space combination: log(C(n,r)) using log-sum to avoid overflow for large n
+function logNcr(n, r) {
+    if (r > n || r < 0) return -Infinity;
+    if (r === 0 || r === n) return 0;
+    r = Math.min(r, n - r); // symmetry: C(n,r) == C(n,n-r)
+    let logResult = 0;
+    for (let i = 0; i < r; i++) {
+        logResult += Math.log(n - i) - Math.log(i + 1);
+    }
+    return logResult;
+}
+
+// Binomial PMF using log-space to support large n without overflow
+function binomialPMF(n, k, p) {
+    if (p === 0) return k === 0 ? 1 : 0;
+    if (p === 1) return k === n ? 1 : 0;
+    const logProb = logNcr(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p);
+    return Math.exp(logProb);
+}
+
 function parseInput(value) {
     if (!value || value.toString().trim() === '') return 0; // Handle empty
 
@@ -2521,8 +2541,8 @@ function calculateBinomial() {
     const p = parseInput(pInput.value);
 
     // Validation
-    if (isNaN(n) || n < 1 || n > 50) {
-        showError('n must be an integer between 1 and 50', [nInput]);
+    if (isNaN(n) || n < 1 || n > 1000) {
+        showError('n must be an integer between 1 and 1000', [nInput]);
         return;
     }
 
@@ -2539,7 +2559,7 @@ function calculateBinomial() {
     let variance = 0;
 
     for (let k = 0; k <= n; k++) {
-        const prob = nCr(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+        const prob = binomialPMF(n, k, p);
         distribution.push({ k, prob });
         mean += k * prob;
         variance += (k * k) * prob;
@@ -2634,12 +2654,17 @@ function calculateGeometric() {
     let k = 1;
     let cumulative = 0;
 
-    // Loop until probability is very small or we hit safety cap
-    while (k <= 20) {
+    // Dynamic limit: mean (1/p) + 4 standard deviations, capped at 150 for performance
+    const geoMean = 1 / p;
+    const geoStdDev = Math.sqrt((1 - p) / (p * p));
+    const limit = Math.min(Math.ceil(geoMean + 4 * geoStdDev) + 2, 150);
+
+    // Loop until probability is very small or we hit the dynamic limit
+    while (k <= limit) {
         const prob = Math.pow(1 - p, k - 1) * p;
 
-        // Stop if probability becomes negligible
-        if (prob < 0.0005 && k > 1) {
+        // Stop if probability becomes negligible (deep in the tail)
+        if (prob < 0.00001 && k > geoMean) {
             break;
         }
 
@@ -2691,7 +2716,7 @@ function calculateGeometric() {
     distribution.forEach(({ k, prob }) => {
         const heightPct = maxProb > 0 ? (prob / maxProb) * 100 : 0;
         histHtml += `
-            <div class="hist-bar-group" style="width: 40px;">
+            <div class="hist-bar-group" style="${distribution.length > 20 ? 'flex: 1; min-width: 20px;' : 'width: 40px;'}">
                 <div class="hist-bar" style="height: ${heightPct}%; cursor: pointer;" 
                      data-prob="${formatNum(prob)}"
                      onclick="explain('geometric-${k}')"></div>
