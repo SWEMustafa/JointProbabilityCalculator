@@ -1,0 +1,23 @@
+{
+  "name": "joint-probability-calculator",
+  "version": "1.0.0",
+  "description": "StatSolver - Free online statistics calculators for discrete probability distributions",
+  "main": "script.js",
+  "scripts": {
+    "test": "node tests.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SWEMustafa/JointProbabilityCalculator.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SWEMustafa/JointProbabilityCalculator/issues"
+  },
+  "homepage": "https://github.com/SWEMustafa/JointProbabilityCalculator#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
