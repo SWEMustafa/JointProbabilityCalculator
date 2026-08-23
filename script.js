@@ -7,6 +7,12 @@ let geometricResults = null;
 let bernoulliResults = null;
 let poissonResults = null;
 
+if (typeof window !== 'undefined' && window.__STAT_SOLVER_TEST_MODE__) {
+    window.__STAT_SOLVER_INTERNALS__ = Object.freeze({
+        getJointResults: () => calcResults
+    });
+}
+
 // =================== ROUTING CONFIGURATION ===================
 // Map "Internal App ID" -> "Public URL Path"
 const APP_ROUTES = {
@@ -28,6 +34,9 @@ function getAppFromPath(path) {
 
 // =================== UTILITY FUNCTIONS ===================
 function formatNum(number, digits = 4) {
+    if (number === null || number === undefined || !Number.isFinite(number)) {
+        return 'Undefined';
+    }
     if (highPrecision) {
         // User requested 10 digits instead of raw infinity
         return Number(number.toFixed(10));
@@ -100,27 +109,32 @@ function binomialPMF(n, k, p) {
 function parseInput(value) {
     if (!value || value.toString().trim() === '') return 0; // Handle empty
 
-    // Remove spaces
-    const cleanValue = value.toString().replace(/\s/g, '');
+    const cleanValue = value.toString().trim();
+    const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+    const parseFiniteNumber = rawValue => {
+        const normalizedValue = rawValue.trim();
+        if (!numberPattern.test(normalizedValue)) return NaN;
+        const parsedValue = Number(normalizedValue);
+        return Number.isFinite(parsedValue) ? parsedValue : NaN;
+    };
 
     // Check for Fraction (contains '/')
     if (cleanValue.includes('/')) {
         const parts = cleanValue.split('/');
         if (parts.length !== 2) return NaN; // Invalid fraction format (e.g., "1//6")
 
-        const num = parseFloat(parts[0]);
-        const den = parseFloat(parts[1]);
+        const num = parseFiniteNumber(parts[0]);
+        const den = parseFiniteNumber(parts[1]);
 
-        if (isNaN(num) || isNaN(den)) return NaN; // Invalid numbers
+        if (!Number.isFinite(num) || !Number.isFinite(den)) return NaN; // Invalid numbers
         if (den === 0) return NaN; // Division by zero is invalid
 
         const result = num / den;
-        return isNaN(result) ? NaN : result;
+        return Number.isFinite(result) ? result : NaN;
     }
 
     // Standard Decimal
-    const result = parseFloat(cleanValue);
-    return isNaN(result) ? NaN : result;
+    return parseFiniteNumber(cleanValue);
 }
 
 // =================== ERROR HANDLING ===================
@@ -176,7 +190,7 @@ function hideError() {
 
 // =================== HISTORY SYSTEM ===================
 function saveToHistory(data) {
-    let history = JSON.parse(localStorage.getItem('calcHistory') || '[]');
+    let history = loadHistory();
 
     // Create new entry with normalized values
     const entry = {
@@ -186,7 +200,7 @@ function saveToHistory(data) {
         yValues: data.yValues.map(v => formatNum(v, 4)),
         jointDist: data.jointDist.map(row => row.map(v => formatNum(v, 4))),
         covariance: formatNum(data.covariance, 4),
-        correlation: formatNum(data.correlation, 4)
+        correlation: data.correlation === null ? null : formatNum(data.correlation, 4)
     };
 
     const newEntryString = JSON.stringify(entry);
@@ -204,9 +218,30 @@ function saveToHistory(data) {
     console.log('Saved new calculation to history');
 }
 
+function isValidHistoryEntry(entry) {
+    if (!entry || typeof entry !== 'object' || !entry.dimensions) return false;
+
+    const { rows, cols } = entry.dimensions;
+    if (!Number.isInteger(rows) || rows < 2 || rows > 10 ||
+        !Number.isInteger(cols) || cols < 2 || cols > 10) return false;
+
+    const isFiniteArray = (values, expectedLength) =>
+        Array.isArray(values) && values.length === expectedLength && values.every(Number.isFinite);
+
+    return !Number.isNaN(Date.parse(entry.timestamp)) &&
+        isFiniteArray(entry.xValues, rows) &&
+        isFiniteArray(entry.yValues, cols) &&
+        Array.isArray(entry.jointDist) &&
+        entry.jointDist.length === rows &&
+        entry.jointDist.every(row => isFiniteArray(row, cols)) &&
+        Number.isFinite(entry.covariance) &&
+        (entry.correlation === null || Number.isFinite(entry.correlation));
+}
+
 function loadHistory() {
     try {
-        return JSON.parse(localStorage.getItem('calcHistory') || '[]');
+        const history = JSON.parse(localStorage.getItem('calcHistory') || '[]');
+        return Array.isArray(history) ? history.filter(isValidHistoryEntry).slice(0, 5) : [];
     } catch (e) {
         console.error("Failed to load history:", e);
         return [];
@@ -221,21 +256,31 @@ function showHistoryModal() {
     if (history.length === 0) {
         content.textContent = 'No calculations saved yet.';
     } else {
-        let html = '<ul class="history-list">';
+        const list = document.createElement('ul');
+        list.className = 'history-list';
+
         history.forEach((entry, index) => {
             const date = new Date(entry.timestamp);
             const timeString = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
             const dateString = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
-            html += `
-                <li class="history-item" onclick="restoreFromHistory(${index})">
-                    <div class="history-timestamp">${dateString} at ${timeString}</div>
-                    <div class="history-summary">${entry.dimensions.rows}×${entry.dimensions.cols} Matrix (Cov: ${formatNum(entry.covariance)})</div>
-                </li>
-            `;
+            const item = document.createElement('li');
+            item.className = 'history-item';
+            item.addEventListener('click', () => restoreFromHistory(index));
+
+            const timestamp = document.createElement('div');
+            timestamp.className = 'history-timestamp';
+            timestamp.textContent = `${dateString} at ${timeString}`;
+
+            const summary = document.createElement('div');
+            summary.className = 'history-summary';
+            summary.textContent = `${entry.dimensions.rows}×${entry.dimensions.cols} Matrix (Cov: ${formatNum(entry.covariance)})`;
+
+            item.append(timestamp, summary);
+            list.appendChild(item);
         });
-        html += '</ul>';
-        content.innerHTML = html;
+
+        content.replaceChildren(list);
     }
 
     showElement(modal);
@@ -255,6 +300,10 @@ function clearHistory() {
 function restoreFromHistory(index) {
     const history = loadHistory();
     const entry = history[index];
+    if (!entry) {
+        showError('That saved calculation is no longer available.');
+        return;
+    }
 
     // Set dimensions
     document.getElementById('rows-input').value = entry.dimensions.rows;
@@ -301,12 +350,12 @@ function updateProbabilitySum() {
     probInputs.forEach(input => {
         const val = parseInput(input.value);
         // Treat empty/NaN as 0 for sum but mark invalid if not empty and NaN
-        if (input.value.trim() !== '' && isNaN(val)) {
+        if (input.value.trim() !== '' && !Number.isFinite(val)) {
             hasInvalid = true;
         } else if (val < 0) {
             hasInvalid = true;
         }
-        sum += isNaN(val) ? 0 : val;
+        sum += Number.isFinite(val) ? val : 0;
     });
 
     const indicator = document.getElementById('prob-sum-indicator');
@@ -328,11 +377,12 @@ function updateProbabilitySum() {
 
 // =================== DYNAMIC GRID GENERATION ===================
 function generateGrid() {
-    const numRows = parseInt(document.getElementById('rows-input').value);
-    const numCols = parseInt(document.getElementById('cols-input').value);
+    const numRows = parseInput(document.getElementById('rows-input').value);
+    const numCols = parseInput(document.getElementById('cols-input').value);
 
     // Validation
-    if (numRows < 2 || numRows > 10 || numCols < 2 || numCols > 10) {
+    if (!Number.isInteger(numRows) || !Number.isInteger(numCols)
+        || numRows < 2 || numRows > 10 || numCols < 2 || numCols > 10) {
         showError('Please enter valid dimensions (2-10 for both)');
         return;
     }
@@ -413,8 +463,16 @@ function validateProbabilities(jointDist) {
     for (let r = 0; r < jointDist.length; r++) {
         for (let c = 0; c < jointDist[r].length; c++) {
             const prob = jointDist[r][c];
+            if (!Number.isFinite(prob)) {
+                errors.push('Probabilities must be finite numbers.');
+                continue;
+            }
             if (prob < 0) {
                 errors.push('Probabilities cannot be negative.');
+                break;
+            }
+            if (prob > 1) {
+                errors.push('Individual probabilities cannot exceed 1.');
                 break;
             }
             totalProb += prob;
@@ -460,8 +518,14 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
     hideError();
 
     // Get dimensions
-    const numRows = parseInt(document.getElementById('rows-input').value);
-    const numCols = parseInt(document.getElementById('cols-input').value);
+    const numRows = parseInput(document.getElementById('rows-input').value);
+    const numCols = parseInput(document.getElementById('cols-input').value);
+
+    if (!Number.isInteger(numRows) || !Number.isInteger(numCols)
+        || numRows < 2 || numRows > 10 || numCols < 2 || numCols > 10) {
+        showError('Please generate a valid grid with dimensions from 2 to 10.');
+        return;
+    }
 
     // ===== STRICT INPUT VALIDATION =====
     const invalidInputs = [];
@@ -482,7 +546,7 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
 
         // Check if numeric
         const numVal = parseInput(val);
-        if (isNaN(numVal)) {
+        if (!Number.isFinite(numVal)) {
             invalidInputs.push(input);
             showError('X values must be numbers only.', invalidInputs);
             return;
@@ -507,7 +571,7 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
 
         // Check if numeric
         const numVal = parseInput(val);
-        if (isNaN(numVal)) {
+        if (!Number.isFinite(numVal)) {
             invalidInputs.push(input);
             showError('Y values must be numbers only.', invalidInputs);
             return;
@@ -541,7 +605,7 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
 
             // Check if numeric
             const prob = parseInput(val);
-            if (isNaN(prob)) {
+            if (!Number.isFinite(prob)) {
                 invalidInputs.push(input);
                 showError('Probabilities must be numbers only.', invalidInputs);
                 return;
@@ -593,7 +657,7 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
         stdDevY: 0,
         expectationXY: 0,
         covariance: 0,
-        correlation: 0,
+        correlation: null,
         sumDistribution: {},
         isIndependent: true,
         dependencyReasons: [],
@@ -738,7 +802,7 @@ function calculateResults(silent = false, saveToHistoryFlag = true) {
 
     // Calculate correlation coefficient
     if ((results.stdDevX * results.stdDevY) === 0) {
-        results.correlation = 0;
+        results.correlation = null;
     } else {
         results.correlation = results.covariance / (results.stdDevX * results.stdDevY);
     }
@@ -878,12 +942,12 @@ function randomizeGrid() {
     const rowsInput = document.getElementById('rows-input');
     const colsInput = document.getElementById('cols-input');
 
-    let numRows = parseInt(rowsInput.value);
-    let numCols = parseInt(colsInput.value);
+    let numRows = parseInput(rowsInput.value);
+    let numCols = parseInput(colsInput.value);
 
     // 1. Safety: If grid is invalid, default to 3x3 and generate
-    if (isNaN(numRows) || numRows < 2) { numRows = 3; rowsInput.value = 3; }
-    if (isNaN(numCols) || numCols < 2) { numCols = 3; colsInput.value = 3; }
+    if (!Number.isInteger(numRows) || numRows < 2 || numRows > 10) { numRows = 3; rowsInput.value = 3; }
+    if (!Number.isInteger(numCols) || numCols < 2 || numCols > 10) { numCols = 3; colsInput.value = 3; }
 
     // Regenerate the grid structure first to match dimensions
     generateGrid();
@@ -2283,7 +2347,9 @@ function populateCovarianceCorrelation() {
     const corrVal = r.correlation;
     let interpretation = '';
 
-    if (Math.abs(corrVal) < 0.0001) {
+    if (corrVal === null) {
+        interpretation = 'Correlation is undefined because at least one variable has zero variance.';
+    } else if (Math.abs(corrVal) < 0.0001) {
         interpretation = 'No linear relationship between X and Y.';
     } else if (corrVal > 0) {
         interpretation = 'Positive relationship: When X increases, Y tends to increase.';
@@ -2291,11 +2357,11 @@ function populateCovarianceCorrelation() {
         interpretation = 'Negative relationship: When X increases, Y tends to decrease.';
     }
 
-    if (Math.abs(corrVal) > 0.7) {
+    if (corrVal !== null && Math.abs(corrVal) > 0.7) {
         interpretation += ' <strong>Strong correlation.</strong>';
-    } else if (Math.abs(corrVal) > 0.3) {
+    } else if (corrVal !== null && Math.abs(corrVal) > 0.3) {
         interpretation += ' <strong>Moderate correlation.</strong>';
-    } else if (Math.abs(corrVal) > 0.0001) {
+    } else if (corrVal !== null && Math.abs(corrVal) > 0.0001) {
         interpretation += ' <strong>Weak correlation.</strong>';
     }
 
@@ -2303,7 +2369,12 @@ function populateCovarianceCorrelation() {
 
     // Update Detailed Interpretation (Collapsible)
     const detailsEl = document.getElementById('covariance-details');
-    const relationStr = Math.abs(corrVal) < 0.3 ? 'loose' : (Math.abs(corrVal) > 0.7 ? 'strong' : 'moderate');
+    const relationStr = corrVal === null
+        ? 'undefined'
+        : (Math.abs(corrVal) < 0.3 ? 'loose' : (Math.abs(corrVal) > 0.7 ? 'strong' : 'moderate'));
+    const correlationDetail = corrVal === null
+        ? 'Correlation cannot be normalized because at least one standard deviation is zero.'
+        : `Since ${formatNum(corrVal)} is ${Math.abs(corrVal) < 0.1 ? 'close to 0' : (Math.abs(corrVal) > 0.9 ? 'close to 1' : 'somewhere in between')}, X and Y have a <strong>${relationStr} relationship</strong>.`;
 
     detailsEl.innerHTML = `
         <div class="collapsible-section">
@@ -2315,8 +2386,7 @@ function populateCovarianceCorrelation() {
                 <p style="margin-top: 0.5rem;">
                     Covariance measures the <em>direction</em> of the relationship (${r.covariance >= 0 ? '+' : '−'}). 
                     Correlation measures the <em>strength</em> (normalized to -1 ... 1). 
-                    Since ${formatNum(corrVal)} is ${Math.abs(corrVal) < 0.1 ? 'close to 0' : (Math.abs(corrVal) > 0.9 ? 'close to 1' : 'somewhere in between')}, 
-                    X and Y have a <strong>${relationStr} relationship</strong>.
+                    ${correlationDetail}
                 </p>
             </div>
         </div>
@@ -2537,16 +2607,16 @@ function calculateBinomial() {
     const nInput = document.getElementById('binomial-n');
     const pInput = document.getElementById('binomial-p');
 
-    const n = parseInt(nInput.value);
+    const n = parseInput(nInput.value);
     const p = parseInput(pInput.value);
 
     // Validation
-    if (isNaN(n) || n < 1 || n > 1000) {
+    if (!Number.isInteger(n) || n < 1 || n > 1000) {
         showError('n must be an integer between 1 and 1000', [nInput]);
         return;
     }
 
-    if (isNaN(p) || p < 0 || p > 1) {
+    if (!Number.isFinite(p) || p < 0 || p > 1) {
         showError('p must be between 0 and 1', [pInput]);
         return;
     }
@@ -2642,7 +2712,7 @@ function calculateGeometric() {
     const p = parseInput(pInput.value);
 
     // Validation
-    if (isNaN(p) || p <= 0 || p > 1) {
+    if (!Number.isFinite(p) || p <= 0 || p > 1) {
         showError('p must be between 0 and 1', [pInput]);
         return;
     }
@@ -2751,7 +2821,7 @@ function calculateBernoulli() {
     const pInput = document.getElementById('bernoulli-p');
     const p = parseInput(pInput.value);
 
-    if (isNaN(p) || p < 0 || p > 1) {
+    if (!Number.isFinite(p) || p < 0 || p > 1) {
         showError('p must be between 0 and 1', [pInput]);
         return;
     }
@@ -2867,10 +2937,10 @@ function updateExperimentUI() {
 // =================== POISSON CALCULATOR ===================
 function calculatePoisson() {
     const lambdaInput = document.getElementById('poisson-lambda');
-    const lambda = parseFloat(lambdaInput.value);
+    const lambda = parseInput(lambdaInput.value);
 
     // Validation
-    if (isNaN(lambda) || lambda <= 0) {
+    if (!Number.isFinite(lambda) || lambda <= 0) {
         showError('Lambda (λ) must be a positive number.', [lambdaInput]);
         return;
     }
@@ -3057,11 +3127,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const dynamicContainer = document.getElementById('binomial-dynamic-text');
         if (!dynamicContainer) return;
 
-        const nVal = parseFloat(binomialNInput?.value);
+        const nVal = parseInput(binomialNInput?.value);
         const pVal = parseInput(binomialPInput?.value);
 
         // State 1: Inputs are empty or invalid
-        if (isNaN(nVal) || isNaN(pVal) || binomialNInput.value === '' || binomialPInput.value === '') {
+        if (!Number.isInteger(nVal) || nVal < 1 || nVal > 1000
+            || !Number.isFinite(pVal) || pVal < 0 || pVal > 1
+            || binomialNInput.value === '' || binomialPInput.value === '') {
             dynamicContainer.innerHTML = '<p>To use this tool simply enter the number of trials (n) and the probability of success (p). For example if you were flipping a coin 10 times you would enter n=10 and p=0.5. The calculator will then map out the probability for getting exactly 1 head, 2 heads, all the way up to 10 heads.</p>';
             return;
         }
@@ -3090,10 +3162,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const dynamicContainer = document.getElementById('poisson-dynamic-text');
         if (!dynamicContainer) return;
 
-        const lambda = parseFloat(poissonLambdaInput?.value);
+        const lambda = parseInput(poissonLambdaInput?.value);
 
         // State 1: Lambda is empty or invalid
-        if (isNaN(lambda) || poissonLambdaInput.value === '' || lambda < 0) {
+        if (!Number.isFinite(lambda) || poissonLambdaInput.value === '' || lambda <= 0 || lambda > 100) {
             dynamicContainer.innerHTML = '<p>To start simply enter your expected rate (λ). This represents the average number of events you expect to see in your specific time interval. The calculator will then generate the full probability curve showing you how likely it is to see more or fewer events than your average.</p>';
             return;
         }
@@ -3121,14 +3193,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const pVal = parseInput(geoPInput?.value);
 
         // State 1: p is empty or invalid
-        if (isNaN(pVal) || geoPInput.value === '' || pVal <= 0 || pVal > 1) {
+        if (!Number.isFinite(pVal) || geoPInput.value === '' || pVal <= 0 || pVal > 1) {
             dynamicContainer.innerHTML = '<p>Enter the probability of success (p) to see how long you will have to wait. For example if you have a 20% chance of success (0.2) you would expect to fail quite a few times before succeeding. This calculator will determine the exact odds of that first success happening on the 1st, 2nd, or 10th try.</p>';
             return;
         }
 
         // Check for State 3 (Target trial 'k')
-        const kVal = geoKInput ? parseInt(geoKInput.value) : null;
-        if (kVal && kVal > 0) {
+        const kVal = geoKInput ? parseInput(geoKInput.value) : null;
+        if (Number.isInteger(kVal) && kVal > 0) {
             // State 3: k is entered
             dynamicContainer.innerHTML = `<p>You are calculating the probability that the success happens exactly on trial <span class="dynamic-value">${kVal}</span>. Mathematically this means you are calculating the odds of failing exactly <span class="dynamic-value">${kVal - 1}</span> times in a row and then immediately succeeding on the very next attempt.</p>`;
             return;
@@ -3152,7 +3224,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dynamicContainer) return;
 
         // State 1: Input is empty or invalid
-        if (!pValRaw || pValRaw.trim() === '' || isNaN(pVal)) {
+        if (!pValRaw || pValRaw.trim() === '' || !Number.isFinite(pVal)) {
             dynamicContainer.innerHTML = `
                 <p>Simply enter the probability of success (p) for your single event. For example if a single fan has a 31.5% chance of watching a movie you would enter 0.315. The calculator will break down the Mean and Variance for this single trial.</p>
             `;
@@ -3201,8 +3273,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // STATE 2: Grid exists, user is entering data
-        const rows = parseInt(rowsInput?.value) || 0;
-        const cols = parseInt(colsInput?.value) || 0;
+        const rows = parseInput(rowsInput?.value) || 0;
+        const cols = parseInput(colsInput?.value) || 0;
 
         let totalProb = 0;
         probInputs.forEach(input => {

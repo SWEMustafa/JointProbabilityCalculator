@@ -5,6 +5,16 @@ const StatSolverTests = {
     // ========================================================
     assertVal: function(label, actual, expected, tolerance = 0.0001) {
         if (expected === undefined) return true;
+        if (expected === null) {
+            const passed = actual === null;
+            if (!passed) console.error(`❌ ${label}: Expected undefined correlation, Got ${actual}`);
+            else console.log(`✅ ${label}: Undefined as expected`);
+            return passed;
+        }
+        if (!Number.isFinite(actual)) {
+            console.error(`❌ ${label}: Expected ${expected}, Got ${actual}`);
+            return false;
+        }
         const diff = Math.abs(actual - expected);
         if (diff > tolerance) {
             console.error(`❌ ${label}: Expected ${expected}, Got ${actual}`);
@@ -83,7 +93,7 @@ const StatSolverTests = {
 
             // Execute
             calculateResults(true, false); // silent, no history
-            const r = calcResults;
+            const r = window.__STAT_SOLVER_INTERNALS__?.getJointResults();
             if (!r) throw new Error("No results generated");
 
             // Verify
@@ -123,17 +133,6 @@ const StatSolverTests = {
         console.groupEnd();
         return passed;
     },
-
-    // --- FUTURE APPS (Placeholders) ---
-    runBinomialTest: function(testName, data) {
-        // Will implement once Binomial App is built
-        console.log(`⚠️ Skipping Binomial Test: ${testName} (Not implemented yet)`);
-        return true; 
-    },
-    
-    runBernoulliTest: function(testName, data) { return true; },
-    runGeometricTest: function(testName, data) { return true; },
-    runPoissonTest: function(testName, data) { return true; },
 
     // ========================================================
     // 3. TEST CASES
@@ -231,7 +230,7 @@ const StatSolverTests = {
                 yVals: [1, 2],
                 probs: [[0.5, 0], [0, 0.5]]
             },
-            expect: { varX: 0, meanX: 5, corr: 0 } 
+            expect: { varX: 0, meanX: 5, corr: null }
         },
 
         // 5. Floating Point Stress (1/3)
@@ -389,16 +388,6 @@ const StatSolverTests = {
         }
     ],
 
-    // --- FUTURE APPS (Placeholders) ---
-    runBinomialTest: function(testName, data) {
-        console.log(`⚠️ Skipping Binomial Test: ${testName} (Not implemented yet)`);
-        return true; 
-    },
-    
-    runBernoulliTest: function(testName, data) { return true; },
-    runGeometricTest: function(testName, data) { return true; },
-    runPoissonTest: function(testName, data) { return true; },
-
     // ========================================================
     // 4. MAIN EXECUTOR
     // ========================================================
@@ -418,9 +407,6 @@ const StatSolverTests = {
             if (this.runJointTest(t.name, t)) passedCount++;
         });
 
-        // Run Future Tests (Currently empty)
-        // this.binomialTestCases.forEach(...)
-
         console.log("");
         if (passedCount === totalCount) {
             console.log(`%c🎉 ALL ${totalCount} TESTS PASSED`, "color: green; font-weight: bold; font-size: 16px;");
@@ -428,8 +414,15 @@ const StatSolverTests = {
             console.log(`%c⚠️ ${totalCount - passedCount}/${totalCount} TESTS FAILED`, "color: red; font-weight: bold; font-size: 16px;");
         }
         console.log("%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", "color: #3498db; font-weight: bold;");
+        return { passed: passedCount === totalCount, passedCount, totalCount };
     }
 };
 
 // Auto-run
-StatSolverTests.runAll();
+const statSolverTestResult = StatSolverTests.runAll();
+if (typeof window !== 'undefined') {
+    window.__STAT_SOLVER_TEST_RESULT__ = statSolverTestResult;
+}
+if (!statSolverTestResult.passed && typeof process !== 'undefined') {
+    process.exitCode = 1;
+}
