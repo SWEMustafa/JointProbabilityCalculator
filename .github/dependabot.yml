@@ -7,7 +7,7 @@ updates:
     groups:
       development-dependencies:
         dependency-type: development
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
+    ignore:
+      - dependency-name: jsdom
+        update-types:
+          - version-update:semver-major
