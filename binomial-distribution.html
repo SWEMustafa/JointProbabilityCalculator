@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="qIx_tmJz-EOw77YfDhMgByBmowtSZNBBIxK8u6AQjw4" />
+    <meta name="google-adsense-account" content="ca-pub-3219678174256241">
     <title>Binomial Distribution Calculator | Step-by-Step Solver | StatSolver</title>
     <meta name="description"
         content="Calculate Binomial distribution probability with step-by-step logic. Free, private, and instant solver for n, p, and x.">
@@ -24,11 +25,11 @@
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
     <script defer src="/bootstrap.js"
-        integrity="sha384-xE0cROyRh04+kOawKFZ5FMlqHvel5zdrJPxZsrL91mYe1Cc8+u7so52oWZqaAE2p"
+        integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
         crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="calculator-page">
 
     <header>
         <a href="/" style="text-decoration: none;">
@@ -37,18 +38,9 @@
                 <span class="brand-name">StatSolver</span>
             </div>
         </a>
-        <div class="ad-banner-top">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="3930429077" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </div>
     </header>
 
     <main class="main-grid">
-        <aside class="ad-sidebar-left">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="1823140481" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </aside>
-
         <section class="tablet-container">
             <div class="tablet-bezel">
                 <div class="tablet-screen">
@@ -669,11 +661,62 @@
         </aside>
     </main>
 
-    <div class="bottom-banner-container">
-        <div class="ad-banner-bottom" style="margin-right: 20px;">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="8663881007" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <section class="calculator-education" aria-labelledby="binomial-learning-title">
+        <div class="education-intro">
+            <p class="education-eyebrow">Binomial distribution guide</p>
+            <h2 id="binomial-learning-title">When a binomial model is appropriate</h2>
+            <p>The binomial distribution models the number of successes in a fixed number of repeated trials. It is a
+                good fit when the question asks “how many?” and every trial has two outcomes, such as pass or fail,
+                watched or did not watch, and defective or acceptable.</p>
         </div>
+        <div class="education-grid">
+            <article class="education-card">
+                <h3>Four assumptions to check</h3>
+                <ul>
+                    <li>The number of trials n is fixed before the experiment begins.</li>
+                    <li>Each trial has exactly two mutually exclusive outcomes.</li>
+                    <li>The success probability p stays constant from trial to trial.</li>
+                    <li>Trials are independent, so one result does not change the next trial's probability.</li>
+                </ul>
+                <p>If sampling without replacement from a small population, the independence assumption may fail. If
+                    the event rate changes over time, separate models or a different distribution may be more honest.</p>
+            </article>
+            <article class="education-card">
+                <h3>Formula and summary statistics</h3>
+                <p>For X successes in n trials, the probability of exactly x successes is
+                    P(X = x) = C(n,x)p<sup>x</sup>(1-p)<sup>n-x</sup>. The combination C(n,x) counts the distinct orders
+                    in which those successes can occur.</p>
+                <p>The mean is np and the variance is np(1-p). The mean is a long-run average, not a promise that one
+                    group will produce that exact result. StatSolver calculates every value from x = 0 through n so you
+                    can compare exact and cumulative probabilities.</p>
+            </article>
+            <article class="education-card">
+                <h3>Worked example</h3>
+                <p>Suppose 31.5% of independently selected viewers plan to watch a movie and you survey 10 people. Set
+                    n = 10 and p = 0.315. The expected count is np = 3.15 viewers.</p>
+                <p>The probability of exactly five viewers is C(10,5)(0.315)<sup>5</sup>(0.685)<sup>5</sup> ≈ 0.1179,
+                    or 11.79%. The probability of at least five is the sum from x = 5 through 10, approximately 0.1772,
+                    or 17.72%. “Exactly five” and “at least five” are different questions.</p>
+            </article>
+            <article class="education-card">
+                <h3>Reading the calculator</h3>
+                <p>The histogram shows the full probability mass function. The tallest bars are the most likely counts;
+                    they are not necessarily the only reasonable outcomes. The results table is useful for exact values,
+                    while cumulative totals answer phrases such as “at most,” “fewer than,” and “at least.”</p>
+                <p>For one trial, use the <a href="/bernoulli-distribution">Bernoulli calculator</a>. If trials continue
+                    until the first success, use the <a href="/geometric-distribution">Geometric calculator</a>.</p>
+            </article>
+        </div>
+        <div class="education-note">
+            <h3>Common mistakes and reference</h3>
+            <p>Enter p as a decimal between 0 and 1, keep “success” defined consistently, and do not treat dependent
+                observations as independent trials. For a formal definition and the cumulative formula, see the
+                <a href="https://itl.nist.gov/div898/handbook/eda/section3/eda366i.htm">NIST/SEMATECH binomial
+                    distribution reference</a>.</p>
+        </div>
+    </section>
+
+    <div class="bottom-banner-container">
         <footer style='text-align: right; white-space: nowrap;'>
             <a href='/privacy'
                 style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-right: 10px;'>Privacy & Cookie

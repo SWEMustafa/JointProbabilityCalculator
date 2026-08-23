@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="qIx_tmJz-EOw77YfDhMgByBmowtSZNBBIxK8u6AQjw4" />
+    <meta name="google-adsense-account" content="ca-pub-3219678174256241">
     <title>Geometric Distribution Calculator | Step-by-Step Solver | StatSolver</title>
     <meta name="description"
         content="Solve Geometric distribution problems step-by-step. Specific trial vs. any trial logic explained in a free, browser-based calculator.">
@@ -24,11 +25,11 @@
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
     <script defer src="/bootstrap.js"
-        integrity="sha384-xE0cROyRh04+kOawKFZ5FMlqHvel5zdrJPxZsrL91mYe1Cc8+u7so52oWZqaAE2p"
+        integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
         crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="calculator-page">
 
     <header>
         <a href="/" style="text-decoration: none;">
@@ -37,18 +38,9 @@
                 <span class="brand-name">StatSolver</span>
             </div>
         </a>
-        <div class="ad-banner-top">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="3930429077" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </div>
     </header>
 
     <main class="main-grid">
-        <aside class="ad-sidebar-left">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="1823140481" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </aside>
-
         <section class="tablet-container">
             <div class="tablet-bezel">
                 <div class="tablet-screen">
@@ -669,11 +661,61 @@
         </aside>
     </main>
 
-    <div class="bottom-banner-container">
-        <div class="ad-banner-bottom" style="margin-right: 20px;">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="8663881007" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <section class="calculator-education" aria-labelledby="geometric-learning-title">
+        <div class="education-intro">
+            <p class="education-eyebrow">Geometric distribution guide</p>
+            <h2 id="geometric-learning-title">Modeling the wait until the first success</h2>
+            <p>The geometric distribution answers a waiting-time question: on which trial will the first success occur?
+                Unlike a binomial model, the number of trials is not fixed in advance. The experiment continues until a
+                success appears.</p>
         </div>
+        <div class="education-grid">
+            <article class="education-card">
+                <h3>Assumptions</h3>
+                <ul>
+                    <li>Each trial has a success or failure outcome.</li>
+                    <li>The probability of success p is the same on every trial.</li>
+                    <li>Trials are independent.</li>
+                    <li>The random variable counts trials through and including the first success.</li>
+                </ul>
+                <p>The constant-p assumption matters. If a candidate pool becomes stronger over time or a machine wears
+                    down after every attempt, one geometric distribution will not describe the changing process.</p>
+            </article>
+            <article class="education-card">
+                <h3>Formula, mean, and variance</h3>
+                <p>For the first success on trial k, the first k - 1 trials must fail and trial k must succeed. Therefore
+                    P(X = k) = (1-p)<sup>k-1</sup>p for k = 1, 2, 3, ….</p>
+                <p>The expected trial number is 1/p and the variance is (1-p)/p<sup>2</sup>. The distribution has no
+                    finite upper endpoint: a long run of failures is always possible, although its probability shrinks
+                    geometrically.</p>
+            </article>
+            <article class="education-card">
+                <h3>Worked hiring example</h3>
+                <p>Suppose each independently interviewed candidate has a 20% probability of meeting the requirements.
+                    For the third candidate to be the first success, the sequence must be failure, failure, success.</p>
+                <p>P(X = 3) = (0.8)<sup>2</sup>(0.2) = 0.128, so the probability is 12.8%. The expected waiting time is
+                    1/0.2 = 5 interviews, and the variance is 0.8/0.2<sup>2</sup> = 20. An expected value of five does not
+                    mean success must occur on the fifth trial.</p>
+            </article>
+            <article class="education-card">
+                <h3>Trials versus failures</h3>
+                <p>Some textbooks define a geometric variable as the number of failures before the first success. Under
+                    that convention, the possible values begin at zero and the mean is (1-p)/p. StatSolver uses the
+                    trial-number convention, so the possible values begin at one and the mean is 1/p.</p>
+                <p>Check which convention your assignment uses before comparing answers. The probabilities describe the
+                    same process, but their labels differ by one.</p>
+            </article>
+        </div>
+        <div class="education-note">
+            <h3>Choosing a related model</h3>
+            <p>Use the <a href="/binomial-distribution">Binomial calculator</a> when the number of trials is fixed and
+                you count all successes. Use the <a href="/poisson-distribution">Poisson calculator</a> when you count
+                events within an interval and know an average rate. Enter p as a decimal between 0 and 1; p = 0 does not
+                produce a finite waiting time.</p>
+        </div>
+    </section>
+
+    <div class="bottom-banner-container">
         <footer style='text-align: right; white-space: nowrap;'>
             <a href='/privacy'
                 style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-right: 10px;'>Privacy & Cookie

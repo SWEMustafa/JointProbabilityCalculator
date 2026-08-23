@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="qIx_tmJz-EOw77YfDhMgByBmowtSZNBBIxK8u6AQjw4" />
+    <meta name="google-adsense-account" content="ca-pub-3219678174256241">
     <title>Bernoulli Distribution Calculator | Step-by-Step Solver | StatSolver</title>
     <meta name="description"
         content="Simple Bernoulli distribution calculator. Calculate expected value and variance instantly with this free educational tool.">
@@ -24,11 +25,11 @@
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
     <script defer src="/bootstrap.js"
-        integrity="sha384-xE0cROyRh04+kOawKFZ5FMlqHvel5zdrJPxZsrL91mYe1Cc8+u7so52oWZqaAE2p"
+        integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
         crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="calculator-page">
 
     <header>
         <a href="/" style="text-decoration: none;">
@@ -37,18 +38,9 @@
                 <span class="brand-name">StatSolver</span>
             </div>
         </a>
-        <div class="ad-banner-top">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="3930429077" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </div>
     </header>
 
     <main class="main-grid">
-        <aside class="ad-sidebar-left">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="1823140481" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </aside>
-
         <section class="tablet-container">
             <div class="tablet-bezel">
                 <div class="tablet-screen">
@@ -666,11 +658,58 @@
         </aside>
     </main>
 
-    <div class="bottom-banner-container">
-        <div class="ad-banner-bottom" style="margin-right: 20px;">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="8663881007" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <section class="calculator-education" aria-labelledby="bernoulli-learning-title">
+        <div class="education-intro">
+            <p class="education-eyebrow">Bernoulli distribution guide</p>
+            <h2 id="bernoulli-learning-title">The probability model for one yes-or-no trial</h2>
+            <p>A Bernoulli distribution represents one experiment with two mutually exclusive outcomes. StatSolver
+                labels success as X = 1 with probability p and failure as X = 0 with probability 1 - p. This simple
+                model is the building block for binomial trials and many binary-data methods.</p>
         </div>
+        <div class="education-grid">
+            <article class="education-card">
+                <h3>What the parameter means</h3>
+                <p>The value p is the probability of the outcome you decide to call “success.” Success is a mathematical
+                    label, not necessarily something desirable. A defective part, missed payment, or software failure can
+                    be coded as 1 if that is the event being studied.</p>
+                <p>The two probabilities must be complementary: P(X = 1) = p and P(X = 0) = 1 - p. Enter p as a decimal
+                    from 0 through 1. Changing which outcome is labeled success replaces p with 1 - p.</p>
+            </article>
+            <article class="education-card">
+                <h3>Formula, mean, and variance</h3>
+                <p>The probability mass function is P(X = x) = p<sup>x</sup>(1-p)<sup>1-x</sup> for x equal to 0 or 1.
+                    The expected value is E[X] = p, and the variance is p(1-p).</p>
+                <p>An expected value such as 0.315 does not describe a fractional outcome from one trial. It means that
+                    across many comparable trials, the long-run average of the zero-one indicator should approach 0.315.
+                    Variance is highest at p = 0.5 and falls to zero at p = 0 or p = 1.</p>
+            </article>
+            <article class="education-card">
+                <h3>Worked viewer example</h3>
+                <p>Suppose one randomly selected viewer has a 31.5% probability of watching a movie. Define watching as
+                    X = 1 and not watching as X = 0. Then p = 0.315.</p>
+                <p>P(X = 1) = 0.315, P(X = 0) = 0.685, E[X] = 0.315, and Var(X) = 0.315 × 0.685 = 0.215775. The standard
+                    deviation is approximately 0.4645. These quantities describe uncertainty for one binary observation,
+                    not the number of viewers in a group.</p>
+            </article>
+            <article class="education-card">
+                <h3>From Bernoulli to binomial</h3>
+                <p>If the same Bernoulli experiment is repeated n times independently with the same p, the total number
+                    of successes follows a binomial distribution. Its mean becomes np and its variance becomes np(1-p).</p>
+                <p>Independence and constant probability are essential. Repeated measurements from the same person,
+                    changing conditions, or feedback between trials can break those assumptions even though each
+                    individual outcome is still binary.</p>
+            </article>
+        </div>
+        <div class="education-note">
+            <h3>Choosing the next calculator</h3>
+            <p>Use the <a href="/binomial-distribution">Binomial calculator</a> to count successes over a fixed number of
+                independent trials. Use the <a href="/geometric-distribution">Geometric calculator</a> when trials
+                continue until the first success. Use the <a href="/joint-distribution">Joint calculator</a> when two
+                variables are observed together and their relationship matters.</p>
+        </div>
+    </section>
+
+    <div class="bottom-banner-container">
         <footer style='text-align: right; white-space: nowrap;'>
             <a href='/privacy'
                 style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-right: 10px;'>Privacy & Cookie

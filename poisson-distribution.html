@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="qIx_tmJz-EOw77YfDhMgByBmowtSZNBBIxK8u6AQjw4" />
+    <meta name="google-adsense-account" content="ca-pub-3219678174256241">
     <title>Poisson Distribution Calculator | Step-by-Step Solver | StatSolver</title>
     <meta name="description"
         content="Instant Poisson distribution calculator with step-by-step variance and mean explanations. Free, client-side, and privacy-focused.">
@@ -24,11 +25,11 @@
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
     <script defer src="/bootstrap.js"
-        integrity="sha384-xE0cROyRh04+kOawKFZ5FMlqHvel5zdrJPxZsrL91mYe1Cc8+u7so52oWZqaAE2p"
+        integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
         crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="calculator-page">
 
     <header>
         <a href="/" style="text-decoration: none;">
@@ -37,18 +38,9 @@
                 <span class="brand-name">StatSolver</span>
             </div>
         </a>
-        <div class="ad-banner-top">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="3930429077" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </div>
     </header>
 
     <main class="main-grid">
-        <aside class="ad-sidebar-left">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="1823140481" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </aside>
-
         <section class="tablet-container">
             <div class="tablet-bezel">
                 <div class="tablet-screen">
@@ -669,11 +661,62 @@
         </aside>
     </main>
 
-    <div class="bottom-banner-container">
-        <div class="ad-banner-bottom" style="margin-right: 20px;">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="8663881007" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <section class="calculator-education" aria-labelledby="poisson-learning-title">
+        <div class="education-intro">
+            <p class="education-eyebrow">Poisson distribution guide</p>
+            <h2 id="poisson-learning-title">Counting independent events in a fixed interval</h2>
+            <p>The Poisson distribution models how many times an event occurs in a specified period, area, distance, or
+                volume. Its single parameter, λ (lambda), is the expected number of events in that exact interval.</p>
         </div>
+        <div class="education-grid">
+            <article class="education-card">
+                <h3>Assumptions to check</h3>
+                <ul>
+                    <li>Events occur independently.</li>
+                    <li>The average rate stays constant throughout the chosen interval.</li>
+                    <li>Two events do not occur at precisely the same infinitesimal instant.</li>
+                    <li>The interval used for λ matches the interval in the question.</li>
+                </ul>
+                <p>If calls arrive at four per hour, λ is 4 for one hour and 2 for thirty minutes. Mixing rates and
+                    interval lengths is one of the most common Poisson-model errors.</p>
+            </article>
+            <article class="education-card">
+                <h3>Formula and key properties</h3>
+                <p>For exactly k events, P(X = k) = e<sup>-λ</sup>λ<sup>k</sup>/k!, where k is a nonnegative integer.
+                    Both the mean and variance equal λ, and the standard deviation is √λ.</p>
+                <p>That mean-equals-variance property is a useful diagnostic. Real count data with much greater variance
+                    may contain clustering or changing rates; data with much smaller variance may reflect spacing or
+                    capacity constraints.</p>
+            </article>
+            <article class="education-card">
+                <h3>Worked arrival example</h3>
+                <p>A help desk receives an average of four independent requests per hour. For exactly six requests in
+                    the next hour, set λ = 4 and k = 6.</p>
+                <p>P(X = 6) = e<sup>-4</sup>4<sup>6</sup>/6! ≈ 0.1042, or 10.42%. The probability of zero requests is
+                    e<sup>-4</sup> ≈ 0.0183. Although four is the expected count, values above and below four remain
+                    possible and are visible in the calculator's probability curve.</p>
+            </article>
+            <article class="education-card">
+                <h3>Poisson versus binomial</h3>
+                <p>A binomial experiment begins with a fixed number of opportunities and a success probability. A
+                    Poisson experiment begins with an exposure interval and an average event rate, with no fixed maximum
+                    event count.</p>
+                <p>Poisson can approximate a binomial model when n is large and p is small, using λ = np, but the exact
+                    binomial calculation is preferable when n and p are known and computationally manageable.</p>
+            </article>
+        </div>
+        <div class="education-note">
+            <h3>Limitations and reference</h3>
+            <p>Do not use a single Poisson rate when events influence one another, demand changes sharply during the
+                interval, or the process has a hard capacity. For quality-control examples and the relationship to rare
+                binomial events, see the
+                <a href="https://itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm">NIST/SEMATECH count-model
+                    reference</a>. For a fixed trial count, use the <a href="/binomial-distribution">Binomial
+                    calculator</a>.</p>
+        </div>
+    </section>
+
+    <div class="bottom-banner-container">
         <footer style='text-align: right; white-space: nowrap;'>
             <a href='/privacy'
                 style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-right: 10px;'>Privacy & Cookie

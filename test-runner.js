@@ -48,12 +48,43 @@ let allInlineScriptsAuthorized = true;
 let allEventHandlersAuthorized = scriptDirective.includes("'unsafe-hashes'");
 let allExternalScriptsPinned = true;
 let allLocalIntegrityHashesCurrent = true;
+let allPublicPagesDeclareAdSenseAccount = true;
+let calculatorPagesUseAutoAdsOnly = true;
+let calculatorPagesHaveSubstantiveGuides = true;
 const htmlFiles = fs.readdirSync(projectRoot).filter(file => file.endsWith('.html'));
+const calculatorFiles = new Set([
+    'joint-distribution.html',
+    'binomial-distribution.html',
+    'geometric-distribution.html',
+    'bernoulli-distribution.html',
+    'poisson-distribution.html'
+]);
 for (const file of htmlFiles) {
     const source = fs.readFileSync(path.join(projectRoot, file), 'utf8');
     const pageDom = new JSDOM(source);
+    const pageDocument = pageDom.window.document;
 
-    pageDom.window.document.querySelectorAll('script').forEach(script => {
+    if (file !== 'googled4c9fa28af5ed421.html') {
+        const accountMeta = pageDocument.querySelector('meta[name="google-adsense-account"]');
+        if (accountMeta?.content !== 'ca-pub-3219678174256241') {
+            allPublicPagesDeclareAdSenseAccount = false;
+        }
+    }
+
+    if (calculatorFiles.has(file)) {
+        const guideWords = (pageDocument.querySelector('.calculator-education')?.textContent || '')
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean).length;
+        if (!pageDocument.body.classList.contains('calculator-page') || pageDocument.querySelector('.adsbygoogle')) {
+            calculatorPagesUseAutoAdsOnly = false;
+        }
+        if (guideWords < 300 || pageDocument.querySelectorAll('.calculator-education h2, .calculator-education h3').length < 5) {
+            calculatorPagesHaveSubstantiveGuides = false;
+        }
+    }
+
+    pageDocument.querySelectorAll('script').forEach(script => {
         if (script.src) {
             const integrityHashes = (script.getAttribute('integrity') || '').trim().split(/\s+/).filter(Boolean);
             if (integrityHashes.length === 0 || !integrityHashes.every(hash => scriptDirective.includes(`'${hash}'`))) {
@@ -78,7 +109,7 @@ for (const file of htmlFiles) {
         }
     });
 
-    pageDom.window.document.querySelectorAll('*').forEach(element => {
+    pageDocument.querySelectorAll('*').forEach(element => {
         [...element.attributes].forEach(attribute => {
             if (attribute.name.startsWith('on') && !scriptDirective.includes(hashSource('sha256', attribute.value))) {
                 allEventHandlersAuthorized = false;
@@ -92,6 +123,14 @@ assert(allInlineScriptsAuthorized, 'CSP authorizes every static inline script by
 assert(allEventHandlersAuthorized, 'CSP authorizes only exact legacy event handlers');
 assert(allExternalScriptsPinned, 'Every parser-loaded script has matching SRI and CSP hashes');
 assert(allLocalIntegrityHashesCurrent, 'Local script integrity hashes match current file contents');
+assert(allPublicPagesDeclareAdSenseAccount, 'Every public page declares the verified AdSense publisher account');
+assert(calculatorPagesUseAutoAdsOnly, 'Calculator pages use Auto ads without manual ad slots');
+assert(calculatorPagesHaveSubstantiveGuides, 'Every calculator has a substantive distribution-specific guide');
+assert(
+    fs.readFileSync(path.join(projectRoot, 'ads.txt'), 'utf8').trim()
+        === 'google.com, pub-3219678174256241, DIRECT, f08c47fec0942fa0',
+    'ads.txt authorizes the configured Google publisher account'
+);
 assert(!/onclick=/.test(appSource), 'Generated result markup contains no inline click handlers');
 assert(Number.isNaN(evaluate('parseInput("<script>alert(1)</script>")')), 'Rejects HTML payloads');
 assert(Number.isNaN(evaluate('parseInput("0.5<img src=x onerror=alert(1)>")')), 'Rejects numeric-prefix HTML payloads');

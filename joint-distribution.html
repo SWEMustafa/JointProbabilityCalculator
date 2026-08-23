@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="qIx_tmJz-EOw77YfDhMgByBmowtSZNBBIxK8u6AQjw4" />
+    <meta name="google-adsense-account" content="ca-pub-3219678174256241">
     <title>Joint Distribution Calculator | Step-by-Step Solver | StatSolver</title>
     <meta name="description"
         content="Free Joint Probability Calculator with step-by-step solutions. Compute marginal distributions, covariance, correlation, and independence for two random variables X and Y.">
@@ -24,11 +25,11 @@
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
     <script defer src="/bootstrap.js"
-        integrity="sha384-xE0cROyRh04+kOawKFZ5FMlqHvel5zdrJPxZsrL91mYe1Cc8+u7so52oWZqaAE2p"
+        integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
         crossorigin="anonymous"></script>
 </head>
 
-<body>
+<body class="calculator-page">
 
     <header>
         <a href="/" style="text-decoration: none;">
@@ -37,18 +38,9 @@
                 <span class="brand-name">StatSolver</span>
             </div>
         </a>
-        <div class="ad-banner-top">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="3930429077" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </div>
     </header>
 
     <main class="main-grid">
-        <aside class="ad-sidebar-left">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="1823140481" data-ad-format="auto" data-full-width-responsive="true"></ins>
-        </aside>
-
         <section class="tablet-container">
             <div class="tablet-bezel">
                 <div class="tablet-screen">
@@ -669,11 +661,62 @@
         </aside>
     </main>
 
-    <div class="bottom-banner-container">
-        <div class="ad-banner-bottom" style="margin-right: 20px;">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3219678174256241"
-                data-ad-slot="8663881007" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <section class="calculator-education" aria-labelledby="joint-learning-title">
+        <div class="education-intro">
+            <p class="education-eyebrow">Joint distribution guide</p>
+            <h2 id="joint-learning-title">How to read and validate a joint probability table</h2>
+            <p>A joint probability distribution describes two discrete random variables at the same time. Each cell is
+                the probability of one specific pair of outcomes, written as P(X = x, Y = y). The calculator turns that
+                table into marginal distributions, expected values, covariance, correlation, conditional probabilities,
+                and an independence check.</p>
         </div>
+        <div class="education-grid">
+            <article class="education-card">
+                <h3>Requirements and assumptions</h3>
+                <ul>
+                    <li>Every cell must be between 0 and 1.</li>
+                    <li>All cells together must sum to 1.</li>
+                    <li>Row and column labels must represent the numerical values taken by X and Y.</li>
+                    <li>The table must include every outcome that has a nonzero probability.</li>
+                </ul>
+                <p>If the total is below 1, an outcome is missing. If it is above 1, the entries cannot describe a valid
+                    probability model. StatSolver checks this before calculating any summary.</p>
+            </article>
+            <article class="education-card">
+                <h3>Marginals, conditionals, and independence</h3>
+                <p>A marginal distribution collapses one dimension. Add across a row to obtain P(X = x), or down a
+                    column to obtain P(Y = y). A conditional probability narrows the model after an outcome is known:
+                    P(Y = y | X = x) = P(X = x, Y = y) / P(X = x).</p>
+                <p>X and Y are independent only when P(X = x, Y = y) = P(X = x)P(Y = y) for every pair—not merely for
+                    one convenient cell. A single mismatch is enough to establish dependence.</p>
+            </article>
+            <article class="education-card">
+                <h3>Worked 2 × 2 example</h3>
+                <p>Suppose the four probabilities for (X,Y) = (0,0), (0,1), (1,0), and (1,1) are 0.4, 0.1, 0.2, and
+                    0.3. They sum to 1. The marginals are P(X = 1) = 0.5 and P(Y = 1) = 0.4.</p>
+                <p>Independence would require P(X = 1, Y = 1) = 0.5 × 0.4 = 0.2, but the table gives 0.3. The variables
+                    are therefore dependent. Here E[XY] = 0.3, E[X]E[Y] = 0.2, so the covariance is 0.1 and the
+                    correlation is approximately 0.4082.</p>
+            </article>
+            <article class="education-card">
+                <h3>How to interpret the output</h3>
+                <p>Covariance indicates the direction of linear co-movement, while correlation rescales that relationship
+                    to the interval from -1 to 1. Neither statistic proves causation. A covariance of zero also does not
+                    generally prove independence, which is why StatSolver checks the full probability table separately.</p>
+                <p>The distribution of Z = X + Y combines cells that produce the same sum. Use it when the total outcome
+                    matters, such as total defects across two modules or total demand across two locations.</p>
+            </article>
+        </div>
+        <div class="education-note">
+            <h3>Common mistakes</h3>
+            <p>Do not enter percentages as whole numbers: use 0.25 for 25%. Do not use a correlation result by itself as
+                an independence test. When a conditional denominator is zero, that conditional probability is undefined.
+                For a single yes/no event, use the <a href="/bernoulli-distribution">Bernoulli calculator</a>; for a fixed
+                number of repeated trials, use the <a href="/binomial-distribution">Binomial calculator</a>.</p>
+        </div>
+    </section>
+
+    <div class="bottom-banner-container">
         <footer style='text-align: right; white-space: nowrap;'>
             <a href='/privacy'
                 style='color: #95a5a6; text-decoration: none; font-size: 0.85rem; margin-right: 10px;'>Privacy & Cookie

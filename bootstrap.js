@@ -11,15 +11,10 @@
     };
     loadScript('/_vercel/insights/script.js', { defer: true });
 
-    const adSlots = document.querySelectorAll('.adsbygoogle');
-    if (adSlots.length > 0) {
+    if (document.body.classList.contains('calculator-page')) {
         loadScript(
             'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3219678174256241',
             { async: true, crossOrigin: 'anonymous' }
         );
-
-        adSlots.forEach(() => {
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-        });
     }
 })();
