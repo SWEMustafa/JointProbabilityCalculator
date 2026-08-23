@@ -19,6 +19,6 @@
   },
   "homepage": "https://github.com/SWEMustafa/JointProbabilityCalculator#readme",
   "devDependencies": {
-    "jsdom": "27.4.0"
+    "jsdom": "30.0.1"
   }
 }
