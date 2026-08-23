@@ -2149,7 +2149,7 @@ function populateJointDistribution() {
 
         // Row Total (Marginal X)
         html += `<td class="total-cell">
-        <span class="interactive-result" onclick="explain('marginalX-${rowIdx}')">
+        <span class="interactive-result" data-explain="marginalX-${rowIdx}">
             ${formatNum(r.marginalX[rowIdx])}
         </span>
                  </td></tr>`;
@@ -2159,7 +2159,7 @@ function populateJointDistribution() {
     html += '<tr><th class="total-header">Total</th>';
     r.marginalY.forEach((val, colIdx) => {
         html += `<td class="total-cell">
-        <span class="interactive-result" onclick="explain('marginalY-${colIdx}')">
+        <span class="interactive-result" data-explain="marginalY-${colIdx}">
             ${formatNum(val)}
         </span>
                  </td>`;
@@ -2193,7 +2193,7 @@ function populateMarginalDistribution() {
             <table class="results-table"><thead><tr><th>X</th><th>P(X)</th></tr></thead><tbody>`;
 
     r.xValues.forEach((x, i) => {
-        htmlX += `<tr><td>${x}</td><td><span class="interactive-result" onclick="explain('marginalX-${i}')">${formatNum(r.marginalX[i])}</span></td></tr>`;
+        htmlX += `<tr><td>${x}</td><td><span class="interactive-result" data-explain="marginalX-${i}">${formatNum(r.marginalX[i])}</span></td></tr>`;
     });
     htmlX += '</tbody></table>';
 
@@ -2206,7 +2206,7 @@ function populateMarginalDistribution() {
             <table class="results-table"><thead><tr><th>Y</th><th>P(Y)</th></tr></thead><tbody>`;
 
     r.yValues.forEach((y, i) => {
-        htmlY += `<tr><td>${y}</td><td><span class="interactive-result" onclick="explain('marginalY-${i}')">${formatNum(r.marginalY[i])}</span></td></tr>`;
+        htmlY += `<tr><td>${y}</td><td><span class="interactive-result" data-explain="marginalY-${i}">${formatNum(r.marginalY[i])}</span></td></tr>`;
     });
     htmlY += '</tbody></table>';
 
@@ -2267,7 +2267,7 @@ function populateSumDistribution() {
         html += `<tr>
             <td>${z}</td>
             <td>
-                <span class="interactive-result" onclick="explain('sum-${z}')">${formatNum(prob)}</span>
+                <span class="interactive-result" data-explain="sum-${z}">${formatNum(prob)}</span>
             </td>
             <td class="cumulative-cell">${formatNum(cumulativeProb)}</td>
         </tr>`;
@@ -2278,7 +2278,7 @@ function populateSumDistribution() {
             <div class="hist-bar-group">
                 <div class="hist-bar" style="height: ${heightPct}%; cursor: pointer;" 
                      data-prob="${formatNum(prob)}"
-                     onclick="explain('sum-${z}')"></div>
+                     data-explain="sum-${z}"></div>
                 <div class="hist-label">${z}</div>
             </div>
         `;
@@ -2305,7 +2305,7 @@ function populateDependencyCheck() {
         let html = '<ul class="reason-list">';
         r.dependencyReasons.forEach(item => {
             const reasonText = `P(X=${item.xVal}, Y=${item.yVal}) is ${formatNum(item.pXY)} but P(X)·P(Y) is ${formatNum(item.expected)}`;
-            html += `<li onclick="explain('dependency-${item.r}-${item.c}')">${reasonText}</li>`;
+            html += `<li data-explain="dependency-${item.r}-${item.c}">${reasonText}</li>`;
         });
         html += '</ul>';
 
@@ -2324,12 +2324,12 @@ function populateDependencyCheck() {
 function populateExpectationVariance() {
     const r = calcResults;
     const html = `
-        <div class="stat-row"><span class="stat-label">E[X]</span><span class="stat-value interactive-result" onclick="explain('expX')">${formatNum(r.expectationX)}</span></div>
-        <div class="stat-row"><span class="stat-label">E[Y]</span><span class="stat-value interactive-result" onclick="explain('expY')">${formatNum(r.expectationY)}</span></div>
-        <div class="stat-row"><span class="stat-label">Var(X)</span><span class="stat-value interactive-result" onclick="explain('varX')">${formatNum(r.varianceX)}</span></div>
-        <div class="stat-row"><span class="stat-label">Var(Y)</span><span class="stat-value interactive-result" onclick="explain('varY')">${formatNum(r.varianceY)}</span></div>
-        <div class="stat-row"><span class="stat-label">σ_X</span><span class="stat-value interactive-result" onclick="explain('stdX')">${formatNum(r.stdDevX)}</span></div>
-        <div class="stat-row"><span class="stat-label">σ_Y</span><span class="stat-value interactive-result" onclick="explain('stdY')">${formatNum(r.stdDevY)}</span></div>
+        <div class="stat-row"><span class="stat-label">E[X]</span><span class="stat-value interactive-result" data-explain="expX">${formatNum(r.expectationX)}</span></div>
+        <div class="stat-row"><span class="stat-label">E[Y]</span><span class="stat-value interactive-result" data-explain="expY">${formatNum(r.expectationY)}</span></div>
+        <div class="stat-row"><span class="stat-label">Var(X)</span><span class="stat-value interactive-result" data-explain="varX">${formatNum(r.varianceX)}</span></div>
+        <div class="stat-row"><span class="stat-label">Var(Y)</span><span class="stat-value interactive-result" data-explain="varY">${formatNum(r.varianceY)}</span></div>
+        <div class="stat-row"><span class="stat-label">σ_X</span><span class="stat-value interactive-result" data-explain="stdX">${formatNum(r.stdDevX)}</span></div>
+        <div class="stat-row"><span class="stat-label">σ_Y</span><span class="stat-value interactive-result" data-explain="stdY">${formatNum(r.stdDevY)}</span></div>
     `;
     document.getElementById('expectation-stats').innerHTML = html;
 }
@@ -2337,8 +2337,8 @@ function populateExpectationVariance() {
 function populateCovarianceCorrelation() {
     const r = calcResults;
     const html = `
-        <div class="stat-row"><span class="stat-label">Cov(X, Y)</span><span class="stat-value interactive-result" onclick="explain('cov')">${formatNum(r.covariance)}</span></div>
-        <div class="stat-row"><span class="stat-label">ρ (Correlation)</span><span class="stat-value interactive-result" onclick="explain('corr')">${formatNum(r.correlation)}</span></div>
+        <div class="stat-row"><span class="stat-label">Cov(X, Y)</span><span class="stat-value interactive-result" data-explain="cov">${formatNum(r.covariance)}</span></div>
+        <div class="stat-row"><span class="stat-label">ρ (Correlation)</span><span class="stat-value interactive-result" data-explain="corr">${formatNum(r.correlation)}</span></div>
     `;
     document.getElementById('covariance-stats').innerHTML = html;
 
@@ -2378,7 +2378,7 @@ function populateCovarianceCorrelation() {
 
     detailsEl.innerHTML = `
         <div class="collapsible-section">
-            <button class="collapsible-btn" onclick="toggleCollapsible(this)">
+            <button class="collapsible-btn" data-toggle-collapsible>
                 <span>What does this mean?</span>
                 <span class="collapsible-icon">▼</span>
             </button>
@@ -2554,7 +2554,7 @@ function populateConditionalProbability() {
             const style = `style="background-color: rgba(52, 152, 219, ${opacity}); color: ${opacity > 0.5 ? 'white' : 'inherit'}"`;
 
             htmlX += `<td ${style}>
-                <span class="interactive-result" style="color: inherit; border-bottom-color: currentColor;" onclick="explain('condX-${rowIdx}-${colIdx}')">
+                <span class="interactive-result" style="color: inherit; border-bottom-color: currentColor;" data-explain="condX-${rowIdx}-${colIdx}">
                     ${formatNum(condProb)}
                 </span>
             </td>`;
@@ -2590,7 +2590,7 @@ function populateConditionalProbability() {
             const style = `style="background-color: rgba(52, 152, 219, ${opacity}); color: ${opacity > 0.5 ? 'white' : 'inherit'}"`;
 
             htmlY += `<td ${style}>
-                <span class="interactive-result" style="color: inherit; border-bottom-color: currentColor;" onclick="explain('condY-${colIdx}-${rowIdx}')">
+                <span class="interactive-result" style="color: inherit; border-bottom-color: currentColor;" data-explain="condY-${colIdx}-${rowIdx}">
                     ${formatNum(condProb)}
                 </span>
             </td>`;
@@ -2656,15 +2656,15 @@ function calculateBinomial() {
         <div style="display:flex; gap: 2rem; justify-content: center;">
             <div class="quick-stat-item">
                 <span class="quick-stat-label">E[X] =</span>
-                <span id="bin-mean" class="quick-stat-value interactive-result" onclick="explain('bin-mean')">${formatNum(mean)}</span>
+                <span id="bin-mean" class="quick-stat-value interactive-result" data-explain="bin-mean">${formatNum(mean)}</span>
             </div>
             <div class="quick-stat-item">
                 <span class="quick-stat-label">Var(X) =</span>
-                <span id="bin-var" class="quick-stat-value interactive-result" onclick="explain('bin-var')">${formatNum(variance)}</span>
+                <span id="bin-var" class="quick-stat-value interactive-result" data-explain="bin-var">${formatNum(variance)}</span>
             </div>
             <div class="quick-stat-item">
                 <span class="quick-stat-label">σ<sub>X</sub> =</span>
-                <span id="bin-std" class="quick-stat-value interactive-result" onclick="explain('bin-std')">${formatNum(stdDev)}</span>
+                <span id="bin-std" class="quick-stat-value interactive-result" data-explain="bin-std">${formatNum(stdDev)}</span>
             </div>
         </div>
     `;
@@ -2680,7 +2680,7 @@ function calculateBinomial() {
             <div class="hist-bar-group" style="${n > 20 ? 'flex: 1; min-width: 20px;' : 'width: 40px;'}">
                 <div class="hist-bar" style="height: ${heightPct}%; cursor: pointer;" 
                      data-prob="${formatNum(prob)}"
-                     onclick="explain('binomial-${k}')"></div>
+                     data-explain="binomial-${k}"></div>
                 <div class="hist-label">${k}</div>
             </div>
         `;
@@ -2696,7 +2696,7 @@ function calculateBinomial() {
         tableHtml += `<tr>
             <td>${k}</td>
             <td>
-                <span class="interactive-result" onclick="explain('binomial-${k}')">${formatNum(prob)}</span>
+                <span class="interactive-result" data-explain="binomial-${k}">${formatNum(prob)}</span>
             </td>
             <td class="cumulative-cell">${formatNum(cumulative)}</td>
         </tr>`;
@@ -2765,15 +2765,15 @@ function calculateGeometric() {
         <div style="display:flex; gap: 2rem; justify-content: center;">
             <div class="quick-stat-item">
                 <span class="quick-stat-label">E[X] =</span>
-                <span id="geo-mean" class="quick-stat-value interactive-result" onclick="explain('geo-mean')">${formatNum(mean)}</span>
+                <span id="geo-mean" class="quick-stat-value interactive-result" data-explain="geo-mean">${formatNum(mean)}</span>
             </div>
             <div class="quick-stat-item">
                 <span class="quick-stat-label">Var(X) =</span>
-                <span id="geo-var" class="quick-stat-value interactive-result" onclick="explain('geo-var')">${formatNum(variance)}</span>
+                <span id="geo-var" class="quick-stat-value interactive-result" data-explain="geo-var">${formatNum(variance)}</span>
             </div>
             <div class="quick-stat-item">
                 <span class="quick-stat-label">σ<sub>X</sub> =</span>
-                <span id="geo-std" class="quick-stat-value interactive-result" onclick="explain('geo-std')">${formatNum(stdDev)}</span>
+                <span id="geo-std" class="quick-stat-value interactive-result" data-explain="geo-std">${formatNum(stdDev)}</span>
             </div>
         </div>
     `;
@@ -2789,7 +2789,7 @@ function calculateGeometric() {
             <div class="hist-bar-group" style="${distribution.length > 20 ? 'flex: 1; min-width: 20px;' : 'width: 40px;'}">
                 <div class="hist-bar" style="height: ${heightPct}%; cursor: pointer;" 
                      data-prob="${formatNum(prob)}"
-                     onclick="explain('geometric-${k}')"></div>
+                     data-explain="geometric-${k}"></div>
                 <div class="hist-label">${k}</div>
             </div>
         `;
@@ -2805,7 +2805,7 @@ function calculateGeometric() {
         tableHtml += `<tr>
             <td>${k}</td>
             <td>
-                <span class="interactive-result" onclick="explain('geometric-${k}')">${formatNum(prob)}</span>
+                <span class="interactive-result" data-explain="geometric-${k}">${formatNum(prob)}</span>
             </td>
             <td class="cumulative-cell">${formatNum(cumulative)}</td>
         </tr>`;
@@ -2842,11 +2842,11 @@ function calculateBernoulli() {
             <div style="display:flex; gap: 2rem; justify-content: center;">
                 <div class="quick-stat-item">
                     <span class="quick-stat-label">E[X] =</span>
-                    <span class="quick-stat-value interactive-result" onclick="explain('bern-mean')">${formatNum(mean)}</span>
+                    <span class="quick-stat-value interactive-result" data-explain="bern-mean">${formatNum(mean)}</span>
                 </div>
                 <div class="quick-stat-item">
                     <span class="quick-stat-label">Var(X) =</span>
-                    <span class="quick-stat-value interactive-result" onclick="explain('bern-var')">${formatNum(variance)}</span>
+                    <span class="quick-stat-value interactive-result" data-explain="bern-var">${formatNum(variance)}</span>
                 </div>
                 <div class="quick-stat-item">
                     <span class="quick-stat-label">σ<sub>X</sub> =</span>
@@ -2865,7 +2865,7 @@ function calculateBernoulli() {
     // Bar for 0
     histHtml += `
             <div class="hist-bar-group" style="width: 50px;">
-                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob0 / maxProb) * 100 : 0}%; cursor: pointer;" onclick="explain('bernoulli-0')" data-prob="${formatNum(prob0)}"></div>
+                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob0 / maxProb) * 100 : 0}%; cursor: pointer;" data-explain="bernoulli-0" data-prob="${formatNum(prob0)}"></div>
                 <div class="hist-label">0</div>
                 <div class="hist-val">${formatNum(prob0)}</div>
             </div>
@@ -2873,7 +2873,7 @@ function calculateBernoulli() {
     // Bar for 1
     histHtml += `
             <div class="hist-bar-group" style="width: 50px;">
-                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob1 / maxProb) * 100 : 0}%; cursor: pointer;" onclick="explain('bernoulli-1')" data-prob="${formatNum(prob1)}"></div>
+                <div class="hist-bar" style="height: ${maxProb > 0 ? (prob1 / maxProb) * 100 : 0}%; cursor: pointer;" data-explain="bernoulli-1" data-prob="${formatNum(prob1)}"></div>
                 <div class="hist-label">1</div>
                 <div class="hist-val">${formatNum(prob1)}</div>
             </div>
@@ -2985,15 +2985,15 @@ function calculatePoisson() {
             <div style="display:flex; gap: 2rem; justify-content: center;">
                 <div class="quick-stat-item">
                     <span class="quick-stat-label">E[X] =</span>
-                    <span class="quick-stat-value interactive-result" onclick="explain('poi-mean')">${formatNum(mean)}</span>
+                    <span class="quick-stat-value interactive-result" data-explain="poi-mean">${formatNum(mean)}</span>
                 </div>
                 <div class="quick-stat-item">
                     <span class="quick-stat-label">Var(X) =</span>
-                    <span class="quick-stat-value interactive-result" onclick="explain('poi-var')">${formatNum(variance)}</span>
+                    <span class="quick-stat-value interactive-result" data-explain="poi-var">${formatNum(variance)}</span>
                 </div>
                 <div class="quick-stat-item">
                     <span class="quick-stat-label">σ<sub>X</sub> =</span>
-                    <span class="quick-stat-value interactive-result" onclick="explain('poi-std')">${formatNum(stdDev)}</span>
+                    <span class="quick-stat-value interactive-result" data-explain="poi-std">${formatNum(stdDev)}</span>
                 </div>
             </div>
         `;
@@ -3009,7 +3009,7 @@ function calculatePoisson() {
                 <div class="hist-bar-group" style="width: 40px;">
                     <div class="hist-bar" style="height: ${heightPct}%; cursor: pointer;" 
                          data-prob="${formatNum(prob)}"
-                         onclick="explain('poisson-${k}')"></div>
+                         data-explain="poisson-${k}"></div>
                     <div class="hist-label">${k}</div>
                 </div>
             `;
@@ -3026,7 +3026,7 @@ function calculatePoisson() {
                 <tr>
                     <td>${k}</td>
                     <td>
-                        <span class="interactive-result" onclick="explain('poisson-${k}')">${formatNum(prob)}</span>
+                        <span class="interactive-result" data-explain="poisson-${k}">${formatNum(prob)}</span>
                     </td>
                     <td class="cumulative-cell">${formatNum(runningSum)}</td>
                 </tr>`;
@@ -3037,6 +3037,19 @@ function calculatePoisson() {
 
 // =================== EVENT LISTENERS ===================
 document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', event => {
+        const explainTarget = event.target.closest('[data-explain]');
+        if (explainTarget) {
+            explain(explainTarget.dataset.explain);
+            return;
+        }
+
+        const collapsibleTarget = event.target.closest('[data-toggle-collapsible]');
+        if (collapsibleTarget) {
+            toggleCollapsible(collapsibleTarget);
+        }
+    });
+
     // 1. Attach Sidebar Listeners (with preventDefault for anchor tags)
     document.getElementById('nav-joint')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('joint'); });
     document.getElementById('nav-bernoulli')?.addEventListener('click', (e) => { e.preventDefault(); switchApp('bernoulli'); });

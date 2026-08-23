@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { JSDOM } = require('jsdom');
 
 const projectRoot = __dirname;
@@ -35,6 +36,63 @@ const hasErrorMessage = text => [...window.document.querySelectorAll('#error-mes
     .some(element => element.textContent.includes(text));
 
 console.log('\nSecurity and edge-case checks');
+const vercelConfig = JSON.parse(fs.readFileSync(path.join(projectRoot, 'vercel.json'), 'utf8'));
+const securityHeaders = vercelConfig.headers.flatMap(rule => rule.headers);
+const csp = securityHeaders.find(header => header.key === 'Content-Security-Policy')?.value || '';
+const scriptDirective = csp.split(';').find(directive => directive.trim().startsWith('script-src')) || '';
+const hashSource = (algorithm, value) => `'${algorithm}-${crypto.createHash(algorithm).update(value).digest('base64')}'`;
+
+assert(scriptDirective.includes("'strict-dynamic'") && !scriptDirective.includes("'unsafe-inline'"), 'CSP uses a strict script policy');
+
+let allInlineScriptsAuthorized = true;
+let allEventHandlersAuthorized = scriptDirective.includes("'unsafe-hashes'");
+let allExternalScriptsPinned = true;
+let allLocalIntegrityHashesCurrent = true;
+const htmlFiles = fs.readdirSync(projectRoot).filter(file => file.endsWith('.html'));
+for (const file of htmlFiles) {
+    const source = fs.readFileSync(path.join(projectRoot, file), 'utf8');
+    const pageDom = new JSDOM(source);
+
+    pageDom.window.document.querySelectorAll('script').forEach(script => {
+        if (script.src) {
+            const integrityHashes = (script.getAttribute('integrity') || '').trim().split(/\s+/).filter(Boolean);
+            if (integrityHashes.length === 0 || !integrityHashes.every(hash => scriptDirective.includes(`'${hash}'`))) {
+                allExternalScriptsPinned = false;
+            }
+
+            const sourcePath = script.getAttribute('src');
+            if (sourcePath?.startsWith('/')) {
+                const localFile = path.join(projectRoot, sourcePath);
+                const localSource = fs.readFileSync(localFile);
+                if (!integrityHashes.some(hash => {
+                    const [algorithm, expected] = hash.split('-', 2);
+                    return crypto.createHash(algorithm).update(localSource).digest('base64') === expected;
+                })) {
+                    allLocalIntegrityHashesCurrent = false;
+                }
+            }
+        } else if (script.textContent.trim()) {
+            if (!scriptDirective.includes(hashSource('sha256', script.textContent))) {
+                allInlineScriptsAuthorized = false;
+            }
+        }
+    });
+
+    pageDom.window.document.querySelectorAll('*').forEach(element => {
+        [...element.attributes].forEach(attribute => {
+            if (attribute.name.startsWith('on') && !scriptDirective.includes(hashSource('sha256', attribute.value))) {
+                allEventHandlersAuthorized = false;
+            }
+        });
+    });
+    pageDom.window.close();
+}
+
+assert(allInlineScriptsAuthorized, 'CSP authorizes every static inline script by hash');
+assert(allEventHandlersAuthorized, 'CSP authorizes only exact legacy event handlers');
+assert(allExternalScriptsPinned, 'Every parser-loaded script has matching SRI and CSP hashes');
+assert(allLocalIntegrityHashesCurrent, 'Local script integrity hashes match current file contents');
+assert(!/onclick=/.test(appSource), 'Generated result markup contains no inline click handlers');
 assert(Number.isNaN(evaluate('parseInput("<script>alert(1)</script>")')), 'Rejects HTML payloads');
 assert(Number.isNaN(evaluate('parseInput("0.5<img src=x onerror=alert(1)>")')), 'Rejects numeric-prefix HTML payloads');
 assert(Number.isNaN(evaluate('parseInput("\\\"><svg onload=alert(1)>")')), 'Rejects attribute-breaking SVG payloads');
@@ -68,6 +126,8 @@ window.document.getElementById('binomial-p').value = '0.5';
 evaluate('calculateBinomial()');
 assert(window.document.getElementById('bin-mean').textContent === '5', 'Binomial mean is correct');
 assert(window.document.getElementById('bin-var').textContent === '2.5', 'Binomial variance is correct');
+window.document.getElementById('bin-mean').click();
+assert(window.document.getElementById('work-content').textContent.includes('Binomial Mean'), 'Delegated explanation controls work without inline handlers');
 window.document.getElementById('binomial-n').value = '10trials';
 evaluate('calculateBinomial()');
 assert(hasErrorMessage('integer between 1 and 1000'), 'Binomial rejects numeric-prefix junk');
