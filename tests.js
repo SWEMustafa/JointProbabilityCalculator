@@ -1,4 +1,4 @@
-const SolveStatTests = {
+const StatSolverTests = {
     
     // ========================================================
     // 1. HELPER ASSERTIONS
@@ -405,7 +405,7 @@ const SolveStatTests = {
     runAll: function() {
         console.clear();
         console.log("%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", "color: #3498db; font-weight: bold;");
-        console.log("%c    SolveStat System Diagnostics", "color: #3498db; font-size: 16px; font-weight: bold;");
+        console.log("%c    StatSolver System Diagnostics", "color: #3498db; font-size: 16px; font-weight: bold;");
         console.log("%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", "color: #3498db; font-weight: bold;");
         console.log("");
         
@@ -432,4 +432,4 @@ const SolveStatTests = {
 };
 
 // Auto-run
-SolveStatTests.runAll();
+StatSolverTests.runAll();

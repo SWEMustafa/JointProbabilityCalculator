@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">StatSolver</title>
+  <desc id="description">StatSolver probability and statistics calculators</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172a3a"/>
+      <stop offset="1" stop-color="#2c3e50"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5dade2"/>
+      <stop offset="1" stop-color="#3498db"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1050" cy="100" r="270" fill="#3498db" opacity="0.08"/>
+  <circle cx="110" cy="590" r="230" fill="#5dade2" opacity="0.06"/>
+  <rect x="90" y="139" width="160" height="160" rx="38" fill="url(#accent)"/>
+  <text x="170" y="237" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="104" font-weight="700" fill="#ffffff">Σ</text>
+  <text x="290" y="235" font-family="Arial, sans-serif" font-size="82" font-weight="700" fill="#ffffff">StatSolver</text>
+  <text x="94" y="390" font-family="Arial, sans-serif" font-size="42" font-weight="600" fill="#a9d6f5">Master Discrete Probability &amp; Statistics</text>
+  <text x="96" y="458" font-family="Arial, sans-serif" font-size="27" fill="#d5e2ea">Free visual, interactive, step-by-step calculators.</text>
+</svg>
