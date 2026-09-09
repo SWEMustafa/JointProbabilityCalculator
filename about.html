@@ -5,36 +5,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-3219678174256241">
-    <title>About StatSolver | Free Step-by-Step Probability Calculator</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="author" content="Mustafa Akilli">
+    <title>About StatSolver | Probability Learning Tools</title>
+    <meta name="description" content="Learn who built StatSolver, why it exists, what it covers, and how its probability calculators are maintained.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="canonical" href="https://statsolver.it.com/about">
-    <meta name="description"
-        content="StatSolver is a free, privacy-focused probability calculator for students. Learn why we built this tool for Binomial, Poisson, and Geometric distributions.">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="profile">
     <meta property="og:site_name" content="StatSolver">
+    <meta property="og:title" content="About StatSolver | Probability Learning Tools">
+    <meta property="og:description" content="Learn who built StatSolver, why it exists, what it covers, and how its probability calculators are maintained.">
+    <meta property="og:url" content="https://statsolver.it.com/about">
     <meta property="og:image" content="https://statsolver.it.com/statsolver-card.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About StatSolver | Probability Learning Tools">
+    <meta name="twitter:description" content="Learn who built StatSolver, why it exists, what it covers, and how its probability calculators are maintained.">
     <style>
-        body {
-            font-family: sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            color: #333;
-        }
-
-        h1 {
-            color: #2c3e50;
-        }
-
-        h2 {
-            color: #3498db;
-            margin-top: 30px;
-        }
+        :root { --ink: #243b53; --muted: #486581; --blue: #1f75b6; --line: #e4ebf2; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; line-height: 1.75; color: var(--ink); background: #f8fbfe; }
+        .page { max-width: 850px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+        .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 800; text-decoration: none; }
+        .brand img { width: 32px; height: 32px; }
+        nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; }
+        nav a, a { color: var(--blue); font-weight: 700; }
+        h1 { margin: 3.5rem 0 1rem; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.12; letter-spacing: -0.04em; }
+        h2 { margin-top: 2.8rem; line-height: 1.2; }
+        p, li { color: var(--muted); }
+        .lede { font-size: 1.2rem; }
+        .card { margin: 1rem 0; padding: 1.25rem 1.4rem; background: white; border: 1px solid var(--line); border-radius: 14px; }
+        .card h2 { margin-top: 0; color: var(--ink); font-size: 1.25rem; }
+        .updated { color: #627d98; font-size: 0.9rem; }
+        footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: #627d98; font-size: 0.9rem; }
+        footer a { margin-right: 1rem; }
+        @media (max-width: 680px) { header { align-items: flex-start; flex-direction: column; } h1 { margin-top: 2.5rem; } }
     </style>
     <script defer src="/bootstrap.js"
         integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
@@ -42,60 +47,53 @@
 </head>
 
 <body>
-    <header style="margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
-        <a href="/"
-            style="text-decoration: none; color: #333; font-weight: bold; display: flex; align-items: center; gap: 10px;">
-            <img src="/favicon.svg" alt="StatSolver Logo" style="height: 30px;">
-            <span>StatSolver</span>
-        </a>
-    </header>
-    <h1>About StatSolver</h1>
+    <div class="page">
+        <header>
+            <a class="brand" href="/"><img src="/favicon.svg" alt="StatSolver logo"><span>StatSolver</span></a>
+            <nav aria-label="Site navigation">
+                <a href="/joint-distribution">Calculators</a>
+                <a href="/probability-distributions">Learning Center</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
 
-    <section>
-        <h2>The Story</h2>
-        <p>
-            Hey, I’m a Computer Science student and the developer behind StatSolver. I built this site because I wanted
-            a calculator that solves problems I had in class. I needed it to be easy to use, saves your history, and
-            explains the math step-by-step.
-        </p>
-    </section>
+        <main>
+            <h1>About StatSolver</h1>
+            <p class="lede">StatSolver is a free probability learning resource built to make discrete-distribution questions easier to understand, check, and explain.</p>
+            <p class="updated">Maintained by Mustafa Akilli · Updated September 9, 2026</p>
 
-    <section>
-        <h2>Why I Built This</h2>
-        <p>
-            The logic behind these calculators comes directly from my coursework in Stochastic Computing. During my
-            Stochastic Computing course, I had a project analyzing software reliability, and the hardest part was
-            understanding the math and trying to create algorithms that were accurate when making complex calculations.
-            I spent a lot of time just trying to wrap my head around the calculations. I had to manually break down
-            every formula, from Marginal Distributions to Covariance, just to make sense of what was actually happening.
-        </p>
-        <p>
-            I realized that if I was spending this much time just trying to understand the formulas, other students
-            probably were too. So, I decided to put everything I learned into one website. I took the calculations and
-            algorithms used in my class project and built them directly into this tool. The goal is to give you the
-            formulas you need in one place, with the guidance to help you actually understand them.
-        </p>
-    </section>
+            <section class="card">
+                <h2>Who built it</h2>
+                <p>My name is Mustafa Akilli, and I am a Computer Science student and the developer behind StatSolver. The project grew out of coursework involving stochastic computing, software reliability, and the practical challenge of translating formulas into reliable interactive code.</p>
+                <p>I built the site as an open educational resource for students who want to see the assumptions, intermediate values, and meaning behind a probability result.</p>
+            </section>
 
-    <section>
-        <h2>Contact</h2>
-        <p>
-            This is an open project built for students. If you find a bug or have a suggestion, I would love to hear
-            from you.
-            <br><br>
-            <strong>Email:</strong> statsolverit@gmail.com
-        </p>
-    </section>
+            <section class="card">
+                <h2>What the site covers</h2>
+                <p>StatSolver currently focuses on Bernoulli, Binomial, Geometric, Poisson, and discrete Joint distributions. The calculators run in the browser, explain their input requirements, and connect to longer guides with worked examples and limitations.</p>
+                <p>The site is intentionally focused. It is not a general-purpose statistical package, a data-storage service, or a substitute for an instructor, textbook, or professional review.</p>
+            </section>
 
-    <footer
-        style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #eee; color: #95a5a6; font-size: 0.9rem;">
-        <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy & Cookie Policy</a> |
-        <a href="/about" style="color: inherit; text-decoration: none;">About</a> |
-        <a href="/terms" style="color: inherit; text-decoration: none;">Terms of Service</a> |
-        <a href="/probability-distributions" style="color: inherit; text-decoration: none;">Blog</a>
-        <br>
-        © 2026 StatSolver
-    </footer>
+            <section class="card">
+                <h2>How it is maintained</h2>
+                <p>Formula behavior is checked with regression examples and edge cases. Content is reviewed for arithmetic consistency, clear model assumptions, and useful links between related distributions. The <a href="/methodology">Methodology & accuracy</a> page describes the current scope and checks in more detail.</p>
+            </section>
+
+            <section class="card">
+                <h2>Contact and corrections</h2>
+                <p>If you find a calculation issue, unclear explanation, accessibility problem, or broken link, please send the page URL and a short description to <a href="mailto:statsolverit@gmail.com">statsolverit@gmail.com</a>. Feedback helps prioritize corrections and future calculators.</p>
+            </section>
+        </main>
+
+        <footer>
+            <a href="/privacy">Privacy & Cookie Policy</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/probability-distributions">Learning Center</a>
+            <a href="/methodology">Methodology</a>
+            <div>© 2026 StatSolver · Designed and maintained by Mustafa Akilli.</div>
+        </footer>
+    </div>
 </body>
 
 </html>

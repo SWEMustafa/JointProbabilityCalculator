@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-3219678174256241">
+    <meta name="author" content="Mustafa Akilli">
+    <title>Methodology & Accuracy | StatSolver</title>
+    <meta name="description"
+        content="Learn how StatSolver's probability calculators are scoped, tested, documented, and checked against reference material.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://statsolver.it.com/methodology">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="StatSolver">
+    <meta property="og:title" content="Methodology & Accuracy | StatSolver">
+    <meta property="og:description" content="How StatSolver's probability calculators are scoped, tested, documented, and maintained.">
+    <meta property="og:url" content="https://statsolver.it.com/methodology">
+    <meta property="og:image" content="https://statsolver.it.com/statsolver-card.png">
+    <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Methodology & Accuracy | StatSolver">
+    <meta name="twitter:description" content="How StatSolver's probability calculators are scoped, tested, documented, and maintained.">
+    <style>
+        :root { --ink: #243b53; --muted: #486581; --blue: #1f75b6; --line: #e4ebf2; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; line-height: 1.75; color: var(--ink); background: #f8fbfe; }
+        .page { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+        .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 800; text-decoration: none; }
+        .brand img { width: 32px; height: 32px; }
+        nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; }
+        nav a, a { color: var(--blue); font-weight: 700; }
+        h1 { margin: 3.5rem 0 1rem; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.12; letter-spacing: -0.04em; }
+        h2 { margin-top: 2.8rem; line-height: 1.2; }
+        h3 { margin-bottom: 0.4rem; }
+        p, li { color: var(--muted); }
+        .lede { font-size: 1.2rem; }
+        .updated { color: #627d98; font-size: 0.9rem; }
+        .card { margin: 1rem 0; padding: 1.25rem 1.4rem; background: white; border: 1px solid var(--line); border-radius: 14px; }
+        .card h3 { color: var(--ink); }
+        footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: #627d98; font-size: 0.9rem; }
+        footer a { margin-right: 1rem; }
+        @media (max-width: 680px) { header { align-items: flex-start; flex-direction: column; } h1 { margin-top: 2.5rem; } }
+    </style>
+    <script defer src="/bootstrap.js"
+        integrity="sha384-i7gbF4fIwM8Q3PknksAEI2Ezz2cXGiyVQjfFcQ0vFklxmZvJmZ7g11VcDiqK13fV"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <a class="brand" href="/"><img src="/favicon.svg" alt="StatSolver logo"><span>StatSolver</span></a>
+            <nav aria-label="Site navigation">
+                <a href="/joint-distribution">Calculators</a>
+                <a href="/probability-distributions">Learning Center</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <h1>Methodology & accuracy</h1>
+            <p class="lede">StatSolver is a browser-based educational tool for learning common discrete probability models. This page explains what the calculators do, how they are checked, and where their scope ends.</p>
+            <p class="updated">Written and maintained by Mustafa Akilli · Updated September 9, 2026</p>
+
+            <h2>What the calculators cover</h2>
+            <div class="card"><h3>Bernoulli and Binomial</h3><p>These calculators use the standard binary-trial models. Inputs are validated as probabilities between 0 and 1; the Binomial calculator also validates the fixed trial count and computes the probability for each possible success count.</p></div>
+            <div class="card"><h3>Geometric</h3><p>StatSolver uses the trial-number convention: X is the trial on which the first success occurs, beginning at 1. The page states this convention because some textbooks instead count failures before the first success.</p></div>
+            <div class="card"><h3>Poisson</h3><p>The Poisson calculator treats λ as the expected event count in the specified interval and validates it as a positive finite value. The guide explains the constant-rate and independence assumptions.</p></div>
+            <div class="card"><h3>Joint distribution</h3><p>The joint calculator validates a probability table, computes marginals and moments, checks independence across the table, and derives the distribution of X + Y. It also explains when conditional probabilities are undefined because a denominator is zero.</p></div>
+
+            <h2>How correctness is checked</h2>
+            <ul>
+                <li>Regression cases cover ordinary examples, symmetry, dependence, zero variance, negative values, fractional inputs, and large or small probabilities.</li>
+                <li>Input hardening checks reject malformed numbers, HTML payloads, division by zero, non-finite values, invalid probabilities, and tampered local history.</li>
+                <li>Static site checks verify metadata, internal routes, publisher declarations, `ads.txt`, sitemap entries, and stale legacy branding.</li>
+                <li>Educational examples are calculated independently before being published and link to reference material when a formal definition is useful.</li>
+            </ul>
+
+            <h2>Scope and limitations</h2>
+            <p>The calculators implement the formulas described on their pages; they do not infer whether a real-world dataset satisfies an assumption. Independence, constant rates, representative sampling, and measurement quality must be assessed by the person using the model.</p>
+            <p>Results are provided for education and general information. Verify important academic, scientific, engineering, financial, or professional work with an appropriate source or qualified reviewer.</p>
+
+            <h2>References</h2>
+            <ul>
+                <li><a href="https://itl.nist.gov/div898/handbook/eda/section3/eda366i.htm">NIST/SEMATECH e-Handbook of Statistical Methods: binomial distribution</a></li>
+                <li><a href="https://itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm">NIST/SEMATECH e-Handbook of Statistical Methods: Poisson models</a></li>
+                <li><a href="/probability-distributions">StatSolver Learning Center: choosing a distribution</a></li>
+            </ul>
+
+            <h2>Corrections and feedback</h2>
+            <p>If you find an arithmetic error, unclear explanation, or broken link, please <a href="/contact">contact the site author</a> with the page URL and the specific issue.</p>
+        </main>
+
+        <footer>
+            <a href="/privacy">Privacy & Cookie Policy</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/probability-distributions">Learning Center</a>
+            <div>© 2026 StatSolver · Designed and maintained by Mustafa Akilli.</div>
+        </footer>
+    </div>
+</body>
+
+</html>

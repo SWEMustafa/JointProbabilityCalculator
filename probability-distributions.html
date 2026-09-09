@@ -5,61 +5,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-3219678174256241">
-    <title>How I Used Probability Distributions to Solve Real Problems - StatSolver</title>
+    <meta name="author" content="Mustafa Akilli">
+    <title>How to Choose a Probability Distribution | StatSolver Learning Center</title>
     <meta name="description"
-        content="A walkthrough of how I applied Joint, Binomial, Geometric, and Poisson distributions to solve real-world probability problems in my coursework.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="canonical" href="https://statsolver.it.com/probability-distributions" />
-    <meta property="og:type" content="website">
+        content="Learn how to choose between Bernoulli, Binomial, Geometric, Poisson, and Joint probability distributions with assumptions, examples, and practical checks.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://statsolver.it.com/probability-distributions">
+    <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatSolver">
+    <meta property="og:title" content="How to Choose a Probability Distribution | StatSolver">
+    <meta property="og:description" content="A practical guide to choosing and checking common discrete probability models.">
+    <meta property="og:url" content="https://statsolver.it.com/probability-distributions">
     <meta property="og:image" content="https://statsolver.it.com/statsolver-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="StatSolver probability and statistics calculators">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Choose a Probability Distribution | StatSolver">
+    <meta name="twitter:description" content="A practical guide to choosing and checking common discrete probability models.">
     <style>
+        :root {
+            color-scheme: light;
+            --ink: #243b53;
+            --muted: #486581;
+            --blue: #1f75b6;
+            --line: #e4ebf2;
+            --wash: #f8fbfe;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: sans-serif;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            color: #333;
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.75;
+            color: var(--ink);
+            background: var(--wash);
         }
 
-        h1 {
-            color: #2c3e50;
-            line-height: 1.3;
+        .article-shell { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--line);
         }
 
-        h2 {
-            color: #3498db;
-            margin-top: 40px;
+        .brand-link { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 800; text-decoration: none; }
+        .brand-link img { width: 32px; height: 32px; }
+        .site-nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; }
+        .site-nav a { color: var(--blue); font-weight: 700; text-decoration: none; }
+
+        .article-header { padding: 4rem 0 2rem; max-width: 800px; }
+        .eyebrow { color: var(--blue); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+        h1 { margin: 0.75rem 0 1rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.12; letter-spacing: -0.04em; }
+        h2 { margin: 3rem 0 0.9rem; font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.2; }
+        h3 { margin: 1.7rem 0 0.45rem; font-size: 1.15rem; }
+        p, li { color: var(--muted); }
+        .dek { font-size: 1.2rem; line-height: 1.65; }
+        .byline { color: #627d98; font-size: 0.92rem; }
+
+        .callout, .model-card, .checklist {
+            margin: 1.25rem 0;
+            padding: 1.25rem 1.4rem;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
         }
 
-        h3 {
-            color: #2c3e50;
-            margin-top: 25px;
-        }
+        .callout { border-left: 5px solid #3498db; }
+        .model-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .model-card h3 { margin-top: 0; color: var(--ink); }
+        .model-card p { margin-bottom: 0; }
+        .checklist ol { margin: 0; padding-left: 1.3rem; }
+        a { color: var(--blue); font-weight: 700; }
 
-        .intro {
-            font-size: 1.1rem;
-            color: #555;
-            border-left: 4px solid #3498db;
-            padding-left: 15px;
-            margin-bottom: 30px;
-        }
+        footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: #627d98; font-size: 0.9rem; }
+        footer a { margin-right: 1rem; }
 
-        .highlight-box {
-            background: #f8f9fa;
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            border-left: 5px solid #2ecc71;
-        }
-
-        .highlight-box strong {
-            color: #2c3e50;
+        @media (max-width: 680px) {
+            .site-header { align-items: flex-start; flex-direction: column; }
+            .model-grid { grid-template-columns: 1fr; }
+            .article-header { padding-top: 2.5rem; }
         }
     </style>
     <script defer src="/bootstrap.js"
@@ -68,124 +98,94 @@
 </head>
 
 <body>
-    <header style="margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px;">
-        <a href="/"
-            style="text-decoration: none; color: #333; font-weight: bold; display: flex; align-items: center; gap: 10px;">
-            <img src="/favicon.svg" alt="StatSolver Logo" style="height: 30px;">
-            <span>StatSolver</span>
-        </a>
-    </header>
+    <div class="article-shell">
+        <header class="site-header">
+            <a class="brand-link" href="/"><img src="/favicon.svg" alt="StatSolver logo"> <span>StatSolver</span></a>
+            <nav class="site-nav" aria-label="Learning navigation">
+                <a href="/joint-distribution">Calculators</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
 
-    <h1>How I Used Probability Distributions to Solve Real Problems</h1>
+        <main>
+            <header class="article-header">
+                <div class="eyebrow">StatSolver Learning Center</div>
+                <h1>How to choose a discrete probability distribution</h1>
+                <p class="dek">The most important step in a probability calculation happens before you enter a number: identify what the random variable counts, what is fixed, and which assumptions describe the process.</p>
+                <p class="byline">Written and maintained by Mustafa Akilli · Updated September 9, 2026</p>
+            </header>
 
-    <p class="intro">
-        In my recent probability course, I was tasked with an assignment that required me to move beyond simple formulas
-        and really understand the logic behind data. My goal was to analyze different scenarios ranging from software
-        error rates to movie viewership and determine which statistical distribution fits best.
-    </p>
+            <p>Discrete probability models describe outcomes that can be counted or listed. A good model does not just produce a convenient answer; it gives the answer a clear meaning. Use the guide below to narrow the choice, then open the matching StatSolver calculator to see the calculation and interpretation together.</p>
 
-    <p>Here is a breakdown of how I approached these problems and the key takeaways that helped me build the calculators
-        on this site.</p>
+            <div class="callout">
+                <strong>Quick decision rule:</strong> one yes/no trial suggests Bernoulli; a fixed number of repeated yes/no trials suggests Binomial; waiting for the first success suggests Geometric; counting events across an interval suggests Poisson; and observing two discrete variables together suggests a Joint distribution.
+            </div>
 
-    <h2>1. Joint Distributions: The "Error Module" Problem</h2>
+            <h2>Compare the five models</h2>
+            <div class="model-grid">
+                <article class="model-card">
+                    <h3>Bernoulli: one binary outcome</h3>
+                    <p>Use this when one experiment has two possible outcomes. Code the outcome called success as 1 with probability p and the other as 0 with probability 1 − p. The mean is p and the variance is p(1 − p). <a href="/bernoulli-distribution">Open the Bernoulli calculator.</a></p>
+                </article>
+                <article class="model-card">
+                    <h3>Binomial: count successes in n trials</h3>
+                    <p>Use this when n is fixed, each trial has two outcomes, p stays constant, and trials are independent. The variable counts successes, not trials. <a href="/binomial-distribution">Open the Binomial calculator.</a></p>
+                </article>
+                <article class="model-card">
+                    <h3>Geometric: wait for the first success</h3>
+                    <p>Use this when trials continue until the first success. StatSolver uses the convention that X is the trial number of the first success, so X starts at 1 and E[X] = 1/p. <a href="/geometric-distribution">Open the Geometric calculator.</a></p>
+                </article>
+                <article class="model-card">
+                    <h3>Poisson: count events in an interval</h3>
+                    <p>Use this when the question counts events in time, space, area, or volume and the average rate is represented by λ. Check that the rate and interval use the same units. <a href="/poisson-distribution">Open the Poisson calculator.</a></p>
+                </article>
+                <article class="model-card">
+                    <h3>Joint distribution: two variables together</h3>
+                    <p>Use a joint table when outcomes for X and Y are observed at the same time. The table supports marginals, conditional probabilities, covariance, correlation, independence, and the distribution of X + Y. <a href="/joint-distribution">Open the Joint calculator.</a></p>
+                </article>
+            </div>
 
-    <p>One of the most complex parts of the assignment involved <strong>Joint Probability Distributions</strong>. This
-        is where we look at two variables at once to see how they interact.</p>
+            <h2>A reliable modeling checklist</h2>
+            <div class="checklist">
+                <ol>
+                    <li>Define the random variable in words before choosing a formula.</li>
+                    <li>Identify whether the number of trials or the exposure interval is fixed.</li>
+                    <li>Check whether outcomes are binary, counts, or paired observations.</li>
+                    <li>Write down the assumptions: constant probability or rate, independence, and any sampling limits.</li>
+                    <li>Choose units carefully. A Poisson rate of four events per hour is λ = 2 for thirty minutes.</li>
+                    <li>After calculating, ask whether the result answers “exactly,” “at least,” “at most,” or “by which trial.”</li>
+                </ol>
+            </div>
 
-    <p>I was given a scenario where a program consists of two modules. Let X be the number of errors in the first
-        module, and Y be the number of errors in the second. The assignment provided a joint distribution table
-        representing the likelihood of specific pairs of errors occurring, such as P(0, 0) = 0.2.</p>
+            <h2>Worked comparison: fixed trials versus waiting time</h2>
+            <p>Suppose an independent trial succeeds with probability 0.2. If the question asks for the number of successes in 10 trials, it is binomial: the random variable can take values from 0 through 10, with mean 10 × 0.2 = 2. If the question asks for the trial on which the first success occurs, it is geometric: P(X = 3) = (0.8)<sup>2</sup>(0.2) = 0.128, and the expected trial number is 1 / 0.2 = 5.</p>
+            <p>The same success probability appears in both examples, but the random variable and stopping rule are different. That distinction is more important than the arithmetic.</p>
 
-    <h3>My Approach</h3>
-    <p>To make sense of this, I had to investigate if the errors in Module 1 were related to Module 2 (Independence).
-    </p>
+            <h2>Common modeling mistakes</h2>
+            <ul>
+                <li>Entering 25 instead of 0.25 when a probability is given as 25%.</li>
+                <li>Calling observations independent simply because they are recorded separately.</li>
+                <li>Using a binomial model when the success probability changes from trial to trial.</li>
+                <li>Using a Poisson model without matching λ to the interval in the question.</li>
+                <li>Interpreting correlation as proof of causation or as a complete independence test.</li>
+                <li>Confusing “the first success occurs on trial 3” with “at least one success occurs in three trials.”</li>
+            </ul>
 
-    <p>First, I calculated the <strong>Marginal Distributions</strong>. I found that the probability of having exactly 1
-        error in Module 1 was 0.3, and the probability of having 1 error in Module 2 was 0.5.</p>
+            <h2>How StatSolver supports the calculation</h2>
+            <p>The calculator pages state their assumptions, reject invalid numeric inputs, show intermediate values where appropriate, and explain how to read the output. The project is tested with regression cases and edge cases, but the results remain educational aids: verify important work against a textbook, instructor, or trusted reference.</p>
+            <p>For implementation scope, testing practices, and references used during maintenance, see <a href="/methodology">Methodology & accuracy</a>. For questions or corrections, <a href="/contact">contact the site author</a>.</p>
+        </main>
 
-    <p>If they were independent, the probability of both happening at once should be 0.3 × 0.5 = 0.15.</p>
-
-    <div class="highlight-box">
-        <strong>Result:</strong> However, my data showed the actual joint probability was 0.1. Since 0.15 does not equal
-        0.1, I proved that the errors were <strong>Dependent</strong> meaning a bug in one module likely influences the
-        other. This type of analysis is exactly what the <a href="/joint-distribution">Joint Distribution calculator</a>
-        on this site is built for.
+        <footer>
+            <a href="/privacy">Privacy & Cookie Policy</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/methodology">Methodology</a>
+            <div>© 2026 StatSolver · Designed and maintained by Mustafa Akilli.</div>
+        </footer>
     </div>
-
-    <h2>2. The Binomial Distribution: The "Star Wars" Problem</h2>
-
-    <p>Next, I tackled a problem that required the <strong>Binomial Distribution</strong>. This model is ideal when you
-        have a fixed number of trials and a binary outcome (Success/Failure).</p>
-
-    <h3>The Scenario</h3>
-    <p>The problem stated that 70% of Star Wars fans watched "The Mandalorian," and of those, 45% plan to watch the
-        upcoming movie "The Mandalorian & Grogu." I needed to calculate the expected viewership from a random sample of
-        10 fans.</p>
-
-    <h3>My Calculation</h3>
-    <p>First, I had to find the true probability (p) of a fan watching the movie. Since this condition depended on them
-        watching the show first, I multiplied the probabilities:</p>
-
-    <div class="highlight-box">
-        <strong>0.70 × 0.45 = 0.315 (or 31.5%)</strong>
-    </div>
-
-    <p>With my probability (p = 0.315) and my sample size (n = 10), I used the Binomial Expected Value formula to
-        determine that we could expect roughly <strong>3.15 fans</strong> to watch the movie. I then used the summation
-        formula to find the probability of at least 5 fans watching, which required adding up the probabilities for 5,
-        6, 7, 8, 9, and 10. Try it yourself with the <a href="/binomial-distribution">Binomial calculator</a>.</p>
-
-    <h2>3. The Geometric Distribution: The "Hiring Manager" Problem</h2>
-
-    <p>For the <strong>Geometric Distribution</strong>, which models the "waiting time" for the first success, I worked
-        on a hiring scenario.</p>
-
-    <h3>The Scenario</h3>
-    <p>A hiring manager interviews candidates one by one. The probability of any given candidate being qualified is 0.2
-        (or 20%). I needed to find the probability that the 3rd candidate would be the first one hired.</p>
-
-    <h3>My Calculation</h3>
-    <p>The Geometric formula relies on failures preceding a success.</p>
-
-    <p><strong>Logic:</strong> The first two people must fail (0.8 × 0.8), and the third must succeed (0.2).</p>
-
-    <div class="highlight-box">
-        <strong>0.64 × 0.2 = 0.128</strong>
-    </div>
-
-    <p>This result told me there was exactly a <strong>12.8% chance</strong> that the search would end on the third
-        interview. This "waiting game" logic is exactly what the <a href="/geometric-distribution">Geometric
-            calculator</a> on this site is built for.</p>
-
-    <h2>4. The Poisson Distribution: The "Birthday Problem"</h2>
-
-    <p>Finally, I explored the famous <strong>Birthday Problem</strong>: In a group of 31 students, what is the
-        probability that at least two share a birthday?</p>
-
-    <h3>The "Fast" Way (Poisson Approximation)</h3>
-    <p>While I could solve this by multiplying 31 different fractions (the standard combinatorial method), I learned a
-        much faster method using the <strong>Poisson Approximation</strong>.</p>
-
-    <p>By treating a "shared birthday" as a rare event "collision," I used the exponential formula. Calculating the
-        exponent component based on the 31 students, I found the probability of a match was approximately
-        <strong>72%</strong>.
-    </p>
-
-    <div class="highlight-box">
-        <strong>Key Insight:</strong> Using the Poisson approximation allowed me to solve a complex combinatorial
-        problem in just a few lines of math, proving how powerful these distributions can be when applied correctly.
-        Explore this yourself with the <a href="/poisson-distribution">Poisson calculator</a>.
-    </div>
-
-    <footer
-        style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #eee; color: #95a5a6; font-size: 0.9rem;">
-        <a href="/privacy" style="color: inherit; text-decoration: none;">Privacy & Cookie Policy</a> |
-        <a href="/about" style="color: inherit; text-decoration: none;">About</a> |
-        <a href="/terms" style="color: inherit; text-decoration: none;">Terms of Service</a> |
-        <a href="/probability-distributions" style="color: inherit; text-decoration: none;">Blog</a>
-        <br>
-        © 2026 StatSolver
-    </footer>
 </body>
 
 </html>

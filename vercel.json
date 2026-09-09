@@ -5,6 +5,46 @@
     {
       "source": "/joint-distribution",
       "destination": "/joint-distribution.html"
+    },
+    {
+      "source": "/binomial-distribution",
+      "destination": "/binomial-distribution.html"
+    },
+    {
+      "source": "/bernoulli-distribution",
+      "destination": "/bernoulli-distribution.html"
+    },
+    {
+      "source": "/geometric-distribution",
+      "destination": "/geometric-distribution.html"
+    },
+    {
+      "source": "/poisson-distribution",
+      "destination": "/poisson-distribution.html"
+    },
+    {
+      "source": "/probability-distributions",
+      "destination": "/probability-distributions.html"
+    },
+    {
+      "source": "/methodology",
+      "destination": "/methodology.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
     }
   ],
   "headers": [

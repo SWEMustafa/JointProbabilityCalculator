@@ -51,7 +51,40 @@ let allLocalIntegrityHashesCurrent = true;
 let allPublicPagesDeclareAdSenseAccount = true;
 let calculatorPagesUseAutoAdsOnly = true;
 let calculatorPagesHaveSubstantiveGuides = true;
+let allPublicPagesHaveReviewMetadata = true;
+let allInternalLinksResolve = true;
+let allRoutesHaveVercelRewrites = true;
+let sitemapMatchesPublicRoutes = true;
+let noLegacyBrandingRemains = true;
 const htmlFiles = fs.readdirSync(projectRoot).filter(file => file.endsWith('.html'));
+const publicPageFiles = new Set([
+    'index.html',
+    'joint-distribution.html',
+    'binomial-distribution.html',
+    'geometric-distribution.html',
+    'poisson-distribution.html',
+    'bernoulli-distribution.html',
+    'probability-distributions.html',
+    'methodology.html',
+    'about.html',
+    'contact.html',
+    'privacy.html',
+    'terms.html'
+]);
+const routeToFile = new Map([
+    ['/', 'index.html'],
+    ['/joint-distribution', 'joint-distribution.html'],
+    ['/binomial-distribution', 'binomial-distribution.html'],
+    ['/geometric-distribution', 'geometric-distribution.html'],
+    ['/poisson-distribution', 'poisson-distribution.html'],
+    ['/bernoulli-distribution', 'bernoulli-distribution.html'],
+    ['/probability-distributions', 'probability-distributions.html'],
+    ['/methodology', 'methodology.html'],
+    ['/about', 'about.html'],
+    ['/contact', 'contact.html'],
+    ['/privacy', 'privacy.html'],
+    ['/terms', 'terms.html']
+]);
 const calculatorFiles = new Set([
     'joint-distribution.html',
     'binomial-distribution.html',
@@ -69,6 +102,33 @@ for (const file of htmlFiles) {
         if (accountMeta?.content !== 'ca-pub-3219678174256241') {
             allPublicPagesDeclareAdSenseAccount = false;
         }
+    }
+
+    if (publicPageFiles.has(file)) {
+        const title = pageDocument.querySelector('title')?.textContent.trim();
+        const description = pageDocument.querySelector('meta[name="description"]')?.content.trim();
+        const canonical = pageDocument.querySelector('link[rel="canonical"]')?.href;
+        const author = pageDocument.querySelector('meta[name="author"]')?.content.trim();
+        const ogTitle = pageDocument.querySelector('meta[property="og:title"]')?.content.trim();
+        const ogDescription = pageDocument.querySelector('meta[property="og:description"]')?.content.trim();
+        const twitterTitle = pageDocument.querySelector('meta[name="twitter:title"]')?.content.trim();
+        const twitterDescription = pageDocument.querySelector('meta[name="twitter:description"]')?.content.trim();
+        if (!title || !description || !canonical || !author || !ogTitle || !ogDescription
+            || !twitterTitle || !twitterDescription || !canonical.startsWith('https://statsolver.it.com/')) {
+            allPublicPagesHaveReviewMetadata = false;
+        }
+
+        pageDocument.querySelectorAll('a[href]').forEach(anchor => {
+            const href = anchor.getAttribute('href') || '';
+            if (!href.startsWith('/') || href.startsWith('//')) return;
+            const targetPath = href.split(/[?#]/, 1)[0] || '/';
+            if (targetPath.endsWith('.md')) {
+                if (!fs.existsSync(path.join(projectRoot, targetPath.slice(1)))) allInternalLinksResolve = false;
+                return;
+            }
+            const targetFile = routeToFile.get(targetPath);
+            if (!targetFile || !fs.existsSync(path.join(projectRoot, targetFile))) allInternalLinksResolve = false;
+        });
     }
 
     if (calculatorFiles.has(file)) {
@@ -119,11 +179,35 @@ for (const file of htmlFiles) {
     pageDom.window.close();
 }
 
+for (const file of publicPageFiles) {
+    if (!fs.existsSync(path.join(projectRoot, file))) allRoutesHaveVercelRewrites = false;
+}
+const rewriteSources = new Set((vercelConfig.rewrites || []).map(rule => rule.source));
+for (const route of routeToFile.keys()) {
+    if (route !== '/' && !rewriteSources.has(route)) allRoutesHaveVercelRewrites = false;
+}
+
+const sitemapSource = fs.readFileSync(path.join(projectRoot, 'sitemap.xml'), 'utf8');
+const sitemapRoutes = [...sitemapSource.matchAll(/<loc>https:\/\/statsolver\.it\.com([^<]*)<\/loc>/g)]
+    .map(match => match[1] || '/');
+const publicRoutes = [...routeToFile.keys()];
+if (sitemapRoutes.length !== publicRoutes.length || publicRoutes.some(route => !sitemapRoutes.includes(route))) {
+    sitemapMatchesPublicRoutes = false;
+}
+
+noLegacyBrandingRemains = [...htmlFiles, 'ads.txt', 'robots.txt', 'sitemap.xml']
+    .every(file => !fs.readFileSync(path.join(projectRoot, file), 'utf8').match(/SolveStat|© 2025|2025/));
+
 assert(allInlineScriptsAuthorized, 'CSP authorizes every static inline script by hash');
 assert(allEventHandlersAuthorized, 'CSP authorizes only exact legacy event handlers');
 assert(allExternalScriptsPinned, 'Every parser-loaded script has matching SRI and CSP hashes');
 assert(allLocalIntegrityHashesCurrent, 'Local script integrity hashes match current file contents');
 assert(allPublicPagesDeclareAdSenseAccount, 'Every public page declares the verified AdSense publisher account');
+assert(allPublicPagesHaveReviewMetadata, 'Every reviewable page has author, description, canonical, Open Graph, and X metadata');
+assert(allInternalLinksResolve, 'Every internal HTML link resolves to a checked route or repository asset');
+assert(allRoutesHaveVercelRewrites, 'Every clean public route maps to its static HTML file in Vercel configuration');
+assert(sitemapMatchesPublicRoutes, 'Sitemap contains exactly the reviewable public routes');
+assert(noLegacyBrandingRemains, 'No stale SolveStat or 2025 branding remains in public site files');
 assert(calculatorPagesUseAutoAdsOnly, 'Calculator pages use Auto ads without manual ad slots');
 assert(calculatorPagesHaveSubstantiveGuides, 'Every calculator has a substantive distribution-specific guide');
 assert(
